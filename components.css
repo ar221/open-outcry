@@ -1,98 +1,69 @@
-/* ═══════════════════════════════════════════════════════════
-   OPEN OUTCRY — components v1.7
-   Import tokens.css first; these classes consume --r-* / --oo-* .
-
-   ▲ TRAP — never use the `background:` shorthand on an element carrying
-   .oo-scanlines (or any scanline background-image): the shorthand resets
-   background-image and silently erases the scanlines at equal specificity.
-   Always `background-color:`.
-
-   ▲ TRAP — any class here that declares `display` outranks the user-agent
-   `[hidden] { display: none }` rule, because that is a cascade ORIGIN
-   contest, not a specificity one — :where() cannot lower an author
-   declaration below the UA sheet. Ten classes declared `display` and so
-   ignored the `hidden` attribute; v1.5 restates it for all ten in one rule
-   near the foot of this file. Anything added here that declares `display`
-   must be added to that rule too — CI enforces this parity
-   (experiments/verify-contract.mjs; run it before you push).
-
-   ▲ TRAP — `minmax(0, 1fr)` constrains a grid TRACK. A grid ITEM still
-   carries `min-width: auto` and will inflate to its own min-content
-   regardless, overflowing the track it was given. v1.4 fixed the tracks;
-   v1.6 fixes the items. Anything laid out as a grid child here declares
-   `min-width: 0`.
-
-   Inventory:
-   · textures      — .oo-scanlines · .oo-grain · .oo-vignette
-   · hardware      — .oo-pane · .oo-pane--armed · .oo-frame · .oo-frame--armed · .oo-warning
-   · controls      — .oo-btn (compose on .oo-pane + .oo-hover)
-   · rails & tape  — .oo-rail · .oo-rail--foot · .oo-rail--sticky · .oo-tape
-   · glyphs        — .oo-kicker · .oo-dot · .oo-cursor
-   · ink           — .up · .down · .voice
-   · links         — .oo-link
-   · display type  — .oo-display-console · .oo-display-broadcast
-   · motion        — .oo-tickwrap · .oo-scanbeam · .oo-hover · .oo-draw-path
-   · plates        — .oo-plate · .oo-plate--bleed · .oo-plate-card · .oo-specimen
-   · imagery       — .oo-plate-figure · .oo-media (+ --crop / --pixel) · .oo-media-caption
-   · stat & prose  — .oo-stat · .oo-stat-value · .oo-stat-delta · .oo-prose
-   · layout        — .oo-stage · .oo-grid-2 · .oo-grid-2--wide · .oo-grid-3 · .oo-grid-4
-   · stacking      — .oo-overlay · .oo-content
-   · quotation     — .oo-register-quote · .oo-register-quote--block
-   ═══════════════════════════════════════════════════════════ */
-
-/* ── Selection ink (v1.6) ──
-   Register-scoped, deliberately not bare. Without it every Open Outcry
-   artifact inherits the OS blue-grey highlight on an amber console — a blue
-   surface, which the design language bans outright. Scoped to the register
-   classes rather than shipped globally: this sheet does not own bare
-   elements, and every consumer already carries a register class on <body>. */
-:where(.reg-console, .reg-broadcast)::selection,
-:where(.reg-console, .reg-broadcast) ::selection {
-  background-color: var(--r-voice);
-  color: var(--oo-void);
+/* OPEN OUTCRY — components v2.0.0
+   Load tokens.css first. Add every non-none display class to the [hidden]
+   guard below: author display beats the browser's default hidden rule. */
+:where(.oo-root, .oo-root *, .oo-root *::before, .oo-root *::after) { box-sizing: border-box; margin: 0; }
+:where(.oo-root) {
+  color-scheme: dark;
+  background-color: var(--oo-void);
+  color: var(--r-fg);
+  font: 400 var(--oo-type-body)/1.65 var(--oo-font-mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
+:where(.oo-root) :where(button, input, select, textarea) { font: inherit; font-family: var(--oo-font-mono); }
+:where(.oo-root) :where(code, kbd, samp, pre, table, nav) { font-family: var(--oo-font-mono); }
+:where(.reg-console, .reg-broadcast, .oo-register-quote, .oo-paper)::selection,
+:where(.reg-console, .reg-broadcast, .oo-register-quote, .oo-paper) ::selection {
+  background-color: var(--r-voice); color: var(--oo-void);
+}
+.oo-version::after { content: 'v' var(--oo-release); }
 
-/* ── Textures ── */
-.oo-scanlines {
-  background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
-  background-size: 100% 4px;
+/* Only authored reading copy switches to serif. Chrome stays mono. */
+.oo-display, .oo-heading {
+  font: var(--r-display-weight) var(--r-display-size)/var(--r-display-leading) var(--r-display);
+  color: var(--r-display-color);
+  text-transform: var(--r-display-case);
+  letter-spacing: var(--r-display-tracking);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
-/* texture hosts self-position; as .oo-overlay they go absolute instead */
-.oo-grain:not(.oo-overlay), .oo-vignette:not(.oo-overlay) { position: relative; }
-.oo-grain::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+.oo-display { text-shadow: var(--r-display-shadow); }
+.oo-heading { font-size: var(--oo-type-heading); line-height: 1.16; }
+:is(.oo-display, .oo-heading) em {
+  font-weight: var(--r-em-weight); font-style: var(--r-em-style); color: var(--r-voice);
 }
-.oo-vignette::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at center, transparent 55%, rgba(0,0,0,0.4));
+.oo-read {
+  font: var(--r-reading-weight) var(--r-reading-size)/var(--r-reading-leading) var(--r-reading);
+  font-optical-sizing: auto; letter-spacing: normal;
+  max-width: var(--r-reading-measure); color: var(--r-fg); text-wrap: pretty;
 }
+:where(.oo-read + .oo-read) { margin-top: 1em; }
+.oo-prose { color: var(--r-fg-dim); max-width: 54ch; }
+.up { color: var(--r-up); }
+.down { color: var(--r-down); }
+.voice { color: var(--r-voice); }
+.oo-link {
+  color: var(--r-voice);
+  text-decoration: underline;
+  text-decoration-color: var(--r-voice-dim);
+  text-underline-offset: 3px;
+}
+.oo-link:hover { text-decoration-color: var(--r-voice); }
 
-/* ── Plate hardware ── */
-.oo-pane {
-  background-color: var(--r-smoke);
-  border: var(--oo-stroke) solid var(--r-line);
+/* Hardware. Reserve the four-shadow frame for cells sharing a seam. */
+.oo-pane, .oo-register-quote {
+  background-color: var(--r-pane);
+  border: var(--oo-stroke) solid var(--r-structure);
   border-radius: var(--oo-radius);
+  padding: var(--oo-space-20);
 }
-.oo-pane--armed { border-color: var(--oo-pane-border); }
-
-/* ── Frame: the hairline as four shadows, not a border (promoted v1.6) ──
-      Four zero-blur zero-spread box-shadows, one per side. Use it INSTEAD of
-      .oo-pane's border only where cells abut at gap:0 — a ledger, a token
-      table, a heat field. Two reasons it wins there and nowhere else:
-
-        · Abutting cells keep a ONE-stroke seam. Borders stack, so a gap:0
-          field shows a doubled rule at every internal edge; each shadow
-          sliver overlaps its neighbour's instead. Measured at 0px seam on the
-          brand book's token ledger.
-        · Zero layout cost. A border participates in the box; this does not.
-
-      Borders remain correct for standalone panes, explicit geometry, and
-      focus rings — this does not replace .oo-pane.
-
-      Known cost, stated honestly: a box-shadow is neither clipped nor
-      hit-tested, so a framed cell at the stage edge paints one stroke into
-      the gutter. The stage has padding; contain it there. ── */
+.oo-pane--compact { padding: var(--oo-space-12); }
+.oo-pane--roomy { padding: var(--oo-space-32); }
+.oo-register-quote {
+  font: var(--oo-type-meta)/1.6 var(--oo-font-mono);
+  color: var(--r-fg-dim); overflow-wrap: anywhere;
+}
+.oo-register-quote--block { padding: var(--oo-space-24); }
 .oo-frame {
   --oo-frame-ink: var(--r-line);
   --oo-frame-w: var(--oo-stroke);
@@ -102,47 +73,33 @@
     0  var(--oo-frame-w) 0 0 var(--oo-frame-ink),
     0 calc(-1 * var(--oo-frame-w)) 0 0 var(--oo-frame-ink);
 }
-.oo-frame--armed { --oo-frame-ink: var(--oo-pane-border); }
+.oo-frame--armed { --oo-frame-ink: var(--r-voice); }
+.oo-warning { border-color: var(--r-down); }
+.oo-warning .oo-kicker { color: var(--r-down); }
 
-/* ── Rails ── */
-.oo-rail {
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: var(--oo-font-mono); font-size: 12px;
-  color: var(--r-muted); letter-spacing: .04em;
-  border-bottom: 1px solid var(--r-line); padding: 10px 0;
+.oo-rail, .oo-plate-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: baseline; gap: var(--oo-space-4) var(--oo-space-16);
+  font: var(--oo-type-meta)/1.5 var(--oo-font-mono);
+  color: var(--r-muted); overflow-wrap: anywhere;
 }
-.oo-tape {
-  font-family: var(--oo-font-mono); font-size: 11px;
-  color: var(--r-muted); border-top: 1px solid var(--r-line);
-  overflow: hidden; white-space: nowrap;
-  /* v1.6 bug-class fix: `overflow: hidden` clips the crawl's PAINT but not its
-     intrinsic width contribution, so the strip propagated a min-content of
-     thousands of pixels up through every ancestor. In sticky chrome nothing
-     noticed; dropped into normal flow it pinned the brand book's stage to its
-     1080px cap and tore 690px of horizontal overflow at a 390px viewport.
-     Size containment makes the host's inline size independent of its
-     contents, which is the claim a scrolling ticker is making anyway. */
-  contain: inline-size;
-}
-/* breathing room lives on the moving strip (v1.4 — third consumer copy) */
-.oo-tape .oo-tickwrap { padding: 7px 0; }
-
-/* ── Footer rail variant ── */
-.oo-rail--foot { border-bottom: none; border-top: 1px solid var(--r-line); }
-
-/* ── Sticky chrome: pins a rail (or the footer tape) over scrolling plates.
-      Opaque fill is mandatory or plates ghost through; background-color, never
-      the `background:` shorthand — see TRAP at top of file. ── */
+.oo-rail { border-bottom: 1px solid var(--r-structure); padding: var(--oo-space-12) 0; align-items: center; }
+.oo-rail--foot { border-bottom: none; border-top: 1px solid var(--r-structure); }
 .oo-rail--sticky {
   position: sticky; top: 0; z-index: 10;
   background-color: var(--r-stage);
 }
-footer.oo-rail--sticky { top: auto; bottom: 0; }
 
-/* ── Glyphs & cursor ── */
+footer.oo-rail--sticky { top: auto; bottom: 0; }
+.oo-tape {
+  font: var(--oo-type-meta)/1.5 var(--oo-font-mono); color: var(--r-muted);
+  border-top: 1px solid var(--r-line); contain: inline-size; overflow-wrap: anywhere;
+}
+.oo-tape:has(.oo-tickwrap) { overflow: hidden; white-space: nowrap; }
+.oo-tape .oo-tickwrap { padding: var(--oo-space-8) 0; }
 .oo-kicker {
-  font-family: var(--oo-font-mono); font-size: 12px;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--r-muted);
+  font: var(--oo-type-meta)/1.5 var(--oo-font-mono); letter-spacing: .065em;
+  text-transform: uppercase; color: var(--r-muted);
 }
 .oo-dot {
   display: inline-block; width: 8px; height: 8px; border-radius: 50%;
@@ -154,124 +111,89 @@ footer.oo-rail--sticky { top: auto; bottom: 0; }
   animation: oo-blink 950ms steps(1) infinite;
 }
 
-/* ── Ink ── */
-.up { color: var(--oo-green); } .down { color: var(--oo-red); }
-.voice { color: var(--r-voice); }
-
-/* ── Links ── */
-.oo-link {
-  color: var(--r-voice);
-  text-decoration: underline;
-  text-decoration-color: var(--r-voice-dim);
-  text-underline-offset: 3px;
+.oo-ledger { font: var(--oo-type-meta)/1.5 var(--oo-font-mono); font-variant-numeric: tabular-nums; }
+.oo-ledger > div:not([hidden]) { display: grid; }
+.oo-ledger > div {
+  grid-template-columns: var(--oo-ledger-label, min(30%, 14rem)) minmax(0, 1fr);
+  gap: var(--oo-space-12); padding-block: var(--oo-space-8); overflow-wrap: anywhere;
 }
-.oo-link:hover { text-decoration-color: var(--r-voice); }
-/* v1.6 bug-class fix — see the .oo-btn focus note below; a link on a dark
-   register surface needs the same ring for the same reason. */
-.oo-link:focus-visible {
-  outline: 2px solid var(--r-voice);
-  outline-offset: 2px;
+.oo-ledger > div + div { border-top: 1px solid var(--r-line); }
+.oo-ledger dt { color: var(--r-muted); }
+.oo-ledger dd { margin: 0; }
+.oo-stat { padding: var(--oo-space-24); font-family: var(--oo-font-mono); }
+.oo-stat-value {
+  display: block; margin-top: var(--oo-space-8); font-family: var(--oo-font-mono);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.1; overflow-wrap: anywhere;
 }
-
-/* ── Display type ── */
-.oo-display-console {
-  font-family: var(--oo-font-pixel); font-size: var(--oo-display-console); text-transform: uppercase;
-  color: var(--oo-amber); letter-spacing: -0.02em; line-height: 1.02;
-  text-shadow: 0 0 24px var(--oo-amber-glow);
-}
-.oo-display-broadcast {
-  font-family: var(--oo-font-serif); font-size: var(--oo-display-broadcast); color: var(--oo-fg-warm);
-  font-weight: 560; line-height: 1.08; letter-spacing: -0.01em;
-}
-.oo-display-broadcast em {
-  font-style: italic; color: var(--oo-peach); font-weight: 500;
+:where(.oo-stat-value) { color: var(--r-fg); }
+.oo-stat-delta {
+  display: block; margin-top: var(--oo-space-8); color: var(--r-muted);
+  font: var(--oo-type-meta)/1.5 var(--oo-font-mono);
 }
 
-/* ── Motion vocabulary (linear / steps only) ── */
-@keyframes oo-blink { 50% { opacity: 0; } }
-@keyframes oo-tick  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes oo-scan  { from { top: -15%; } to { top: 115%; } }
-@keyframes oo-draw  { to { stroke-dashoffset: 0; } }
-
-.oo-tickwrap { display: inline-block; animation: oo-tick 28s linear infinite; }
-.oo-scanbeam {
-  position: absolute; left: 0; right: 0; height: 36px; pointer-events: none;
-  background: linear-gradient(180deg, transparent, var(--r-glow), transparent);
-  opacity: .35; animation: oo-scan 4s linear infinite;
+.oo-btn, .oo-field {
+  box-sizing: border-box; min-height: 44px; max-width: 100%;
+  border: var(--oo-stroke) solid var(--r-control); border-radius: var(--oo-radius);
+  background-color: var(--r-pane); color: var(--r-fg);
+  font: var(--oo-type-body)/1.5 var(--oo-font-mono);
+  padding: var(--oo-space-8) var(--oo-space-12);
 }
-.oo-hover {
-  transition: border-color .15s linear, box-shadow .15s linear, transform .15s linear;
-  cursor: crosshair;
+.oo-field { width: 100%; min-width: 0; }
+.oo-field[aria-invalid=true] { border-color: var(--r-down); }
+.oo-field::placeholder { color: var(--r-muted); opacity: 1; }
+.oo-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding-inline: var(--oo-space-16); cursor: pointer;
+  font-size: var(--oo-type-meta); font-weight: 700; letter-spacing: .065em;
+  text-transform: uppercase; text-decoration: none; color: var(--r-voice);
 }
-.oo-hover:hover {
-  border-color: var(--r-voice);
+.oo-pane--armed, .oo-btn:where(:enabled, a):hover { border-color: var(--r-voice); }
+.oo-hover { transition: border-color .15s linear, box-shadow .15s linear, transform .15s linear; }
+.oo-hover:where(a[href], button:enabled, summary):hover {
+  border-color: var(--r-voice); transform: translateY(-1px);
   box-shadow: 0 0 18px var(--r-glow), inset 0 0 12px var(--r-glow);
-  transform: translateY(-1px);
 }
-.oo-draw-path { stroke-dasharray: 660; stroke-dashoffset: 660; }
-.oo-draw-path.is-drawing { animation: oo-draw 2.6s linear forwards; }
+:is(.oo-btn, .oo-hover):where(a[href], button:enabled, summary):active {
+  background-color: var(--r-voice); color: var(--oo-void);
+}
+:is(.oo-btn, .oo-field):disabled { color: var(--r-muted); border-style: dashed; cursor: not-allowed; }
+:where(.oo-root) :focus-visible, :is(.oo-field, .oo-btn, .oo-link, .oo-hover):focus-visible {
+  outline: 2px solid var(--r-voice); outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--r-stage);
+}
 
-/* armed panes invert on click — black-on-voice */
-.oo-hover:active { background-color: var(--r-voice); color: var(--oo-void); }
-
-/* ── Stage: the consumer shell (promoted v1.4 — the brand book itself was the
-      FIFTH copy of this boilerplate; every consumer had rebuilt it verbatim).
-      Register-aware via --r-*; pads with the same --oo-gutter that
-      .oo-plate--bleed mirrors negative. Fill is background-color because the
-      stage usually carries .oo-scanlines — see TRAP at top of file. ── */
+/* The stage and its full-bleed plates share one gutter. Grid tracks AND
+   their children must be able to shrink below min-content. */
 .oo-stage {
-  max-width: 1080px; margin: 0 auto; min-height: 100vh;
-  background-color: var(--r-stage); position: relative;
-  padding: 0 var(--oo-gutter);
-  border-left: var(--oo-stroke) solid var(--r-line);
-  border-right: var(--oo-stroke) solid var(--r-line);
-  /* v1.6: the stage is frequently a grid item now (a chapter rail beside it,
-     a sidebar, a shell column). A grid item keeps `min-width: auto` even when
-     its track is minmax(0, 1fr), so the stage inflated to its own min-content
-     and stopped at max-width — 1080px wide inside a 390px column. */
-  min-width: 0;
+  box-sizing: border-box; width: 100%; max-width: 1080px; margin-inline: auto; min-height: 100vh; min-width: 0;
+  position: relative; background-color: var(--r-stage); color: var(--r-fg);
+  padding-inline: var(--oo-gutter); border-inline: var(--oo-stroke) solid var(--r-line);
+}
+.oo-plate { padding-block: var(--oo-section); border-bottom: 1px solid var(--r-structure); position: relative; }
+.oo-plate--bleed { margin-inline: calc(-1 * var(--oo-gutter)); padding-inline: var(--oo-gutter); overflow: clip; }
+.oo-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--oo-space-16); }
+.oo-grid-2--wide { gap: var(--oo-space-24); }
+.oo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--oo-space-16); }
+.oo-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--oo-space-16); }
+:where(.oo-grid-2, .oo-grid-3, .oo-grid-4, .oo-plate-head, .oo-rail) > * { min-width: 0; }
+.oo-plate-card { aspect-ratio: 16/9; padding: var(--oo-space-32); position: relative; overflow: hidden; }
+.oo-specimen { padding: var(--oo-space-48); position: relative; overflow: hidden; }
+
+/* Atmosphere is a native-scale mask. Never reset scanlines with background shorthand. */
+.oo-scanlines {
+  background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 100% 4px;
 }
 
-/* ── Plates: one section of a surface ── */
-.oo-plate { padding: 88px 0; border-bottom: 1px solid var(--r-line); position: relative; }
-.oo-plate--bleed { margin: 0 calc(-1 * var(--oo-gutter)); padding: 120px var(--oo-gutter); overflow: hidden; }
-
-/* ── Layout grids ──
-      minmax(0, 1fr) everywhere (v1.4): bare 1fr tracks inherit min-width:auto,
-      so one long mono number (a 40px quote) silently widens its track past the
-      stage. Found live on the daybreak index desk. ── */
-.oo-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.oo-grid-2--wide { gap: 24px; }
-.oo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.oo-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-/* v1.6 bug-class fix, the other half of the v1.4 one: the tracks above are
-   already minmax(0, 1fr), but each CHILD still carries `min-width: auto` and
-   will overflow the track it was handed. Zero specificity so a consumer that
-   genuinely wants an intrinsic child can still say so. */
-:where(.oo-grid-2, .oo-grid-3, .oo-grid-4) > * { min-width: 0; }
-
-/* ── Plate figure: sourced imagery as a masked second read (promoted v1.6) ──
-      The consumer supplies --oo-plate-image; the class supplies the law.
-
-      Delivered as an alpha MASK, never a coloured raster — the figure carries
-      no colour of its own, takes --r-voice, and so renders amber under Console
-      and peach under Broadcast from ONE file. A baked-in image would be a
-      fifth colour that ignores the register law.
-
-      NATIVE SCALE IS THE RULE. `mask-size: auto` and the host crops. A 1-bit
-      dither shrunk to fit is averaged into flat grey by the browser: the
-      engraving stops being an engraving and effective contrast collapses.
-      There is deliberately no `--fit` variant — a sanctioned class should not
-      expose the incorrect rendering mode.
-
-      Atmosphere, never content: pointer-events suppressed here, and the host
-      must also carry aria-hidden. Opacity is the entire dial; the honest band
-      is --oo-plate-strength (.14) to --oo-plate-strength-max (.26).
-
-      Scope: broadcast heroes, covers, section openers, editorial transitions.
-      NOT behind live data, charts, stats, execution controls, or any number
-      that has to be read immediately. One sourced family, no named character,
-      no poses, no generated pseudo-history. ── */
+.oo-grain:not(.oo-overlay), .oo-vignette:not(.oo-overlay) { position: relative; }
+.oo-grain::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+.oo-vignette::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at center, transparent 55%, rgba(0,0,0,0.4));
+}
 .oo-plate-figure {
   position: absolute;
   pointer-events: none;
@@ -282,177 +204,68 @@ footer.oo-rail--sticky { top: auto; bottom: 0; }
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: var(--oo-plate-position, center);
           mask-position: var(--oo-plate-position, center);
-  opacity: var(--oo-plate-strength);
+  opacity: clamp(0, var(--oo-plate-strength), min(.26, var(--oo-plate-strength-max)));
 }
-
-/* ── Instructional media: content imagery as evidence (promoted v1.7) ──
-      The OTHER imagery class. .oo-plate-figure is atmosphere: an alpha mask,
-      tinted to the register voice, aria-hidden, opacity-capped. Instructional
-      media is CONTENT — a screenshot, a native asset, a diagram — and every
-      one of those rules INVERTS:
-
-        · original colours preserved — no mask, no tint, no filter, no
-          register recolouring; the image is the evidence;
-        · intrinsic proportions preserved — see the sizing law below;
-        · alt text says what the image shows; a caption names what it does
-          and does not claim; provenance (source, hash, licence) is recorded
-          beside the artifact, consumer-side;
-        · never aria-hidden, never pointer-suppressed.
-
-      Promotion evidence (two independent production consumers, same friction):
-      · Chef RPG field manual (2026-09-19): `width:100%` screenshots kept
-        their HTML `height="1080"`, vertically stretching every illustration
-        and cropping the cover — while overflow checks stayed green. The
-        accepted correction is exactly the sizing law below.
-      · Project Zomboid survivor guide (2026-09-14): rebuilt the same
-        recipe consumer-locally — `.mast img` / `.towns img`
-        (width:100%, display:block, captioned figures) and
-        `.moodle-strip img` (32px sprites, image-rendering:pixelated) —
-        with CSS width:100% over fixed width="480" height="270"
-        attributes and no height:auto anywhere. Matching attributes do
-        NOT protect: the height presentational hint stays 270px while
-        CSS width flexes. Measured live in the shipped guide
-        (read-only, Chromium): .towns img up to 52.5% relative aspect
-        error at 768px and 30.4% at 390px; .mast img 39.0% at 768px and
-        16.9% at 1440px. Only the square 32px icons render true.
-
-      THE SIZING LAW. Keep width/height ATTRIBUTES in the markup — they
-      reserve layout and prevent shift — but they never win over the loaded
-      image's real ratio: `height: auto` + `aspect-ratio: auto` make the
-      rendered box follow naturalWidth/naturalHeight at every container
-      width. Verification compares the rendered content-box ratio against
-      natural dimensions, borders subtracted, subpixel rounding tolerated
-      (experiments/verify-artifact.py). Zero overflow alone is not sign-off.
-
-      CONTAIN IS THE DEFAULT. An instructional image is shown whole; cropping
-      evidence is falsification. The crop variant below is an explicit opt-in
-      for editorial framing only — never for a screenshot, a chart, or any
-      image a caption cites as evidence. ── */
-.oo-media { margin: 0; min-width: 0; }
-.oo-media img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-}
-
-/* Editorial crop, declared: the HOST states the frame — set an aspect-ratio
-   or a height on it page-locally — and the image covers it. Wins over the
-   contain default on source order at equal specificity. */
-.oo-media--crop { overflow: hidden; }
-.oo-media--crop img { width: 100%; height: 100%; object-fit: cover; }
-
-/* Pixel art: native sprites scale UP crisp at integer multiples and are never
-   scaled down — a downscaled sprite averages into grey mush exactly the way a
-   downscaled engraving dither does (same physics as .oo-plate-figure's
-   native-scale rule, opposite delivery: real pixels, real colours). */
-.oo-media--pixel img { image-rendering: pixelated; }
-
-/* Caption: mono meta under the image, readable ink — never --oo-ghost. */
-.oo-media-caption {
-  font-family: var(--oo-font-mono);
-  font-size: 13px; line-height: 1.5;
-  color: var(--r-fg-dim);
-  padding-top: 10px;
-}
-
-/* ── Gallery plate: 16:9 specimen card ── */
-.oo-plate-card { aspect-ratio: 16/9; padding: 28px; position: relative; overflow: hidden; }
-
-/* ── Big specimen pane ── */
-.oo-specimen { padding: 48px; position: relative; overflow: hidden; }
-
-/* ── Stat lockup: kicker + big number (compose with .oo-pane) ── */
-.oo-stat { padding: 24px 28px; }
-.oo-stat-value {
-  display: block; margin-top: 10px;
-  font-family: var(--oo-font-mono);
-  font-size: clamp(28px, 3.5vw, 40px);
-  line-height: 1.1;
-}
-/* base ink at zero specificity — semantic ink (.up / .down / .voice) on the
-   same element always wins, regardless of source order. No nesting idiom needed.
-   ZERO-STATE RULE (v1.4): semantic ink is for live state — a zero in a "pending"
-   stat stays base ink (a red 0 is a false alarm); color the value only when the
-   count is non-zero. */
-:where(.oo-stat-value) { color: var(--r-fg); }
-
-/* ── Stat third line: source / delta / context under the big number
-      (promoted v1.4 — copied verbatim by two consumers as .mb-delta/.db-delta) ── */
-.oo-stat-delta {
-  display: block; margin-top: 8px;
-  font-size: 12px; color: var(--r-muted); line-height: 1.5;
-}
-
-/* Controls are chrome; chrome is always mono. A broadcast plate may contain
-   machine affordances, but controls do not become broadcast typography.
-   Buttons, toggles, filters, copy actions, and command affordances use
-   mono/chrome treatment regardless of the plate's dominant register. */
-/* ── Button: type + layout layer only — compose on .oo-pane (+ .oo-pane--armed
-      for the primary action) and .oo-hover, which supplies hover-arm and the
-      black-on-voice :active invert. ── */
-.oo-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 11px 16px; min-height: 44px;
-  font-family: var(--oo-font-mono); font-size: 12px; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase;
-  color: var(--r-voice); text-decoration: none;
-}
-/* v1.6 bug-class fix — the contract shipped a control with NO visible focus
-   ring. `.oo-btn` composes on `.oo-pane` + `.oo-hover`, both of which express
-   state through `border-color` and `box-shadow`; neither declares `outline`,
-   and nothing else did either. Measured under keyboard focus on the brand
-   book: `outline-style` computed to `none`. Hover was armed, focus was
-   invisible — the control was usable by pointer and not by keyboard.
-   The ring is voice ink with an offset so it survives both registers and does
-   not collide with the pane's own border; focus is never colour alone. */
-.oo-btn:focus-visible {
-  outline: 2px solid var(--r-voice);
-  outline-offset: 2px;
-}
-
-/* ── Prose: body-paragraph measure ── */
-.oo-prose { color: var(--r-fg-dim); max-width: 54ch; }
-
-/* ── Warning pane ── */
-.oo-warning { border-color: rgba(224, 69, 90, .4); }
-.oo-warning .oo-kicker { color: var(--oo-red); }
-
-/* ── Register quotation: machine pane quoted inside broadcast.
-      Self-contained — one class carries pane hardware, scanlines, and
-      the console register (see tokens.css alias selector). ── */
-.oo-register-quote {
-  background-color: var(--oo-console-pane);
-  background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
-  background-size: 100% 4px;
-  border: var(--oo-stroke) solid var(--r-line);
-  border-radius: var(--oo-radius);
-  padding: 10px 14px; font-size: 11px; color: var(--oo-fg-dim);
-}
-.oo-register-quote--block { padding: 18px 22px; font-size: 12px; line-height: 2; }
-
-/* ── Overlay + content lift (grain / beam hosts) ── */
 .oo-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .oo-content { position: relative; z-index: 1; }
 
-/* ── The `hidden` attribute wins (v1.5) ──
-      `[hidden] { display: none }` ships in the USER-AGENT sheet, and every
-      author declaration beats the UA origin no matter how weak its selector.
-      So each class above that declares `display` was silently overriding
-      `hidden`: markup set the attribute, assistive tech and the DOM agreed the
-      element was hidden, and it stayed on screen.
+/* Evidence is never tinted. Both height and aspect-ratio must use intrinsic
+   proportions even when a stale HTML height attribute reserves space. */
+.oo-media { margin: 0; min-width: 0; }
+.oo-media img:not([hidden]) { display: block; max-width: 100%; height: auto; aspect-ratio: auto; }
+.oo-media--crop { overflow: hidden; }
+.oo-media--crop img { width: 100%; height: 100%; object-fit: cover; }
+.oo-media--pixel img { image-rendering: pixelated; }
+.oo-media-caption { font: var(--oo-type-meta)/1.5 var(--oo-font-mono); color: var(--r-fg-dim); padding-top: var(--oo-space-12); }
 
-      Evidence that lifted the freeze: .oo-btn (display:inline-flex) met four
-      independent consumers — labs 02/03/04/05 — each of which toggles a
-      control with the `hidden` attribute, watched the button stay visible, and
-      each restated `[hidden]{display:none}` page-locally. The fourth copy was
-      deduped into experiments/lab-chrome.css; that restatement is RETIRED here.
-      Nine sibling classes carry the identical trap and are fixed in the same
-      pass rather than left as landmines.
+@keyframes oo-blink { 50% { opacity: 0; } }
+@keyframes oo-tick  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes oo-scan  { from { top: -15%; } to { top: 115%; } }
+@keyframes oo-draw  { to { stroke-dashoffset: 0; } }
 
-      Scope discipline: contract classes only. components.css does not own bare
-      elements and must not ship a global `[hidden]` reset — a consumer's own
-      display-setting classes remain the consumer's problem to restate. ── */
+.oo-tickwrap { display: inline-block; animation: oo-tick 28s linear infinite; }
+.oo-tape:is(:hover, :focus-within) .oo-tickwrap { animation-play-state: paused; }
+.oo-scanbeam {
+  position: absolute; left: 0; right: 0; height: 36px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--r-glow), transparent);
+  opacity: .35; animation: oo-scan 4s linear infinite;
+}
+.oo-draw-path { stroke-dasharray: 660; stroke-dashoffset: 660; }
+.oo-draw-path.is-drawing { animation: oo-draw 2.6s linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .oo-cursor, .oo-tickwrap, .oo-scanbeam, .oo-draw-path { animation: none !important; }
+  .oo-hover, .oo-hover:hover { transition: none; transform: none; }
+  .oo-draw-path { stroke-dashoffset: 0; }
+  .oo-scanbeam { display: none; }
+}
+@media (max-width: 45rem) {
+  .oo-grid-2, .oo-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .oo-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oo-ledger > div { grid-template-columns: minmax(0, 1fr); gap: var(--oo-space-4); }
+  .oo-plate-card { aspect-ratio: auto; min-height: 180px; }
+  .oo-specimen, .oo-stat { padding: var(--oo-space-16); }
+}
+
+.oo-paper { color: var(--r-fg); background-color: var(--r-stage); }
+.oo-paper .oo-rail--sticky { position: static; }
+.oo-paper .oo-scanlines, .oo-paper.oo-scanlines { background-image: none; }
+.oo-paper .oo-grain::before, .oo-paper .oo-vignette::after { content: none; }
+.oo-paper :is(.oo-scanbeam, .oo-plate-figure, .oo-tickwrap, .oo-dot, .oo-cursor) { display: none; }
+@media print {
+  .oo-print { color: var(--r-fg); background-color: var(--r-stage); }
+  .oo-print .oo-rail--sticky { position: static; }
+  .oo-print .oo-stage { min-height: auto; }
+  .oo-print .oo-read { font-size: 11pt; }
+  .oo-print :is(h1, h2, h3, h4, caption, summary) { break-after: avoid; }
+  .oo-print tr { break-inside: avoid; }
+  .oo-print details::details-content { content-visibility: visible; }
+  .oo-print .oo-scanlines, .oo-print.oo-scanlines { background-image: none; }
+  .oo-print .oo-grain::before, .oo-print .oo-vignette::after { content: none; }
+  .oo-print :is(.oo-scanbeam, .oo-plate-figure, .oo-tickwrap, .oo-dot, .oo-cursor) { display: none; }
+}
+
+/* Preserve native hiding, including rows and instructional images. */
+.oo-plate-head[hidden], .oo-ledger[hidden],
 .oo-rail[hidden],
 .oo-dot[hidden],
 .oo-cursor[hidden],
@@ -464,20 +277,3 @@ footer.oo-rail--sticky { top: auto; bottom: 0; }
 .oo-stat-delta[hidden],
 .oo-media[hidden],
 .oo-btn[hidden] { display: none; }
-
-/* ── Reduced motion ── */
-@media (prefers-reduced-motion: reduce) {
-  .oo-cursor, .oo-tickwrap, .oo-scanbeam, .oo-draw-path { animation: none !important; }
-  .oo-draw-path { stroke-dashoffset: 0; }
-  .oo-scanbeam { display: none; }
-}
-
-/* ── Narrow widths: single column, tamed display sizes ── */
-@media (max-width: 720px) {
-  /* horizontal bleed follows --oo-gutter (re-declared narrow in tokens.css) */
-  .oo-plate--bleed { padding-top: 80px; padding-bottom: 80px; }
-  .oo-grid-2, .oo-grid-3 { grid-template-columns: minmax(0, 1fr); }
-  .oo-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .oo-display-console, .oo-display-broadcast { font-size: clamp(20px, 7.5vw, 40px); }
-  .oo-plate-card { aspect-ratio: auto; min-height: 180px; }
-}

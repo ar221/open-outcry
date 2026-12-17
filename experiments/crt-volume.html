@@ -31,10 +31,10 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 18px 32px;
-    padding: 30px 0 20px;
+    padding: 16px 0;
   }
   .lab-title { max-width: 14ch; }
-  .lab-note { max-width: 46ch; font-size: 13px; }
+  .lab-note { max-width: 46ch; font-size: var(--oo-type-meta); }
 
   /* ── Viewport: the dominant object ── */
   .lab-viewport {
@@ -67,7 +67,7 @@
   }
   @media (max-width: 720px) {
     .lab-head { gap: 12px; padding: 20px 0 16px; }
-    .lab-note { max-width: none; font-size: 12px; }
+    .lab-note { max-width: none; font-size: var(--oo-type-meta); }
     .lab-viewport { min-height: 54svh; }
     .lab-readout { padding: 14px 0 16px; }
   }
@@ -87,7 +87,7 @@
   </header>
 
   <div class="lab-head">
-    <h1 class="oo-display-console lab-title">CRT VOLUME.</h1>
+    <h1 class="oo-display lab-title">CRT VOLUME.</h1>
     <p class="oo-prose lab-note">The console voice given a surface. Eight real commits off this branch, printed onto a barrel-warped phosphor slab — scanlines curve with the glass because they are painted into it.</p>
   </div>
 
@@ -108,13 +108,13 @@
         </pattern>
       </defs>
       <rect width="1200" height="640" fill="#070807"/>
-      <rect x="40.5" y="40.5" width="1119" height="559" fill="none" stroke="#9b6822" stroke-width="1" opacity="0.55"/>
-      <rect x="58.5" y="58.5" width="1083" height="523" fill="#070807" stroke="#1c1a14" stroke-width="1"/>
-      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#686564" letter-spacing="1.2">
+      <rect x="40.5" y="40.5" width="1119" height="559" fill="none" stroke="#b1841d" stroke-width="1" opacity="0.55"/>
+      <rect x="58.5" y="58.5" width="1083" height="523" fill="#070807" stroke="#272725" stroke-width="1"/>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#91877f" letter-spacing="1.2">
         <text x="86" y="96">LOCAL SHELL / STATIC STILL / NO NETWORK</text>
       </g>
       <g font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="0">
-        <text x="86" y="140" fill="#f2a51f">&gt; git log --oneline -8</text>
+        <text x="86" y="140" fill="#e9ab0e">&gt; git log --oneline -8</text>
         <text x="86" y="186" fill="#eee8df">c65292d experiments: re-frame Candle Field so the live plate holds the first read</text>
         <text x="86" y="232" fill="#eee8df">19c8322 experiments: add Candle Field &#8212; WebGL Lab 02 (Console)</text>
         <text x="86" y="278" fill="#eee8df">87c39c1 experiments: document stale-lookAt trap in lab-shell.js</text>
@@ -124,7 +124,7 @@
         <text x="86" y="462" fill="#eee8df">8084321 experiments: add verify-lab.sh &#8212; repeatable lab verification</text>
         <text x="86" y="508" fill="#eee8df">12fe872 experiments: implementation plan for WebGL Labs 02-05</text>
       </g>
-      <rect x="86" y="534" width="13" height="26" fill="#f2a51f"/>
+      <rect x="86" y="534" width="13" height="26" fill="#e9ab0e"/>
       <rect x="58.5" y="58.5" width="1083" height="523" fill="url(#cv-scan)"/>
     </svg>
     </div>

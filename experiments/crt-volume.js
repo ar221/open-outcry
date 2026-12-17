@@ -37,7 +37,7 @@ const TOP = 34;
 const PITCH = 46;
 const GLYPH = 24;
 
-const AMBER = '#f2a51f';   // --oo-amber
+const AMBER = '#e9ab0e';   // --oo-amber
 const FG = '#eee8df';      // --oo-fg
 const STAGE = '#070807';   // --oo-console-stage
 

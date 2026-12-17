@@ -3,16 +3,16 @@
 // Extracted from Lab 01 (depth-tape.js) after it proved the pattern.
 
 const PALETTE_HEX = {
-  amber: 0xf2a51f,          // --oo-amber
-  amberDim: 0xb57b24,       // --oo-amber-dim
-  amberLine: 0x9b6822,      // --oo-amber-line
+  amber: 0xe9ab0e,          // --oo-amber
+  amberDim: 0xb1841d,       // --oo-amber-dim
+  amberLine: 0xb1841d,      // --oo-amber-dim
   peach: 0xe8927c,          // --oo-peach
-  terracotta: 0xd67c50,     // --oo-terracotta
+  terracotta: 0xc77c68,     // --oo-terracotta
   green: 0x48dc7d,          // --oo-green
   greenDeep: 0x1f9d55,      // --oo-green-deep
-  red: 0xe0455a,            // --oo-red
+  red: 0xf15e75,            // --oo-red
   fg: 0xeee8df,             // --oo-fg
-  muted: 0x686564,          // --oo-muted
+  muted: 0x91877f,          // --oo-muted
   consoleStage: 0x070807,   // --oo-console-stage
   broadcastStage: 0x181210, // --oo-broadcast-stage
 };

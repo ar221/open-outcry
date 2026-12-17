@@ -137,7 +137,7 @@ body {
   height: calc(28 * var(--lab6-u));
   background-color: var(--oo-amber-dim);
 }
-.lab6-swatch:nth-child(even) { background-color: var(--oo-amber-line); }
+.lab6-swatch:nth-child(even) { background-color: var(--r-voice-dim); }
 
 /* ═══ CANDIDATE B — the frame ════════════════════════════════════════════════
    Source: `--hermes-outline-inset: 2px 0 0 0 C, -2px 0 0 0 C, 0 2px 0 0 C,
@@ -174,7 +174,7 @@ body {
     0  var(--lab6-w) 0 0 var(--lab6-line),
     0 calc(-1 * var(--lab6-w)) 0 0 var(--lab6-line);
 }
-.lab6-frame--armed { --lab6-line: var(--oo-pane-border); }
+.lab6-frame--armed { --lab6-line: var(--r-voice); }
 .lab6-frame--divider { --lab6-line: color-mix(in srgb, var(--oo-amber) 20%, transparent); }
 
 /* The seam demo: two 2x2 fields at gap:0, same stroke width, side by side. */
@@ -187,8 +187,8 @@ body {
   color: var(--oo-fg-dim);
   background-color: var(--oo-console-pane);
 }
-.lab6-seam--border > div { border: 2px solid var(--oo-amber-line); }
-.lab6-seam--frame  > div { --lab6-w: 2px; --lab6-line: var(--oo-amber-line); }
+.lab6-seam--border > div { border: 2px solid var(--r-voice-dim); }
+.lab6-seam--frame  > div { --lab6-w: 2px; --lab6-line: var(--r-voice-dim); }
 .lab6-seam--frame  > div {
   box-shadow:
      var(--lab6-w) 0 0 0 var(--lab6-line),
@@ -372,7 +372,7 @@ body {
         <span class="voice">#0000f2</span> with 9999px pills, which is the spec's stated hard dislike
         list almost verbatim. Only the machinery crosses over. Every candidate here is
         page-local under <span class="voice">--lab6-*</span>; <span class="voice">tokens.css</span> v1.3
-        and <span class="voice">components.css</span> v1.5 are untouched.
+        and <span class="voice">components.css</span> v1.5 were the original baseline.
       </p>
     </section>
 
@@ -385,7 +385,7 @@ body {
           <code>calc(28 * var(--lab6-u))</code> is literally 28px at a 1440px container and scales
           proportionally everywhere else. Container-relative, so it works inside a pane, not only
           against the window. Resize this page: the title, the body, the padding and the bars below
-          all move on one number. The current contract moves none of them together.
+          all move on one number. The original contract moved none of them together.
         </p>
 
         <div class="oo-pane lab6-tile">
@@ -406,7 +406,7 @@ body {
 
         <div class="lab6-pair" style="margin-top:24px">
           <div>
-            <div class="lab6-cap">contract now — <b>independent clamps</b></div>
+            <div class="lab6-cap">v1 baseline — <b>independent clamps</b></div>
             <div class="lab6-code">--oo-display-console: <i>clamp(36px, 7vw, 112px)</i>;
 .oo-plate    { padding: <i>88px</i> 0 }
 .oo-specimen { padding: <i>48px</i> }
@@ -579,7 +579,7 @@ font-size: <i>max(calc(20 * var(--lab6-u-text)), .875rem)</i>;
         token and one two-line rule, no new naming authority, no layout consequences.
         <b style="color:var(--oo-fg); font-weight:400">C</b> is the highest-value and lowest-risk
         of the three big ones: it is additive, opt-in per element, and it answers a spec
-        requirement ("short phrases" mastheads) the current contract cannot meet.
+        requirement ("short phrases" mastheads) the original contract could not meet.
         <b style="color:var(--oo-fg); font-weight:400">A</b> is the one that is genuinely worth
         arguing about — it is a second sizing philosophy sitting beside the existing one, which is
         exactly how a design system quietly becomes a layout framework. It should not be promoted
@@ -594,7 +594,7 @@ font-size: <i>max(calc(20 * var(--lab6-u-text)), .875rem)</i>;
 
 <footer class="oo-rail oo-rail--foot">
   <span>css lab 06 · <span class="voice">no js</span> · no webgl · no contract changes</span>
-  <span>tokens v1.3 · components v1.5 · frozen</span>
+  <span>original study: tokens v1.3 · components v1.5 · loaded <span class="oo-version"></span></span>
 </footer>
 
 </body>

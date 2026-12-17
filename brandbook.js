@@ -2,40 +2,41 @@
    OPEN OUTCRY — brand book behaviour (page-local)
    Dependency-free. No framework, no polyfill, no scroll polling.
 
-   Five jobs, and nothing else:
+   Jobs, and nothing else:
      1. chrome measurement — the sticky rails publish their own height
-     2. contract facts     — token/class counts read from the live CSSOM
-     3. version mirror     — one canonical node per version, echoed
-     4. the Tape           — chapter state via IntersectionObserver
-     5. quotation controls — one inset per plate, never a page repaint
+     2. contract facts     — release, token and class counts from the
+                             loaded stylesheets; the Floor readout, the
+                             chart and the receipt all read these
+     3. ink roles          — every register role resolved per register
+     4. the receipt        — measurements taken in this session
+     5. the Tape           — chapter state via IntersectionObserver
+     6. quotation controls — one inset per plate, never a page repaint
+     7. state filter       — search, count, clear, restore
+     8. print              — open disclosures for Paper, then restore
 
-   Everything degrades: over file:// the CSSOM is cross-origin-opaque and
-   every derived fact reports `n/a` rather than a fabricated number.
+   Anything that cannot be read reports "Unavailable", never a zero.
    ═══════════════════════════════════════════════════════════ */
 (() => {
   'use strict';
 
+  const UNAVAILABLE = 'Unavailable';
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ── 1 · chrome measurement ──
-     The top rail wraps to two lines on narrow viewports and the Tape flips
-     from a vertical rail to a horizontal strip, so the sticky offsets and
-     every anchor's scroll-margin are measured rather than guessed. */
+     The Tape flips from a vertical rail to a horizontal strip, so sticky
+     offsets and anchor scroll-margins are measured rather than guessed. */
   const shell = $('.book-shell');
   const top   = $('.book-top');
   const nav   = $('#tape-nav');
-
   const horizontalTape = matchMedia('(max-width: 1099px)');
 
   function measureChrome() {
     if (!shell || !top || !nav) return;
     const topH = Math.round(top.getBoundingClientRect().height);
-    // the Tape flips at the same breakpoint the stylesheet uses — asking the
-    // media query is exact; comparing rects only guesses, and guessed 348px of
-    // chrome on the desktop layout, where the rail is vertical and adds none
     const navH = horizontalTape.matches ? Math.round(nav.getBoundingClientRect().height) : 0;
     shell.style.setProperty('--book-top-h', topH + 'px');
     shell.style.setProperty('--book-chrome-h', (topH + navH) + 'px');
@@ -47,15 +48,16 @@
     if (nav) ro.observe(nav);
   }
   addEventListener('resize', measureChrome, { passive: true });
-  horizontalTape.addEventListener('change', measureChrome);
 
-  /* ── 2 · contract facts from the live CSSOM ──
-     Counted from the stylesheets the browser actually parsed, so the numbers
-     cannot drift from the files. Reading cssRules on a stylesheet the page
-     could not same-origin load throws; that is the file:// case, and it
-     reports `n/a` instead of a guess. */
+  /* ── 2 · contract facts ──
+     Counted from the stylesheets the browser parsed, so they cannot drift
+     from the files. Reading cssRules on a sheet the page could not load
+     same-origin throws (file://, a blocked CDN); that reports Unavailable. */
   function sheetFor(name) {
-    return [...document.styleSheets].find(s => (s.href || '').includes(name));
+    return [...document.styleSheets].find(s => {
+      try { return new URL(s.href || '', location.href).pathname.split('/').pop() === name; }
+      catch { return false; }
+    });
   }
   function rulesOf(sheet) {
     try { return sheet ? [...sheet.cssRules] : null; } catch { return null; }
@@ -67,188 +69,166 @@
     }
     return out;
   }
-
-  const facts = { tokens: null, components: null };
-
-  const tokenRules = rulesOf(sheetFor('tokens.css'));
-  if (tokenRules) {
+  function countTokens() {
+    const rules = rulesOf(sheetFor('tokens.css'));
+    if (!rules) return null;
     const names = new Set();
-    for (const r of flatten(tokenRules)) {
+    for (const r of flatten(rules)) {
       if (!r.style) continue;
       for (const prop of r.style) if (prop.startsWith('--oo-')) names.add(prop);
     }
-    facts.tokens = names.size;
+    return names.size;
   }
-
-  const componentRules = rulesOf(sheetFor('components.css'));
-  if (componentRules) {
+  function countClasses() {
+    const rules = rulesOf(sheetFor('components.css'));
+    if (!rules) return null;
     const names = new Set();
-    for (const r of flatten(componentRules)) {
+    for (const r of flatten(rules)) {
       if (!r.selectorText) continue;
       for (const m of r.selectorText.matchAll(/\.(oo-[a-z0-9-]+)/gi)) names.add(m[1]);
     }
-    facts.components = names.size;
+    return names.size;
   }
 
-  const pad = n => (n === null ? 'n/a' : String(n).padStart(2, '0'));
-  setText('fact-tokens',        pad(facts.tokens));
-  setText('fact-tokens-2',      pad(facts.tokens));
-  setText('stat-tokens',        pad(facts.tokens));
-  setText('fact-components',    pad(facts.components));
-  setText('fact-components-2',  pad(facts.components));
-  setText('stat-components',    pad(facts.components));
+  /* the release is a quoted CSS string so .oo-version can print it; strip the
+     quotes to read the bare number */
+  const release = getComputedStyle(document.documentElement)
+    .getPropertyValue('--oo-release').trim().replace(/^["']|["']$/g, '') || null;
+  const facts = { tokens: countTokens(), components: countClasses() };
+  const show = n => (n === null ? UNAVAILABLE : String(n));
 
-  /* ── 3 · the version mirror ──
-     The crawl used to carry typed version labels and drifted a whole minor
-     behind the contract receipt: v1.3/v1.5 on a page whose own receipt said
-     v1.4/v1.6. A moving strip that contradicts the document beside it is
-     worse than no strip. So the opening CONTRACT block is the single visible
-     source — it is the first factual thing a reader sees — and every other
-     appearance is mirrored from that node. No fetch, no parse, no second
-     copy to forget. Dated historical statements ("frozen again after the
-     2026-08-09 promotion") stay authored, because history does not move. */
-  const versionOf = id => {
-    const el = document.getElementById(id);
-    const text = el ? el.textContent.trim() : '';
-    return text || 'n/a';
-  };
-  const versions = {
-    tokens:     versionOf('ver-tokens'),
-    components: versionOf('ver-components'),
-  };
-  for (const el of $$('[data-ver]')) {
-    const v = versions[el.dataset.ver];
-    if (v) el.textContent = v;
-  }
+  // .oo-version prints the release from CSS; without the contract it has
+  // nothing to print, so say so rather than leave a blank
+  if (!release) for (const el of $$('[data-release]')) el.textContent = UNAVAILABLE;
 
-  /* ── the crawl: the same figures, moving. Decorative duplicate of the
-     stat row above it, doubled so the loop has no gap. Never a control. ── */
-  const crawl = $('#tape-crawl');
-  if (crawl) {
-    const seg =
-      ` TOKENS <span class="voice">${pad(facts.tokens)}</span>` +
-      ` · COMPONENTS <span class="voice">${pad(facts.components)}</span>` +
-      ` · REGISTERS <span class="voice">02</span>` +
-      ` · TOKENS.CSS <span class="voice">${versions.tokens}</span>` +
-      ` · COMPONENTS.CSS <span class="voice">${versions.components}</span>` +
-      ` · PLATE SOURCE <span class="up">VERIFIED</span>` +
-      ` · CSS LABS <span class="voice">07</span>` +
-      ` · FABRICATED METRICS <span class="down">00</span>` +
-      ` · EASING CURVES <span class="down">00</span>` +
-      ` · SQUARE CORNERS <span class="up">ALL</span> ·`;
-    crawl.innerHTML = seg.repeat(4);
-  }
+  setText('readout-release',    release ? 'v' + release : UNAVAILABLE);
+  setText('readout-tokens',     show(facts.tokens));
+  setText('readout-components', show(facts.components));
+  setText('fact-tokens',        show(facts.tokens));
+  setText('fact-components',    show(facts.components));
+  setText('chart-tokens',       show(facts.tokens));
+  setText('chart-components',   show(facts.components));
 
-  /* ── the token ledger ──
-     Rendered from the values the browser resolved on :root, not from a table
-     typed beside the stylesheet — a hand-written copy of tokens.css is a
-     second source of truth that silently goes stale. Roles are authored here
-     because a role is editorial: the stylesheet knows the value, only the
-     spec knows what the value is for. */
-  const LEDGER = [
-    ['surfaces — two temperatures, one darkness', [
-      ['--oo-void',            'the field behind every stage'],
-      ['--oo-console-stage',   'console stage · green-black CRT'],
-      ['--oo-console-pane',    'console card and pane fill'],
-      ['--oo-console-smoke',   'smoky translucent pane'],
-      ['--oo-broadcast-stage', 'broadcast stage · coffee-warm'],
-      ['--oo-broadcast-pane',  'broadcast card and pane fill'],
-    ]],
-    ['voice — one warm ramp, two registers', [
-      ['--oo-amber',       'console command ink'],
-      ['--oo-amber-dim',   'console secondary ink'],
-      ['--oo-amber-line',  'console hairline ink'],
-      ['--oo-amber-glow',  'display glow and hover-arm'],
-      ['--oo-peach',       'broadcast italic voice'],
-      ['--oo-terracotta',  'broadcast strong accent'],
-      ['--oo-peach-glow',  'broadcast glow'],
-    ]],
-    ['text — warm off-whites, never pure white', [
-      ['--oo-fg',         'console primary · stamped white'],
-      ['--oo-fg-warm',    'broadcast primary · creamier'],
-      ['--oo-fg-dim',     'body prose in both registers'],
-      ['--oo-muted',      'console metadata · readable secondary ink'],
-      ['--oo-muted-warm', 'broadcast metadata · readable secondary ink'],
-      ['--oo-ghost',      'decorative only — rules, ornament glyphs, disabled hardware; never readable text or essential metadata'],
-    ]],
-    ['semantics — the Tape', [
-      ['--oo-green',      'live · up · safe · pass'],
-      ['--oo-green-deep', 'candle bodies · seated fills'],
-      ['--oo-red',        'down · footgun · failure'],
-      ['--oo-blue',       'index / search', 'rare'],
-      ['--oo-violet',     'external / provider', 'rare'],
-    ]],
-    ['lines', [
-      ['--oo-line',        'console hairline'],
-      ['--oo-line-warm',   'broadcast hairline'],
-      ['--oo-pane-border', 'armed pane stroke'],
-    ]],
-  ];
-
-  const ledger = $('#token-ledger');
-  if (ledger) {
-    const cs = getComputedStyle(document.documentElement);
-    const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    let html = '';
-    for (const [group, rows] of LEDGER) {
-      html += `<div class="book-token-group book-ledger-head">${esc(group)}</div>`;
-      for (const [name, role, rare] of rows) {
-        const value = cs.getPropertyValue(name).trim() || 'MISSING';
-        const chip = rare
-          ? `<span class="book-chip book-chip--ink" style="color:${value}" aria-hidden="true">▮</span>`
-          : `<span class="book-chip" style="background-color:${value}" aria-hidden="true"></span>`;
-        const note = rare
-          ? `${esc(role)} — <span class="down">INK ONLY / NEVER SURFACE</span>`
-          : esc(role);
-        html +=
-          `<div class="book-token-row oo-frame${rare ? ' is-rare' : ''}">` +
-            chip +
-            `<span class="voice">${esc(name)}</span>` +
-            `<span class="book-token-value">${esc(value)}</span>` +
-            `<span class="book-ledger-role">${note}</span>` +
-          `</div>`;
-      }
+  /* ── the chart: one revision, so two labelled bars and no trend ── */
+  const bars = $('#chart-bars');
+  if (bars) {
+    const max = Math.max(facts.tokens ?? 0, facts.components ?? 0);
+    if (facts.tokens !== null && facts.components !== null && max > 0) {
+      const row = (label, n) =>
+        `<div class="book-bar-row"><span>${esc(label)}</span>` +
+        `<span class="book-bar-track"><svg viewBox="0 0 100 20" preserveAspectRatio="none">` +
+        `<rect x="0" y="2" height="16" width="${(n / max * 100).toFixed(2)}"></rect></svg></span>` +
+        `<span>${n}</span></div>`;
+      bars.innerHTML =
+        row('tokens.css', facts.tokens) +
+        row('components.css', facts.components) +
+        `<div class="book-bar-base"><span></span><span>0 · baseline</span><span></span></div>`;
+      setText('chart-finding',
+        `tokens.css declares ${facts.tokens} --oo- custom properties and components.css uses ` +
+        `${facts.components} .oo- classes in release ${release ? 'v' + release : 'Unavailable'}. ` +
+        `This is one revision; it shows size, not change.`);
+    } else {
+      bars.innerHTML = '';
+      setText('chart-finding',
+        'Unavailable: this browser would not expose the stylesheet rules (for example over file://), ' +
+        'so nothing was counted. No bars are drawn; this is not a zero.');
     }
-    ledger.innerHTML = html;
-      }
+  }
 
-  /* ── the receipt's self-observed checks. Each reports what was measured
-     in this session, or `n/a`. There is no compliance score. ── */
+  /* ── 3 · ink roles, resolved per register ──
+     Each probe sits inside the real register or Paper boundary, so the value
+     shown is the one a component in that context would paint. Roles are
+     authored here because a role is editorial; values come from the sheet. */
+  const ROLES = [
+    ['--r-stage',      'Stage'],
+    ['--r-pane',       'Opaque pane'],
+    ['--r-fg',         'Primary ink'],
+    ['--r-fg-dim',     'Secondary ink'],
+    ['--r-muted',      'Muted ink'],
+    ['--r-voice',      'Voice'],
+    ['--r-voice-dim',  'Dim voice, subordinate'],
+    ['--r-line',       'Hairline'],
+    ['--r-structure',  'Structural rule'],
+    ['--r-control',    'Control edge'],
+    ['--r-up',         'Up', 'ink'],
+    ['--r-down',       'Down', 'ink'],
+    ['--r-warn',       'Caution, with a written warning', 'ink'],
+    ['--r-evidence',   'Evidence · ink only, never a surface', 'ink'],
+    ['--r-provider',   'Provider · ink only, never a surface', 'ink'],
+    ['--r-seat-up',    'Up seat · 14% into the stage'],
+    ['--r-seat-down',  'Down seat · 14% into the stage'],
+    ['--r-seat-warn',  'Caution seat · 14% into the stage'],
+  ];
+  const PROBES = ['console', 'broadcast', 'paper-console', 'paper-broadcast'];
+
+  const hex2 = n => Math.round(Math.min(255, Math.max(0, n))).toString(16).padStart(2, '0');
+  function toHex(color) {
+    let parts = null, scale = 1;
+    let m = color.match(/^rgba?\(([^)]+)\)$/);
+    if (m) parts = m[1];
+    else if ((m = color.match(/^color\(srgb\s+([^)]+)\)$/))) { parts = m[1]; scale = 255; }
+    if (!parts) return color;
+    const [r, g, b, a = 1] = parts.split(/[\s,/]+/).filter(Boolean).map(Number);
+    const base = '#' + hex2(r * scale) + hex2(g * scale) + hex2(b * scale);
+    return a < 1 ? `${base} · α ${+a.toFixed(2)}` : base;
+  }
+
+  const roleBody = $('#role-ledger');
+  if (roleBody) {
+    const probes = PROBES.map(key => {
+      const host = $(`[data-probe="${key}"]`);
+      if (!host) return null;
+      const swatch = document.createElement('span');
+      host.append(swatch);
+      return { host, swatch };
+    });
+    let html = '';
+    for (const [name, role, ink] of ROLES) {
+      html += `<tr><th scope="row"><span class="book-role-name">${esc(name)}</span><span class="book-role-use">${esc(role)}</span></th>`;
+      for (const p of probes) {
+        const declared = p ? getComputedStyle(p.host).getPropertyValue(name).trim() : '';
+        if (!declared) { html += `<td>${UNAVAILABLE}</td>`; continue; }
+        p.swatch.style.color = `var(${name})`;
+        const value = toHex(getComputedStyle(p.swatch).color);
+        const chip = ink
+          ? `<span class="book-chip book-chip--ink" style="color:${esc(value.split(' ')[0])}" aria-hidden="true">▮</span>`
+          : `<span class="book-chip" style="background-color:${esc(value.split(' ')[0])}" aria-hidden="true"></span>`;
+        html += `<td>${chip}${esc(value)}</td>`;
+      }
+      html += '</tr>';
+    }
+    roleBody.innerHTML = html;
+  }
+
+  /* ── 4 · the receipt's self-observed checks ──
+     What was measured in this session, or Unavailable. No compliance score. */
   function reportEnvironment() {
     const de = document.documentElement;
     setText('fact-motion', reduced.matches
-      ? 'REDUCE — crawl, beam and reveal disabled; all information still rendered'
-      : 'NO-PREFERENCE — sanctioned motion running');
+      ? 'Reduce: beam, cursor and reveal stopped; all information still rendered'
+      : 'No preference: sanctioned motion running');
     setText('fact-viewport', `${Math.round(innerWidth)} × ${Math.round(innerHeight)} CSS px · DPR ${devicePixelRatio}`);
     const over = de.scrollWidth - de.clientWidth;
     const el = document.getElementById('fact-overflow');
     if (el) {
-      el.textContent = `${over}px observed at this viewport`;
+      el.textContent = over > 0 ? `✕ ${over}px observed at this viewport` : '✓ none observed at this viewport';
       el.className = over > 0 ? 'down' : 'up';
     }
-    /* local sheets by filename, remote ones by host — the Google Fonts href
-       is a 200-character query string and printing it verbatim turned the
-       receipt's most factual row into noise */
+    // local sheets by filename, remote ones by host
     const files = [...new Set([...document.styleSheets].map(s => {
       if (!s.href) return null;
       const u = new URL(s.href, location.href);
       return u.origin === location.origin ? u.pathname.split('/').pop() : u.host;
     }).filter(Boolean))];
-    setText('fact-files', files.concat('brandbook.js').join(' · ') || 'n/a');
+    setText('fact-files', files.length ? files.concat('brandbook.js').join(' · ') : UNAVAILABLE);
   }
   reportEnvironment();
   addEventListener('resize', reportEnvironment, { passive: true });
   reduced.addEventListener('change', reportEnvironment);
 
-  /* ── 4 · the Tape carries chapter state ──
-     IntersectionObserver, not a scroll handler. The marker is never colour
-     alone — ink, dot and glyph all change together.
-
-     Only the STOPS are observed. The Ledger's nested subsection links live
-     in the same rail but are not tape stops: resolving to one of them would
-     strip aria-current from the Ledger, which is what reveals the nested
-     list in the first place — the sublist would close the moment it was
-     used. `data-tape-stop` is the whole distinction. */
+  /* ── 5 · the Tape carries chapter state ──
+     Only the STOPS are observed; the Ledger's nested links are not stops,
+     or resolving to one would close the sublist the moment it was used. */
   const links = $$('#tape-nav a[data-tape-stop]');
   const acts  = links
     .map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))))
@@ -268,10 +248,8 @@
         const glyph = a.querySelector('.book-tape-mark');
         if (glyph) glyph.textContent = on ? '▶' : '▸';
       }
-      /* As a horizontal strip the Tape is a scroll container, so the active
-         chapter can sit off its right edge and the reader loses their place.
-         scrollLeft is set directly rather than via scrollIntoView, which
-         would also move the page and fight the anchor that just landed. */
+      // as a strip the Tape scrolls; keep the active stop in view without
+      // moving the page (scrollIntoView would fight the anchor)
       if (active && horizontalTape.matches) {
         const want = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
         nav.scrollLeft = Math.max(0, want);
@@ -283,14 +261,7 @@
       return parseInt(v, 10) || 80;
     };
 
-    /* Resolve the active chapter from geometry, not from set membership.
-       Taking the first intersecting act is wrong: an anchored act lands 12px
-       BELOW the band start (its own scroll-margin), so the act above still
-       overlaps the band by those 12px and, being earlier in the DOM, wins
-       every time — the marker lagged exactly one chapter behind every click.
-       The last act whose top has crossed the line is the one being read.
-       Rects are measured only when an intersection event fires; there is no
-       scroll listener. */
+    // the last act whose top has crossed the line is the one being read
     const resolve = () => {
       const de = document.documentElement;
       if (innerHeight + Math.ceil(scrollY) >= de.scrollHeight - 2) return acts[acts.length - 1];
@@ -309,10 +280,8 @@
       for (const a of acts) io.observe(a);
     };
     build();
-    // the band depends on measured chrome, which changes when the Tape flips
     horizontalTape.addEventListener('change', () => { measureChrome(); build(); });
 
-    // a click is an explicit answer; do not wait for the observer to agree
     for (const a of links) {
       a.addEventListener('click', () => {
         const target = document.getElementById(a.hash.slice(1));
@@ -321,10 +290,7 @@
     }
   }
 
-  /* ── plate reveal · once per chapter ──
-     Opacity to the authored strength plus a 24px mask shift. No scale, no
-     blur, no repeated fade-up. Under reduced motion the CSS already paints
-     the plate at full strength, so this observer simply never runs. */
+  /* ── plate reveal · once per chapter ── */
   const plates = $$('.oo-plate-figure[data-reveal]');
   if (plates.length && !reduced.matches && 'IntersectionObserver' in window) {
     const po = new IntersectionObserver((entries, obs) => {
@@ -352,23 +318,56 @@
     for (const p of paths) so.observe(p);
   }
 
-  /* ── 5 · quotation controls ──
-     The old whole-page register toggle is retired: it taught the reader that
-     register is a skin. Each control reveals ONE inset from the other
-     register and never touches the dominant register of the page. Hidden
-     content is genuinely removed with the `hidden` attribute — which the
-     contract's own classes have to restate, because an author `display`
-     declaration outranks the user-agent `[hidden]` rule. */
-  for (const btn of $$('[aria-controls][aria-expanded]')) {
+  /* ── 6 · quotation controls ──
+     Each control reveals ONE inset from the other register; the dominant
+     register never repaints. `hidden` really removes the panel. */
+  for (const btn of $$('.book-reveal > [aria-controls][aria-expanded]')) {
     const panel = document.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) continue;
-    const shown = btn.textContent.replace(/^Show\b/, 'Hide');
-    const hiddenLabel = btn.textContent;
+    const closedLabel = btn.textContent;
+    const openLabel = closedLabel.replace(/^Show\b/, 'Hide');
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
       panel.hidden = open;
-      btn.textContent = open ? hiddenLabel : shown;
+      btn.textContent = open ? closedLabel : openLabel;
     });
   }
+
+  /* ── 7 · state filter ──
+     The query stays visible, the count is announced politely, Clear search
+     restores the full list and returns focus to the field. */
+  const field = $('#state-filter');
+  const reset = $('#state-filter-reset');
+  const rows  = $$('#state-rows > tr');
+  const empty = $('#state-empty');
+  if (field && rows.length) {
+    const filter = () => {
+      const q = field.value.trim().toLowerCase();
+      let shown = 0;
+      for (const r of rows) {
+        const hit = !q || r.textContent.toLowerCase().includes(q);
+        r.hidden = !hit;
+        if (hit) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+      setText('state-filter-count', shown
+        ? `${shown} of ${rows.length} states`
+        : 'No matching states. Clear search to see all six.');
+    };
+    field.addEventListener('input', filter);
+    if (reset) reset.addEventListener('click', () => { field.value = ''; filter(); field.focus(); });
+    filter();
+  }
+
+  /* ── 8 · print: Paper shows what the screen keeps behind a control ── */
+  let reopened = [];
+  addEventListener('beforeprint', () => {
+    reopened = $$('details:not([open])');
+    for (const d of reopened) d.open = true;
+  });
+  addEventListener('afterprint', () => {
+    for (const d of reopened) d.open = false;
+    reopened = [];
+  });
 })();

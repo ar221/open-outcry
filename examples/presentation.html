@@ -16,8 +16,9 @@
      screens. In print each slide is one landscape page with its citation
      footer inside its own flow, so the break falls below the footer.
 
-     Contract: ../tokens.css v1.4 + ../components.css v1.6, untouched.
-     Composition: artifact-compositions.css. -->
+     Contract: ../tokens.css + ../components.css; the release label is read
+     from the loaded contract through .oo-version, never typed here.
+     Composition: artifact-compositions.css. Paper at print: .oo-print. -->
 <html lang="en" class="art-deck-root">
 <head>
 <meta charset="utf-8">
@@ -41,11 +42,20 @@
     margin-right: calc(-1 * var(--oo-gutter));
     padding-left: var(--oo-gutter);
     padding-right: var(--oo-gutter);
+    background-color: var(--r-stage);
   }
 
   /* Quoted machine output has to survive a projector: .oo-register-quote is
-     11–12px by contract, which is a receipt size, not a room size. */
+     set at evidence size by contract, which is a receipt size, not a room size. */
   .pr-quote { font-size: clamp(16px, 1.6vw, 22px); line-height: 1.65; }
+  .pr-quote ol { list-style: none; padding: 0; display: grid; gap: .9em; }
+  .pr-quote .oo-ledger { font-size: inherit; --oo-ledger-label: 9ch; }
+
+  .pr-cover-title { max-width: 20ch; font-size: clamp(36px, 5.4vw, 72px); text-wrap: balance; }
+  .pr-h2 { max-width: 26ch; text-wrap: balance; }
+  .pr-aside { margin-top: 20px; color: var(--r-fg-dim); }
+  .pr-warning { margin-top: 22px; max-width: 64ch; }
+  .pr-warning .oo-read { margin-top: 8px; }
 
   /* Current-slide marker, no script. :target follows the URL fragment, so it
      tracks nav clicks and deep links but not free scrolling — which is why
@@ -62,7 +72,7 @@
   }
 
   .pr-kicker-row { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
-  .pr-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pr-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
 
   @media print {
     .pr-bleed { margin: 0; padding: 0; }
@@ -70,12 +80,12 @@
     .art-points { gap: 9pt; }
     .art-slide-foot { font-size: 8pt; padding-top: 6pt; }
     .oo-kicker { font-size: 8pt; }
-    .art-h2 { font-size: 20pt; }
-    #h-s01 { font-size: 26pt !important; }
+    .oo-print .oo-heading { font-size: 20pt; }
+    .pr-cover-title { font-size: 26pt; }
   }
 </style>
 </head>
-<body class="art-deck reg-broadcast art-quiet">
+<body class="oo-root art-deck reg-broadcast art-quiet oo-print">
 
 <main class="oo-stage">
 
@@ -92,26 +102,26 @@
   <section class="art-slide" id="s01" aria-labelledby="h-s01">
     <div class="pr-kicker-row">
       <span class="oo-kicker">
-        &lt; deck = <span style="color:var(--oo-terracotta)">"static-provenance"</span> &gt; documents lane
+        &lt; deck = <span class="voice">"static-provenance"</span> &gt; documents lane
       </span>
       <span class="oo-kicker art-nowrap">FROZEN 2026-09-08</span>
     </div>
 
     <div class="art-slide-body">
-      <h1 class="oo-display-broadcast" id="h-s01" style="max-width:20ch; font-size:clamp(32px,5vw,66px);">
+      <h1 class="oo-display pr-cover-title" id="h-s01">
         Provenance is <em>part of the claim</em>.
       </h1>
-      <p class="art-slide-lead" style="margin-top:24px;">
+      <p class="oo-read art-slide-lead" style="margin-top:24px;">
         Choosing static provenance for a published research note — and what it costs.
       </p>
-      <p style="margin-top:20px; color:var(--r-fg-dim);">
+      <p class="oo-read pr-aside">
         An illustrative specimen. The decision is illustrative; the evidence comes from public
         files in this repository.
       </p>
     </div>
 
     <div class="art-slide-foot">
-      <span>Open Outcry · documents lane · tokens.css v1.4 · components.css v1.6</span>
+      <span>Open Outcry <span class="oo-version"></span> · documents lane · tokens.css + components.css</span>
       <span class="art-nowrap">SLIDE 01 / 05</span>
     </div>
   </section>
@@ -121,21 +131,21 @@
     <div class="oo-kicker">// 02 · argument</div>
 
     <div class="art-slide-body">
-      <h2 class="oo-display-broadcast art-h2" id="h-s02" style="max-width:26ch;">
+      <h2 class="oo-heading pr-h2" id="h-s02">
         Two ways to attach evidence. They answer different questions.
       </h2>
 
       <ol class="art-points" style="margin-top:28px;">
         <li data-n="01">
-          <p><b>Resolve at read time</b> — the note always shows current state. It answers
+          <p class="oo-read"><b>Resolve at read time</b> — the note always shows current state. It answers
             <em>what is true now</em>.</p>
         </li>
         <li data-n="02">
-          <p><b>Freeze at publication</b> — the note shows the state it was written against. It
+          <p class="oo-read"><b>Freeze at publication</b> — the note shows the state it was written against. It
             answers what was true <b>then</b>.</p>
         </li>
         <li data-n="03">
-          <p>A note is a dated claim, so only the second is answerable. Give it read-time
+          <p class="oo-read">A note is a dated claim, so only the second is answerable. Give it read-time
             provenance and the evidence moves underneath the conclusion with no record of the
             move.</p>
         </li>
@@ -150,22 +160,23 @@
 
   <!-- ══ 03 · EVIDENCE — Console. One slide, one register: the machine speaks
           here and the speaker does not. ══ -->
-  <section class="art-slide reg-console pr-bleed oo-scanlines" id="s03" aria-labelledby="h-s03"
-           style="background-color:var(--r-stage);">
+  <section class="art-slide reg-console pr-bleed oo-scanlines" id="s03" aria-labelledby="h-s03">
     <div class="oo-kicker">&gt; evidence · public files in this repository</div>
 
     <div class="art-slide-body">
-      <h2 class="oo-display-console art-h2" id="h-s03">Three findings.</h2>
+      <h2 class="oo-heading" id="h-s03">Three findings.</h2>
 
       <div class="oo-register-quote oo-register-quote--block pr-quote" style="margin-top:22px;">
-        <span class="voice">[01]</span> One owner: the version mirror removes duplicated labels.<br><br>
-        <span class="voice">[02]</span> Current state: the token ledger reads its loaded stylesheet.<br><br>
-        <span class="voice">[03]</span> Limited proof: the contract check verifies hidden-state guards, not factual accuracy.
+        <ol>
+          <li><span class="voice">[01]</span> One owner: the stylesheet supplies the release label.</li>
+          <li><span class="voice">[02]</span> Current state: the token ledger reads its loaded stylesheet.</li>
+          <li><span class="voice">[03]</span> Limited proof: the contract check verifies hidden-state guards, not factual accuracy.</li>
+        </ol>
       </div>
     </div>
 
     <div class="art-slide-foot">
-      <span>brandbook.js · index.html#act-opening-bell · index.html#act-the-ledger · experiments/verify-contract.mjs</span>
+      <span>brandbook.js · index.html#act-receipt · index.html#act-the-ledger · experiments/verify-contract.mjs</span>
       <span class="art-nowrap">SLIDE 03 / 05</span>
     </div>
   </section>
@@ -175,13 +186,13 @@
     <div class="oo-kicker">// 04 · cost and alternatives</div>
 
     <div class="art-slide-body">
-      <h2 class="oo-display-broadcast art-h2" id="h-s04" style="max-width:26ch;">
+      <h2 class="oo-heading pr-h2" id="h-s04">
         Freezing does not prevent staleness. It <em>declares</em> it.
       </h2>
 
-      <div class="oo-pane oo-warning" style="padding:18px 22px; margin-top:22px; max-width:64ch;">
+      <div class="oo-pane oo-warning pr-warning">
         <div class="oo-kicker">THE COST</div>
-        <p style="margin-top:8px;">
+        <p class="oo-read">
           A snapshot stops reporting current state when its source changes. Keep its date
           legible and retain older editions. No crawl, live dot or cursor: this is a dated claim.
         </p>
@@ -189,19 +200,19 @@
 
       <div style="margin-top:20px;">
         <div class="art-alt">
-          <div><p><b>A · Resolve at read time.</b> Right for mirrors, wrong question for a dated note.</p></div>
+          <div><p class="oo-read"><b>A · Resolve at read time.</b> Right for mirrors, wrong question for a dated note.</p></div>
           <div class="art-verdict down">Rejected</div>
         </div>
         <div class="art-alt">
-          <div><p><b>B · Frozen block plus live badge.</b> Two owners for one fact; fails offline as if the note were wrong.</p></div>
+          <div><p class="oo-read"><b>B · Frozen block plus live badge.</b> Two owners for one fact; fails offline as if the note were wrong.</p></div>
           <div class="art-verdict down">Rejected</div>
         </div>
         <div class="art-alt">
-          <div><p><b>C · No provenance block.</b> Cheapest, and every claim becomes uncheckable.</p></div>
+          <div><p class="oo-read"><b>C · No provenance block.</b> Cheapest, and every claim becomes uncheckable.</p></div>
           <div class="art-verdict down">Rejected</div>
         </div>
         <div class="art-alt">
-          <div><p><b>D · Freeze · one owner · re-issue.</b> A locatable citation, bought with declared staleness.</p></div>
+          <div><p class="oo-read"><b>D · Freeze · one owner · re-issue.</b> A locatable citation, bought with declared staleness.</p></div>
           <div class="art-verdict up">Chosen</div>
         </div>
       </div>
@@ -218,23 +229,25 @@
     <div class="oo-kicker">// 05 · conclusion</div>
 
     <div class="art-slide-body">
-      <h2 class="oo-display-broadcast art-h2" id="h-s05" style="max-width:24ch;">
+      <h2 class="oo-heading pr-h2" id="h-s05">
         Freeze it, own it once, re-issue it.
       </h2>
 
       <ol class="art-points" style="margin-top:24px;">
-        <li data-n="01"><p>A note's provenance block is content. Review it with the prose.</p></li>
-        <li data-n="02"><p>A version label printed twice is a defect, whichever copy is right.</p></li>
-        <li data-n="03"><p>A document that says it is frozen has to look frozen.</p></li>
+        <li data-n="01"><p class="oo-read">A note's provenance block is content. Review it with the prose.</p></li>
+        <li data-n="02"><p class="oo-read">A version label printed twice is a defect, whichever copy is right.</p></li>
+        <li data-n="03"><p class="oo-read">A document that says it is frozen has to look frozen.</p></li>
       </ol>
 
-      <div class="oo-register-quote oo-register-quote--block pr-quote" style="margin-top:24px; max-width:64ch;">
-        <span class="voice">verdict</span> static provenance · one owner · re-issue on change<br>
-        <span class="voice">scope</span>&nbsp;&nbsp; published notes — not dashboards or mirrors<br>
-        <span class="voice">dated</span>&nbsp;&nbsp; 2026-09-08 · this deck reports no live state
-      </div>
+      <aside class="oo-register-quote oo-register-quote--block pr-quote" style="margin-top:24px; max-width:64ch;" aria-label="Machine receipt">
+        <dl class="oo-ledger">
+          <div><dt class="voice">verdict</dt><dd>static provenance · one owner · re-issue on change</dd></div>
+          <div><dt class="voice">scope</dt><dd>published notes — not dashboards or mirrors</dd></div>
+          <div><dt class="voice">dated</dt><dd>2026-09-08 · this deck reports no live state</dd></div>
+        </dl>
+      </aside>
 
-      <div class="pr-links art-screen-only" style="margin-top:24px;">
+      <div class="pr-links art-screen-only">
         <a class="oo-pane oo-pane--armed oo-hover oo-btn" href="editorial-report.html">Full report</a>
         <a class="oo-pane oo-hover oo-btn" href="decision-brief.html">Decision brief</a>
         <a class="oo-pane oo-hover oo-btn" href="../index.html#use-open-outcry">Open Outcry</a>
@@ -242,7 +255,7 @@
     </div>
 
     <div class="art-slide-foot">
-      <span>editorial-report.html · decision-brief.html · tokens.css v1.4 · components.css v1.6</span>
+      <span>editorial-report.html · decision-brief.html · tokens.css + components.css <span class="oo-version"></span></span>
       <span class="art-nowrap">SLIDE 05 / 05</span>
     </div>
   </section>

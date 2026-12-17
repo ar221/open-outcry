@@ -91,12 +91,12 @@ function paintTape(quotes) {
   const scaleX = TEX_W / (cycles * cycle);
 
   ctx2d.setTransform(1, 0, 0, 1, 0, 0);
-  ctx2d.fillStyle = '#0d0d0b';                    // --oo-console-pane
+  ctx2d.fillStyle = '#131312';                    // --oo-console-pane
   ctx2d.fillRect(0, 0, TEX_W, TEX_H);
   // Tape hardware: the two rules that make this read as a strip of machine
   // output rather than as text floating on a dark band. Amber, because the
   // quotation's own register is Console — see tokens.css .oo-register-quote.
-  ctx2d.fillStyle = '#9b6822';                    // --oo-amber-line
+  ctx2d.fillStyle = '#b1841d';                    // --oo-amber-dim
   ctx2d.fillRect(0, 5, TEX_W, 2);
   ctx2d.fillRect(0, TEX_H - 7, TEX_W, 2);
 
@@ -109,7 +109,7 @@ function paintTape(quotes) {
       const x = c * cycle + run.at;
       ctx2d.fillStyle = '#eee8df';                              // --oo-fg
       ctx2d.fillText(run.symbol, x, TEX_H / 2);
-      ctx2d.fillStyle = run.up ? '#48dc7d' : '#e0455a';         // green / red
+      ctx2d.fillStyle = run.up ? '#48dc7d' : '#f15e75';         // green / red
       ctx2d.fillText(run.figure, x + run.symW + SYM_GAP, TEX_H / 2);
     }
   }

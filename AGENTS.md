@@ -13,7 +13,7 @@ Ayaz's personal design language, published as a living brand book. Dual register
 - `examples/` — reference usages.
 
 ## Entrypoint
-- Serve locally: `python -m http.server` then open `index.html` (`file://` breaks stylesheet introspection — tape shows `TOKENS n/a`).
+- Serve locally: `python -m http.server` then open `index.html` (`file://` can make stylesheet counts unavailable).
 - Deploy: GitHub Pages from `main` (ar221.github.io/open-outcry/).
 
 ## Status
@@ -21,4 +21,4 @@ Ayaz's personal design language, published as a living brand book. Dual register
 - Supersedes Terminal Masterclass Brandbook (2026-05-21), absorbed as the Console register.
 
 ## Conventions
-Inherits ~/CLAUDE.md (Alfred). Spec of record in vault: `03 Projects/System/01 Specs/™ Open Outcry Design Language Spec 2026-06-09.md`. Repo-specific overrides here.
+Inherits ~/CLAUDE.md (Alfred). Spec of record in vault: `03 Projects/System/01 Specs/™ Open Outcry Design Language v2 Spec 2026-12-17.md`. Repo-specific overrides here.

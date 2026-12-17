@@ -8,11 +8,12 @@ for a published research note. All decision content and status fields are
 explicitly illustrative; contract versions and linked source files are
 artifact-owned facts.
 
-Contract: tokens.css v1.4 + components.css v1.6.
+Contract: tokens.css + components.css; the release label is read from the
+loaded contract through .oo-version.
 Composition: Broadcast carries editorial judgment; Console carries the
 supporting receipt; the Tape repeats document context without claiming live
-state. Page-local CSS supplies only the asymmetric hero and source-ledger
-layouts retained from this consumer specimen.
+state. Page-local CSS supplies only the asymmetric hero layout retained from
+this consumer specimen; the source ledger uses the shared .oo-ledger.
 -->
 <html lang="en">
 <head>
@@ -27,44 +28,26 @@ layouts retained from this consumer specimen.
 <style>
   /* Consumer-local layout only; visual vocabulary comes from components.css. */
 
-  /* Shell */
-  * { box-sizing: border-box; margin: 0; }
+  /* Shell, stage, sticky chrome, buttons, stats, grids, ledger rows and tape
+     spacing are supplied by the contract (.oo-root on <body>). */
   html { scroll-behavior: auto; }
-  body {
-    background: var(--oo-void);
-    color: var(--r-fg);
-    font-family: var(--oo-font-mono);
-    font-size: var(--oo-type-body);
-    line-height: 1.6;
-  }
-  /* Stage and sticky chrome are supplied by components.css. */
 
   /* Asymmetric editorial / receipt split */
   .mb-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; }
   section[id] { scroll-margin-top: 88px; }
+  .mb-head { margin-top: 8px; }
+  .mb-note { font-size: 14px; color: var(--r-fg-dim); margin-top: 16px; }
+  .mb-pane-copy { font-size: 14px; color: var(--r-fg-dim); margin-top: 10px; }
 
-  /* Buttons, stat metadata, and responsive grids are supplied by components.css. */
-
-  /* Source-ledger receipt rows remain consumer-local. */
-  .mb-ledger { font-size: 12px; }
-  .mb-ledger > div {
-    display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px;
-    padding: 9px 0; border-bottom: 1px solid var(--r-line);
-  }
-  .mb-ledger dt { color: var(--r-muted); letter-spacing: .06em; text-transform: uppercase; }
-  .mb-ledger dd { color: var(--r-fg-dim); word-break: break-all; font-family: var(--oo-font-mono); }
-
-  /* Tape spacing is supplied by components.css. */
   /* Narrow specimen layout */
   @media (max-width: 720px) {
     header.oo-rail .oo-kicker { display: none; }
     section[id] { scroll-margin-top: 112px; }
     .mb-hero { grid-template-columns: 1fr; }
-    .mb-ledger > div { grid-template-columns: 1fr; gap: 2px; }
   }
 </style>
 </head>
-<body class="reg-console">
+<body class="oo-root reg-console">
 <div class="oo-stage oo-scanlines oo-grain">
 
   <header class="oo-rail oo-rail--sticky">
@@ -85,7 +68,7 @@ layouts retained from this consumer specimen.
 
         <div class="mb-hero" style="margin-top:30px;">
           <div>
-            <h1 class="oo-display-broadcast" style="max-width:13ch;">
+            <h1 class="oo-display" style="max-width:13ch;">
               Publish with a <em>static provenance trail.</em>
             </h1>
             <p class="oo-prose" style="margin-top:26px;">
@@ -111,18 +94,18 @@ layouts retained from this consumer specimen.
         </div>
 
         <div class="oo-grid-2" style="margin-top:36px;">
-          <div class="oo-pane" style="padding:22px 26px; position:relative; overflow:hidden;">
+          <div class="oo-pane" style="position:relative; overflow:hidden;">
             <div class="oo-grain oo-overlay" aria-hidden="true"></div>
-            <div class="oo-kicker oo-content" style="color:var(--oo-green);">ILLUSTRATIVE APPROVAL THRESHOLD</div>
-            <p class="oo-content" style="font-size:14px; color:var(--r-fg-dim); margin-top:10px;">
-              <b style="color:var(--oo-green);">Receipt required.</b> Preserve source title, public URL,
+            <div class="oo-kicker oo-content up">ILLUSTRATIVE APPROVAL THRESHOLD</div>
+            <p class="oo-content mb-pane-copy">
+              <b class="up">Receipt required.</b> Preserve source title, public URL,
               publication date, and the claim each source supports.
             </p>
           </div>
-          <div class="oo-pane oo-warning" style="padding:22px 26px; position:relative; overflow:hidden;">
+          <div class="oo-pane oo-warning" style="position:relative; overflow:hidden;">
             <div class="oo-grain oo-overlay" aria-hidden="true"></div>
             <div class="oo-kicker oo-content">PUBLICATION BOUNDARY</div>
-            <p class="oo-content" style="font-size:14px; color:var(--r-fg-dim); margin-top:10px;">
+            <p class="oo-content mb-pane-copy">
               Do not publish private notes, local paths, account state, personal workflows, or a frozen
               status dressed as live evidence.
             </p>
@@ -134,31 +117,31 @@ layouts retained from this consumer specimen.
     <!-- 02 · Console compares illustrative editorial criteria. -->
     <section class="oo-plate" id="evidence">
       <div class="oo-kicker">// 02 · ILLUSTRATIVE DATA</div>
-      <h2 class="oo-display-console" style="font-size:34px; margin-top:8px;">Evidence Check</h2>
+      <h2 class="oo-heading mb-head">Evidence Check</h2>
       <div class="oo-grid-3" style="margin-top:28px;">
-        <div class="oo-pane oo-pane--armed oo-stat oo-hover">
+        <div class="oo-pane oo-pane--armed oo-stat">
           <div class="oo-kicker">PUBLIC SOURCE</div>
           <span class="oo-stat-value">PASS</span>
           <span class="oo-stat-delta">illustrative field · resolvable public URL</span>
         </div>
-        <div class="oo-pane oo-stat oo-hover">
+        <div class="oo-pane oo-stat">
           <div class="oo-kicker">CAPTURE</div>
           <span class="oo-stat-value">STATIC</span>
           <span class="oo-stat-delta">illustrative field · dated publication snapshot</span>
         </div>
-        <div class="oo-pane oo-stat oo-hover">
+        <div class="oo-pane oo-stat">
           <div class="oo-kicker">CLAIM MAP</div>
           <span class="oo-stat-value">READY</span>
           <span class="oo-stat-delta">illustrative field · citations attached to claims</span>
         </div>
       </div>
-      <p style="font-size:12px; color:var(--r-muted); margin-top:16px;">SPECIMEN NOTE: these states demonstrate composition; they do not report a live publication.</p>
+      <p class="mb-note">SPECIMEN NOTE: these states demonstrate composition; they do not report a live publication.</p>
     </section>
 
     <!-- 03 · Console packet preserves the responsive four-up component specimen. -->
     <section class="oo-plate" id="publication-packet">
       <div class="oo-kicker">// 03 · ILLUSTRATIVE PACKET</div>
-      <h2 class="oo-display-console" style="font-size:34px; margin-top:8px;">Publication Packet</h2>
+      <h2 class="oo-heading mb-head">Publication Packet</h2>
       <div class="oo-grid-4" style="margin-top:28px;">
         <div class="oo-pane oo-stat">
           <div class="oo-kicker">SOURCE TYPE</div>
@@ -177,7 +160,7 @@ layouts retained from this consumer specimen.
           <span class="oo-stat-value">DATED</span>
         </div>
       </div>
-      <p class="oo-prose" style="margin-top:24px; font-size:14px;">
+      <p class="oo-read" style="margin-top:24px;">
         This illustrative packet favors a stable citation record over a dynamic feed. The note can be
         reviewed later against the same public evidence without implying that its state updates in real time.
       </p>
@@ -186,18 +169,18 @@ layouts retained from this consumer specimen.
     <!-- 04 · Console explains the public evidence method. -->
     <section class="oo-plate" id="method">
       <div class="oo-kicker">// 04 · EDITORIAL METHOD</div>
-      <h2 class="oo-display-console" style="font-size:34px; margin-top:8px;">Provenance Method</h2>
+      <h2 class="oo-heading mb-head">Provenance Method</h2>
       <div class="oo-grid-2" style="margin-top:28px;">
-        <div class="oo-pane" style="padding:24px 28px;">
+        <div class="oo-pane">
           <div class="oo-kicker">CAPTURE THE PUBLIC RECORD</div>
-          <p style="font-size:14px; color:var(--r-fg-dim); margin-top:12px;">
+          <p class="mb-pane-copy">
             Record the source title, publisher, public URL, and publication date. Attach each citation
             to the sentence it supports rather than leaving evidence in an undifferentiated bibliography.
           </p>
         </div>
-        <div class="oo-pane oo-warning" style="padding:24px 28px;">
+        <div class="oo-pane oo-warning">
           <div class="oo-kicker">SEPARATE FACT FROM INTERPRETATION</div>
-          <p style="font-size:14px; color:var(--r-fg-dim); margin-top:12px;">
+          <p class="mb-pane-copy">
             Label editorial inference, preserve the source's original scope, and exclude private research
             material from the public receipt. <a class="oo-link" href="#source-ledger">Inspect this specimen's sources.</a>
           </p>
@@ -208,7 +191,7 @@ layouts retained from this consumer specimen.
     <!-- 05 · Console shows an illustrative, explicitly non-live release state. -->
     <section class="oo-plate" id="release-state">
       <div class="oo-kicker">// 05 · ILLUSTRATIVE RELEASE STATE</div>
-      <h2 class="oo-display-console" style="font-size:34px; margin-top:8px;">Release Receipt</h2>
+      <h2 class="oo-heading mb-head">Release Receipt</h2>
       <div class="oo-grid-3" style="margin-top:28px;">
         <div class="oo-pane oo-stat">
           <div class="oo-kicker">NOTE</div>
@@ -226,9 +209,9 @@ layouts retained from this consumer specimen.
           <span class="oo-stat-delta">illustrative publication boundary</span>
         </div>
       </div>
-      <div class="oo-pane oo-warning" style="padding:20px 26px; margin-top:16px;">
+      <div class="oo-pane oo-warning" style="margin-top:16px;">
         <div class="oo-kicker">STATIC RECEIPT</div>
-        <p style="font-size:14px; color:var(--r-fg-dim); margin-top:10px;">
+        <p class="mb-pane-copy">
           This example is a fixed design-system specimen, not an operational dashboard. For the stable
           implementation contract, open <a class="oo-link" href="../tokens.css">tokens.css</a>,
           <a class="oo-link" href="../components.css">components.css</a>, or
@@ -240,10 +223,10 @@ layouts retained from this consumer specimen.
     <!-- 06 · Source ledger contains only repository-owned, navigable sources. -->
     <section class="oo-plate" id="source-ledger">
       <div class="oo-kicker">// 06 · ARTIFACT-OWNED SOURCES</div>
-      <h2 class="oo-display-console" style="font-size:34px; margin-top:8px;">Source Ledger</h2>
-      <dl class="mb-ledger" style="margin-top:28px;">
-        <div><dt>Design tokens · v1.4</dt><dd><a class="oo-link" href="../tokens.css">../tokens.css</a></dd></div>
-        <div><dt>Components · v1.6</dt><dd><a class="oo-link" href="../components.css">../components.css</a></dd></div>
+      <h2 class="oo-heading mb-head">Source Ledger</h2>
+      <dl class="oo-ledger" style="margin-top:28px;">
+        <div><dt>Design tokens</dt><dd><a class="oo-link" href="../tokens.css">../tokens.css</a> · <span class="oo-version"></span></dd></div>
+        <div><dt>Components</dt><dd><a class="oo-link" href="../components.css">../components.css</a> · <span class="oo-version"></span></dd></div>
         <div><dt>Design contract</dt><dd><a class="oo-link" href="../DESIGN.md">../DESIGN.md</a></dd></div>
         <div><dt>Product boundary</dt><dd><a class="oo-link" href="../PRODUCT.md">../PRODUCT.md</a></dd></div>
         <div><dt>Public brand book</dt><dd><a class="oo-link" href="../index.html">../index.html</a></dd></div>
@@ -255,19 +238,14 @@ layouts retained from this consumer specimen.
     <section class="oo-plate" style="border-bottom:none; padding:32px 0;">
       <div class="oo-rail oo-rail--foot" style="padding:14px 0;">
         <span>editorial publication brief · <a class="oo-link" href="../index.html">open-outcry</a></span>
-        <span class="oo-kicker">TOKENS v1.4 · COMPONENTS v1.6 · PUBLIC SPECIMEN</span>
+        <span class="oo-kicker">OPEN OUTCRY <span class="oo-version"></span> · PUBLIC SPECIMEN</span>
       </div>
     </section>
 
   </main>
 
   <footer class="oo-rail--sticky">
-    <div class="oo-tape" aria-hidden="true"><div class="oo-tickwrap">
-       ILLUSTRATIVE SPECIMEN · STATIC PROVENANCE · PUBLIC SOURCES · DATED RECEIPT · NO LIVE-STATE CLAIM ·
-       ILLUSTRATIVE SPECIMEN · STATIC PROVENANCE · PUBLIC SOURCES · DATED RECEIPT · NO LIVE-STATE CLAIM ·
-       ILLUSTRATIVE SPECIMEN · STATIC PROVENANCE · PUBLIC SOURCES · DATED RECEIPT · NO LIVE-STATE CLAIM ·
-       ILLUSTRATIVE SPECIMEN · STATIC PROVENANCE · PUBLIC SOURCES · DATED RECEIPT · NO LIVE-STATE CLAIM ·
-    </div></div>
+    <div class="oo-tape">Morning brief · static specimen · see source ledger</div>
   </footer>
 
 </div>

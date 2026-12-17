@@ -31,10 +31,10 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 18px 32px;
-    padding: 30px 0 20px;
+    padding: 16px 0;
   }
   .lab-title { max-width: 14ch; }
-  .lab-note { max-width: 52ch; font-size: 13px; }
+  .lab-note { max-width: 52ch; font-size: var(--oo-type-meta); }
 
   /* ── Viewport: the dominant object ── */
   .lab-viewport {
@@ -74,7 +74,7 @@
   }
   @media (max-width: 720px) {
     .lab-head { gap: 12px; padding: 20px 0 16px; }
-    .lab-note { max-width: none; font-size: 12px; }
+    .lab-note { max-width: none; font-size: var(--oo-type-meta); }
     .lab-viewport { min-height: 54svh; }
     .lab-readout { padding: 14px 0 16px; }
   }
@@ -94,8 +94,8 @@
   </header>
 
   <div class="lab-head">
-    <h1 class="oo-display-console lab-title">BLUEPRINT.</h1>
-    <p class="oo-prose lab-note">Historical snapshot of the repo drawing at tokens v1.3 / components v1.5: six files, nine audited edges, and no <code>@import</code>. The dated counts and artwork are preserved as recorded; the current reusable contract is tokens.css v1.4 / components.css v1.6.</p>
+    <h1 class="oo-display lab-title">BLUEPRINT.</h1>
+    <p class="oo-prose lab-note">Historical snapshot of the repo drawing at tokens v1.3 / components v1.5: six files, nine audited edges, and no <code>@import</code>. The dated counts and artwork are preserved as recorded; the loaded contract is <span class="oo-version"></span>.</p>
   </div>
 
   <div class="lab-viewport" data-lab-viewport>
@@ -106,7 +106,7 @@
          dead expando and the still stays display:none forever. -->
     <div class="lab-static" data-lab-static hidden>
     <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" role="img"
-         aria-label="Historical snapshot of the Open Outcry dependency schematic at tokens.css v1.3 and components.css v1.5. The dated drawing records six nodes, nine edges and no @import; the current contract is tokens.css v1.4 and components.css v1.6.">
+         aria-label="Historical snapshot of the Open Outcry dependency schematic at tokens.css v1.3 and components.css v1.5. The dated drawing records six nodes, nine edges and no @import; the current release is listed below.">
       <!-- Hand-authored. Same six nodes and same nine edges as the live plate,
            fully drawn, orthogonally routed. Monoline SVG is the source language
            of design-language §5, so the fallback here is not a degraded print
@@ -118,22 +118,22 @@
         <path d="M80 41 V599 M120 41 V599 M160 41 V599 M200 41 V599 M240 41 V599 M280 41 V599 M320 41 V599 M360 41 V599 M400 41 V599 M440 41 V599 M480 41 V599 M520 41 V599 M560 41 V599 M600 41 V599 M640 41 V599 M680 41 V599 M720 41 V599 M760 41 V599 M800 41 V599 M840 41 V599 M880 41 V599 M920 41 V599 M960 41 V599 M1000 41 V599 M1040 41 V599 M1080 41 V599 M1120 41 V599"/>
         <path d="M41 80 H1159 M41 120 H1159 M41 160 H1159 M41 200 H1159 M41 240 H1159 M41 280 H1159 M41 320 H1159 M41 360 H1159 M41 400 H1159 M41 440 H1159 M41 480 H1159 M41 520 H1159 M41 560 H1159"/>
       </g>
-      <rect x="40.5" y="40.5" width="1119" height="559" fill="none" stroke="#9b6822" stroke-width="1" opacity="0.5"/>
+      <rect x="40.5" y="40.5" width="1119" height="559" fill="none" stroke="#b1841d" stroke-width="1" opacity="0.5"/>
 
       <!-- Sheet header -->
       <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">
-        <text x="41" y="30" fill="#b57b24">OPEN OUTCRY / DEPENDENCY SCHEMATIC / SHEET 04</text>
-        <text x="1159" y="30" text-anchor="end" fill="#686564">6 NODES / 9 EDGES / NO @IMPORT</text>
+        <text x="41" y="30" fill="#b1841d">OPEN OUTCRY / DEPENDENCY SCHEMATIC / SHEET 04</text>
+        <text x="1159" y="30" text-anchor="end" fill="#91877f">6 NODES / 9 EDGES / NO @IMPORT</text>
       </g>
 
       <!-- ── Direct strand: every consumer <link>s tokens.css itself ── -->
-      <g fill="none" stroke="#9b6822" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt" stroke-dasharray="7 5">
+      <g fill="none" stroke="#b1841d" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt" stroke-dasharray="7 5">
         <path d="M600 112 V78"/>
         <path d="M430 460 H95 V78 H1105 V460 H750"/>
       </g>
 
       <!-- ── Primary strand: the contract chain ── -->
-      <g fill="none" stroke="#f2a51f" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+      <g fill="none" stroke="#e9ab0e" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
         <path d="M600 128 V252"/>
         <path d="M600 268 V360"/>
         <path d="M180 452 V360 H1000 V452"/>
@@ -143,8 +143,8 @@
 
       <!-- ── Nodes: square hardware ── -->
       <g>
-        <rect x="594" y="114" width="12" height="12" fill="#f2a51f"/>
-        <rect x="594" y="254" width="12" height="12" fill="#f2a51f"/>
+        <rect x="594" y="114" width="12" height="12" fill="#e9ab0e"/>
+        <rect x="594" y="254" width="12" height="12" fill="#e9ab0e"/>
         <rect x="174" y="454" width="12" height="12" fill="#48dc7d"/>
         <rect x="434" y="454" width="12" height="12" fill="#48dc7d"/>
         <rect x="734" y="454" width="12" height="12" fill="#48dc7d"/>
@@ -152,7 +152,7 @@
       </g>
 
       <!-- ── Node labels ── -->
-      <g font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="0.5" fill="#f2a51f">
+      <g font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="0.5" fill="#e9ab0e">
         <text x="582" y="126" text-anchor="end">tokens.css</text>
         <text x="582" y="266" text-anchor="end">components.css</text>
       </g>
@@ -162,7 +162,7 @@
         <text x="740" y="492" fill="#48dc7d">examples/brief</text>
         <text x="1000" y="492" fill="#e8927c">experiments/*</text>
       </g>
-      <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="#686564" text-anchor="middle">
+      <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="#91877f" text-anchor="middle">
         <text x="180" y="510">BRAND BOOK</text>
         <text x="440" y="510">EXAMPLE</text>
         <text x="740" y="510">EXAMPLE</text>
@@ -170,40 +170,40 @@
       </g>
 
       <!-- ── Edge and node annotations ── -->
-      <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.8" fill="#686564">
+      <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.8" fill="#91877f">
         <text x="618" y="126">v1.3 &middot; 59 PROPS &middot; 37 --oo-* + 22 --r-*</text>
         <text x="618" y="266">v1.5 &middot; 38 CLASSES &middot; DECLARES NONE</text>
       </g>
       <!-- The contract edge carries BOTH halves of the coupling. The register
            aliases are the load-bearing half: .oo-* classes read --r-*, which
            tokens.css re-points per register, so one class works in both. -->
-      <g font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.6" fill="#b57b24">
+      <g font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.6" fill="#b1841d">
         <text x="618" y="188">var(--oo-*) &times; 18</text>
         <text x="618" y="206">+ var(--r-*) &times; 9</text>
         <text x="618" y="352">&lt;link rel=stylesheet&gt; &times; 4</text>
       </g>
-      <g font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.6" fill="#9b6822">
+      <g font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.6" fill="#b1841d">
         <text x="108" y="300">&lt;link&gt; direct &times; 4</text>
       </g>
 
       <!-- ── Legend ── -->
       <g fill="none" stroke-width="2" stroke-linecap="butt">
-        <path d="M62 549 H110" stroke="#f2a51f"/>
-        <path d="M62 575 H110" stroke="#9b6822" stroke-dasharray="7 5"/>
+        <path d="M62 549 H110" stroke="#e9ab0e"/>
+        <path d="M62 575 H110" stroke="#b1841d" stroke-dasharray="7 5"/>
       </g>
       <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.6">
         <text x="122" y="553" fill="#eee8df">PRIMARY &mdash; tokens.css &rarr; components.css &rarr; consumer</text>
-        <text x="122" y="579" fill="#686564">DIRECT &mdash; each consumer also links tokens.css itself</text>
+        <text x="122" y="579" fill="#91877f">DIRECT &mdash; each consumer also links tokens.css itself</text>
       </g>
 
       <!-- ── Title block ── -->
-      <g fill="none" stroke="#9b6822" stroke-width="1" opacity="0.55">
+      <g fill="none" stroke="#b1841d" stroke-width="1" opacity="0.55">
         <rect x="884.5" y="534.5" width="270" height="54"/>
         <path d="M884.5 561.5 H1154.5"/>
       </g>
       <g font-family="JetBrains Mono, monospace" letter-spacing="0.8">
-        <text x="898" y="554" font-size="11" fill="#b57b24">OPEN OUTCRY &middot; SHEET 04 &middot; REV v1.5</text>
-        <text x="898" y="580" font-size="10" fill="#686564">MONOLINE / STATIC STILL / NO NETWORK</text>
+        <text x="898" y="554" font-size="11" fill="#b1841d">OPEN OUTCRY &middot; SHEET 04 &middot; REV v1.5</text>
+        <text x="898" y="580" font-size="10" fill="#91877f">MONOLINE / STATIC STILL / NO NETWORK</text>
       </g>
     </svg>
     </div>
@@ -213,7 +213,7 @@
     <div class="oo-pane oo-stat">
       <span class="oo-kicker">&gt; HISTORICAL SNAPSHOT</span>
       <span class="oo-stat-value voice">v1.3 / v1.5</span>
-      <span class="oo-stat-delta">captured contract &middot; current v1.4 / v1.6</span>
+      <span class="oo-stat-delta">captured contract &middot; current <span class="oo-version"></span></span>
     </div>
     <div class="oo-pane oo-stat">
       <span class="oo-kicker">&gt; TOKENS</span>
@@ -233,7 +233,7 @@
   </div>
 
   <footer class="oo-rail oo-rail--foot lab-rail--foot">
-    <span class="lab-meta">HISTORICAL SNAPSHOT &middot; v1.3 / v1.5 &middot; CURRENT CONTRACT v1.4 / v1.6</span>
+    <span class="lab-meta">HISTORICAL SNAPSHOT &middot; v1.3 / v1.5 &middot; CURRENT CONTRACT <span class="oo-version"></span></span>
     <button class="oo-btn oo-pane oo-hover lab-control" type="button" data-lab-control aria-pressed="false">[ PAUSE FEED ]</button>
   </footer>
 

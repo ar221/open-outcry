@@ -222,7 +222,7 @@ const EDGES = [
 ];
 
 const STAGES = 3;
-const TIER_HEX = { amber: '#f2a51f', green: '#48dc7d', peach: '#e8927c' };
+const TIER_HEX = { amber: '#e9ab0e', green: '#48dc7d', peach: '#e8927c' };
 
 // ── Framing ──────────────────────────────────────────────────────────────
 // FOV is fixed; the camera sits on the +z axis through the aim point, so the
@@ -562,7 +562,7 @@ function buildSchematic(ctx) {
       noteObjs.push(null);
       continue;
     }
-    const note = makeTextSprite(THREE, node.note, '#686564', 1);
+    const note = makeTextSprite(THREE, node.note, '#91877f', 1);
     note.material.depthTest = false;
     note.material.fog = false;
     note.renderOrder = 4;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Outcry — the living brand book</title>
-<meta name="description" content="Open Outcry: a design language where human judgment speaks in Broadcast, machine evidence answers in Console, and the Tape keeps both attached to live state.">
+<meta name="description" content="Open Outcry: a design language where human judgment speaks in Broadcast, machine evidence answers in Console, and the Tape says where the evidence came from and when it was true.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,17 +14,17 @@
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="brandbook.css">
 </head>
-<body class="reg-console">
+<body class="oo-root oo-print reg-console">
 
 <a class="book-skip" href="#book">Skip to content</a>
 
 <header class="book-top">
   <div class="oo-rail">
-    <span>&gt; <span class="voice">open-outcry</span>/living-brand-book</span>
+    <span class="book-top-id">&gt; <span class="voice">open-outcry</span> / living brand book</span>
     <span class="book-top-right">
-      <span>TOKENS <span class="voice" id="fact-tokens">n/a</span> / COMPONENTS <span class="voice" id="fact-components">n/a</span></span>
-      <span><span class="oo-dot" aria-hidden="true"></span> STATIC · NO BUILD STEP</span>
-      <a class="oo-link" href="https://github.com/ar221/open-outcry">SOURCE</a>
+      <span>Release <span class="voice oo-version" data-release></span></span>
+      <span>Static · no build step</span>
+      <a class="oo-link" href="https://github.com/ar221/open-outcry">Source</a>
     </span>
   </div>
 </header>
@@ -34,57 +34,51 @@
   <nav class="book-tape-nav" id="tape-nav" aria-label="Sections">
     <div class="oo-kicker book-tape-label">// the tape</div>
     <ol>
-      <li><a href="#act-opening-bell" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Opening Bell<span class="book-tape-num">01</span></a></li>
+      <li><a href="#act-opening-bell" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Opening Bell<span class="book-tape-num" aria-hidden="true">01</span></a></li>
       <li class="book-tape-use"><a href="#use-open-outcry" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Use Open Outcry<span class="book-tape-num" aria-hidden="true">↗</span></a></li>
-      <li><a href="#act-the-floor" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>The Floor<span class="book-tape-num">02</span></a></li>
-      <li><a href="#act-two-voices" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Two Voices<span class="book-tape-num">03</span></a></li>
-      <li><a href="#act-the-ledger" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>The Ledger<span class="book-tape-num">04</span></a>
+      <li><a href="#act-the-floor" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>The Floor<span class="book-tape-num" aria-hidden="true">02</span></a></li>
+      <li><a href="#act-two-voices" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Two Voices<span class="book-tape-num" aria-hidden="true">03</span></a></li>
+      <li><a href="#act-the-ledger" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>The Ledger<span class="book-tape-num" aria-hidden="true">04</span></a>
         <ul class="book-tape-sub">
-          <li><a href="#ledger-tokens">tokens</a></li>
-          <li><a href="#ledger-seated">seated fills</a></li>
+          <li><a href="#ledger-tokens">ink roles</a></li>
+          <li><a href="#ledger-seated">tape semantics</a></li>
           <li><a href="#ledger-type">type</a></li>
-          <li><a href="#ledger-hardware">hardware</a></li>
+          <li><a href="#ledger-lines">lines</a></li>
+          <li><a href="#ledger-hardware">interaction</a></li>
           <li><a href="#ledger-states">states</a></li>
+          <li><a href="#ledger-chart">chart</a></li>
+          <li><a href="#ledger-paper">paper</a></li>
+          <li><a href="#ledger-media">media</a></li>
           <li><a href="#ledger-motion">motion</a></li>
         </ul>
       </li>
-      <li><a href="#act-rules" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Rules<span class="book-tape-num">05</span></a></li>
-      <li><a href="#act-receipt" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Receipt<span class="book-tape-num">06</span></a></li>
+      <li><a href="#act-rules" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Rules<span class="book-tape-num" aria-hidden="true">05</span></a></li>
+      <li><a href="#act-receipt" data-tape-stop><span class="book-tape-mark" aria-hidden="true">▸</span><span class="oo-dot" aria-hidden="true"></span>Receipt<span class="book-tape-num" aria-hidden="true">06</span></a></li>
     </ol>
   </nav>
 
   <main class="oo-stage reg-console oo-scanlines" id="book">
 
     <!-- ══ ACT I · OPENING BELL — Broadcast ══════════════════ -->
-    <section class="book-act oo-plate oo-plate--bleed reg-broadcast" id="act-opening-bell" aria-labelledby="h-opening-bell" style="background-color:var(--r-stage); padding-top:0; padding-bottom:0;">
+    <section class="book-act oo-plate oo-plate--bleed reg-broadcast book-act--stage book-act--flush" id="act-opening-bell" aria-labelledby="h-opening-bell">
       <div class="oo-grain oo-overlay" aria-hidden="true"></div>
       <div class="book-u oo-content">
         <div class="book-hero">
           <div class="oo-plate-figure book-plate--portico" data-reveal aria-hidden="true"></div>
           <div class="oo-content">
-            <div class="oo-kicker">&lt; act = <span style="color:var(--oo-terracotta)">"I"</span> &gt; opening bell <span aria-hidden="true">- - - - - -</span></div>
-            <h1 class="book-lockup" id="h-opening-bell" style="margin-top:26px;">
+            <div class="oo-kicker">&lt; act = <span class="voice">"I"</span> &gt; opening bell</div>
+            <h1 class="book-lockup" id="h-opening-bell">
               <span class="book-wordmark">Open Outcry</span>
               <span class="book-thesis">Markets once moved by voice.</span>
             </h1>
-            <p class="book-lede" style="margin-top:26px;">
-              Open Outcry keeps the judgment human and the <em style="color:var(--oo-peach)">evidence inspectable</em>.
+            <p class="book-lede">Open Outcry keeps the judgment human and the <em>evidence inspectable</em>.</p>
+            <p class="oo-read book-opening-read">
+              Broadcast states the judgment. Console shows the evidence. The Tape tells you where it came from and when it was true.
             </p>
-            <p class="book-note" style="margin-top:22px;">
-              One identity, two registers, one tape. <span class="voice">Broadcast</span> is the human voice —
-              coffee-dark surfaces, literary serif, one italic accent phrase per plate; it carries theses,
-              openings and judgment. <span class="voice">Console</span> is the machine voice — green-black CRT,
-              pixel display, amber command ink; it carries mechanisms, data and consequence. The
-              <span class="voice">Tape</span> runs through both: rails, live state, market semantics. Every plate
-              picks one dominant register and quotes the other at most once.
-            </p>
-            <div class="oo-register-quote oo-register-quote--block" style="margin-top:30px; max-width:52ch;">
-              &gt; cat CONTRACT<br>
-              tokens.css        <span class="voice" id="ver-tokens">v1.4</span> · frozen<br>
-              components.css    <span class="voice" id="ver-components">v1.7</span> · frozen<br>
-              registers         <span class="voice">02</span> — console (default) / broadcast<br>
-              promotion         two independent consumers, same friction<br>
-              status            <span class="up">PUBLISHED</span><span class="oo-cursor" aria-hidden="true"></span>
+            <div class="book-actions">
+              <a class="oo-btn oo-pane oo-pane--armed oo-hover" href="#use-open-outcry">Use Open Outcry</a>
+              <a class="oo-link" href="examples/editorial-report.html">Read the report</a>
+              <a class="oo-link" href="examples/market-desk.html">Open the market desk</a>
             </div>
           </div>
         </div>
@@ -93,572 +87,673 @@
 
     <!-- ══ USE OPEN OUTCRY · the adoption plate — Console ════ -->
     <section class="book-act oo-plate" id="use-open-outcry" aria-labelledby="h-use">
-      <div class="oo-kicker">&gt; use = <span class="voice">"open-outcry"</span> · source · recipe · artifacts</div>
-      <h2 class="oo-display-console" id="h-use" style="font-size:clamp(22px,2.8vw,34px); margin-top:14px;">Take the contract.</h2>
-      <p class="book-note" style="margin-top:16px;">
-        Two stylesheets and one specification. No build step, no package manager, no framework, no
-        theme engine. Copy the files, keep the import order, declare one register on the root element —
-        everything else composes from the classes already listed in the Ledger.
+      <div class="oo-kicker">&gt; use = <span class="voice">"open-outcry"</span> · recipe · files · formats</div>
+      <h2 class="oo-display book-display-sub" id="h-use">Take the contract.</h2>
+      <p class="oo-read book-gap">
+        Two stylesheets, three font families and one register class. No build step, package or
+        framework. Copy the recipe below, then compose your own layout.
       </p>
 
-      <div class="oo-grid-3 book-source-row" style="margin-top:22px;">
+      <div class="oo-plate-head book-gap-l">
+        <h3 class="oo-heading">Minimum recipe</h3>
+        <span class="book-tag book-tag--required">Required contract</span>
+      </div>
+      <pre class="book-code book-gap" tabindex="0" aria-label="Minimum recipe, HTML">&lt;!-- Load the three families first: Fraunces variable with italics,
+     Pixelify Sans 600 and JetBrains Mono. --&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Pixelify+Sans:wght@500;600&amp;family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap"&gt;
+
+&lt;!-- Import order matters: tokens declare, components consume. --&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components.css"&gt;
+
+&lt;body class="oo-root reg-broadcast"&gt;
+  &lt;main class="oo-stage"&gt;
+    &lt;header class="oo-rail"&gt;Illustrative report · static snapshot&lt;/header&gt;
+    &lt;article class="oo-plate"&gt;
+      &lt;h1 class="oo-display"&gt;Freeze the source &lt;em&gt;when you publish.&lt;/em&gt;&lt;/h1&gt;
+      &lt;p class="oo-read"&gt;Tomorrow’s price cannot explain yesterday’s decision.&lt;/p&gt;
+      &lt;aside class="oo-register-quote" aria-label="Machine receipt"&gt;
+        &lt;dl class="oo-ledger"&gt;&lt;div&gt;&lt;dt&gt;Refresh&lt;/dt&gt;&lt;dd&gt;None&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+      &lt;/aside&gt;
+    &lt;/article&gt;
+    &lt;footer class="oo-rail oo-rail--foot"&gt;Source: editorial-report.html&lt;/footer&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</pre>
+      <ul class="book-checklist book-gap">
+        <li><span class="voice" aria-hidden="true">▸</span> <span class="voice">.oo-root</span> resets one standalone document: box sizing, margins, body type and form fonts. Embedded plates skip it.</li>
+        <li><span class="voice" aria-hidden="true">▸</span> Declare the register on the body or the owning plate. <span class="voice">.oo-display</span> and <span class="voice">.oo-read</span> follow it; Broadcast has no default.</li>
+        <li><span class="voice" aria-hidden="true">▸</span> Add <span class="voice">oo-print</span> to the body to print on Paper. Page size and pagination stay yours.</li>
+      </ul>
+
+      <div class="oo-grid-3 book-gap-l">
         <div class="oo-pane book-source">
-          <div class="oo-kicker">tokens.css</div>
-          <p class="book-source-role">
-            Variables and the <span class="voice">--r-*</span> register alias layer: surfaces, voice,
-            text ramps, market semantics, type, hardware, seated fills.
-          </p>
+          <div class="oo-plate-head"><h3 class="book-source-name">tokens.css</h3><span class="book-tag book-tag--required">Required</span></div>
+          <p class="book-source-role">Raw values, the release number, spacing, type roles and the register aliases every class reads.</p>
           <a class="oo-btn oo-pane oo-hover book-source-open" href="tokens.css">Open tokens.css</a>
         </div>
         <div class="oo-pane book-source">
-          <div class="oo-kicker">components.css</div>
-          <p class="book-source-role">
-            The classes: panes, frames, rails, tape, kickers, display type, grids, plate figure,
-            register quotation, selection ink.
-          </p>
+          <div class="oo-plate-head"><h3 class="book-source-name">components.css</h3><span class="book-tag book-tag--required">Required</span></div>
+          <p class="book-source-role">Behaviour and appearance: panes, rails, display and reading type, ledgers, fields, quotations, Paper.</p>
           <a class="oo-btn oo-pane oo-hover book-source-open" href="components.css">Open components.css</a>
         </div>
         <div class="oo-pane book-source">
-          <div class="oo-kicker">DESIGN.md</div>
-          <p class="book-source-role">
-            The specification the two files answer to: register law, type rules, layout, elevation,
-            shapes, component contract, do's and don'ts.
-          </p>
+          <div class="oo-plate-head"><h3 class="book-source-name">DESIGN.md</h3><span class="book-tag">Reference</span></div>
+          <p class="book-source-role">The rules the two files answer to: register law, type by task, ink, hardware and the component contract.</p>
           <a class="oo-btn oo-pane oo-hover book-source-open" href="DESIGN.md">Open DESIGN.md</a>
         </div>
       </div>
 
-      <details class="book-recipe">
-        <summary class="book-recipe-summary">Minimal correct composition — fonts, import order, consumer reset, root register, plate</summary>
-        <div class="book-recipe-body">
-<pre class="book-code" tabindex="0">&lt;!-- 1 · three faces, nothing else --&gt;
-&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Pixelify+Sans:wght@500;600&amp;family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap"&gt;
-
-&lt;!-- 2 · import order is load-bearing: tokens declare, components consume --&gt;
-&lt;link rel="stylesheet" href="tokens.css"&gt;
-&lt;link rel="stylesheet" href="components.css"&gt;
-
-&lt;!-- 3 · the consumer's reset. The contract owns CLASSES, never bare
-         elements, so it ships none: without this block the page is a
-         white Times document with dark panes floating on it. --&gt;
-&lt;style&gt;
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    background-color: var(--oo-void);   /* the stage paints its own fill */
-    color: var(--r-fg);
-    font-family: var(--oo-font-mono);
-    font-size: var(--oo-type-body);
-    line-height: 1.6;
-  }
-&lt;/style&gt;
-
-&lt;!-- 4 · declare ONE register on the root element --&gt;
-&lt;body class="reg-console"&gt;
-
-  &lt;!-- 5 · stage → plate → content --&gt;
-  &lt;main class="oo-stage oo-scanlines"&gt;
-    &lt;section class="oo-plate"&gt;
-      &lt;div class="oo-kicker"&gt;&amp;gt; provenance = "static"&lt;/div&gt;
-
-      &lt;!-- Console display. On a reg-broadcast page swap the class:
-           .oo-display-broadcast, or the plate speaks in Pixelify. --&gt;
-      &lt;h1 class="oo-display-console"&gt;Cite it once.&lt;/h1&gt;
-
-      &lt;div class="oo-pane" style="padding:20px"&gt;
-        &lt;p class="oo-prose"&gt;A published note carries its own source line.
-        A lookup at read time is a dependency, not a citation.&lt;/p&gt;
-      &lt;/div&gt;
-    &lt;/section&gt;
-  &lt;/main&gt;
-&lt;/body&gt;</pre>
-          <p class="book-note book-recipe-note">
-            The register class is not decoration, but it is not the whole story: tokens.css
-            declares the Console aliases on <span class="voice">:root</span> as well as on
-            <span class="voice">.reg-console</span>, so an unclassed page silently renders Console.
-            What it loses is <span class="voice">::selection</span>, which is scoped strictly to the
-            two register classes and reverts to the OS blue-grey highlight this language bans.
-          </p>
-          <p class="book-note book-recipe-note">
-            Broadcast has no <span class="voice">:root</span> fallback at all — it needs
-            <span class="voice">.reg-broadcast</span>, and it needs the display class swapped with it.
-            <span class="voice">.oo-display-console</span> hardcodes Pixelify and amber rather than
-            reading <span class="voice">--r-display</span>, so a Broadcast plate that keeps it is a
-            serif page shouting in pixel type.
-          </p>
-        </div>
-      </details>
-
-      <div class="oo-kicker" style="margin-top:38px;">&gt; artifacts · one subject, three surfaces</div>
-      <p class="book-note" style="margin-top:12px;">
-        All three compose the same explicitly illustrative subject — <span class="voice">choosing static
-        provenance for a published research note</span> — so what differs between them is composition,
-        not content. Specimen material throughout; no live personal, account or service data.
-      </p>
-      <div class="oo-grid-3 book-source-row" style="margin-top:18px;">
-        <div class="oo-pane book-source">
-          <div class="oo-kicker">editorial report</div>
-          <p class="book-source-role">
-            Sustained reading, Broadcast dominant: claim, argument, evidence, cost, alternatives,
-            sources, one machine receipt.
-          </p>
-          <a class="oo-btn oo-pane oo-hover book-source-open" href="examples/editorial-report.html">Open the report</a>
-        </div>
-        <div class="oo-pane book-source">
-          <div class="oo-kicker">decision brief</div>
-          <p class="book-source-role">
-            One page that has to be acted on: the decision, its consequences, the alternatives it
-            closes, and the evidence under it.
-          </p>
-          <a class="oo-btn oo-pane oo-hover book-source-open" href="examples/decision-brief.html">Open the brief</a>
-        </div>
-        <div class="oo-pane book-source">
-          <div class="oo-kicker">presentation</div>
-          <p class="book-source-role">
-            Cover and body at projection scale: display type, deliberate void, and provenance carried
-            on a static rail rather than a footnote.
-          </p>
-          <a class="oo-btn oo-pane oo-hover book-source-open" href="examples/presentation.html">Open the deck</a>
-        </div>
+      <div class="oo-plate-head book-gap-l">
+        <h3 class="oo-heading">Formats</h3>
+        <span class="book-tag">Optional composition</span>
       </div>
-      <p class="book-caption" style="margin-top:14px;">
-        three examples · one consumer family, not two independent consumers · their composition stays
-        consumer-local, so nothing here is promotion evidence
+      <p class="oo-read book-gap">
+        Each example composes the contract with its own local layout. Read one before you build the
+        same format; copy its layout only if it fits your job.
+      </p>
+      <ul class="book-formats book-gap">
+        <li><a class="book-format-link" href="examples/editorial-report.html">Editorial report</a><span class="book-format-reg">Broadcast</span><span class="book-format-role">Sustained reading: claim, argument and one machine receipt. Prints on three A4 pages.</span></li>
+        <li><a class="book-format-link" href="examples/decision-brief.html">Decision brief</a><span class="book-format-reg">Broadcast</span><span class="book-format-role">One page to act on: the decision, its consequences and the evidence under it.</span></li>
+        <li><a class="book-format-link" href="examples/presentation.html">Presentation</a><span class="book-format-reg">Mixed by slide</span><span class="book-format-role">Projection scale: five slides, one first read each, provenance on a static rail.</span></li>
+        <li><a class="book-format-link" href="examples/field-manual.html">Illustrated manual</a><span class="book-format-reg">Console</span><span class="book-format-role">Reference manual with section search, captioned instructional media and labelled tables.</span></li>
+        <li><a class="book-format-link" href="examples/market-desk.html">Market desk</a><span class="book-format-reg">Console</span><span class="book-format-role">Data desk: a labelled chart, signed changes, missing and stale values, and a symbol search.</span></li>
+      </ul>
+      <p class="book-caption book-gap">
+        Illustrative subjects only. Their layout stylesheets, and this book's
+        <span class="voice">brandbook.css</span> and <span class="voice">brandbook.js</span>, are consumer
+        composition, not contract.
       </p>
     </section>
 
     <!-- ══ ACT II · THE FLOOR — Broadcast, Tape as mechanism ══ -->
-    <section class="book-act oo-plate oo-plate--bleed reg-broadcast" id="act-the-floor" aria-labelledby="h-the-floor" style="background-color:var(--r-stage);">
-      <div class="book-floor-plate" aria-hidden="true">
-        <div class="oo-plate-figure book-plate--crowd" data-reveal></div>
-      </div>
-      <div class="oo-content book-u">
-        <div>
-          <div class="oo-kicker">&lt; act = <span style="color:var(--oo-terracotta)">"II"</span> &gt; the floor</div>
-          <h2 class="book-fit book-masthead" id="h-the-floor" style="margin-top:18px;">
-            <span><span>The tape is not decoration.</span></span>
-            <span aria-hidden="true">The tape is not decoration.</span>
-          </h2>
-          <p class="book-note" style="margin-top:22px;">
-            A tape earns its place by reporting state, provenance and continuity. If it communicates
-            nothing it is a moving ornament and should be deleted. The strip below reports facts this
-            document owns — counted live from the stylesheets the page actually loaded, not typed in.
-          </p>
+    <section class="book-act oo-plate oo-plate--bleed reg-broadcast book-act--stage" id="act-the-floor" aria-labelledby="h-the-floor">
+      <div class="book-floor-head">
+        <div class="book-floor-plate" aria-hidden="true">
+          <div class="oo-plate-figure book-plate--crowd" data-reveal></div>
+        </div>
+        <div class="oo-content book-u">
+          <div>
+            <div class="oo-kicker">&lt; act = <span class="voice">"II"</span> &gt; the floor</div>
+            <h2 class="book-fit book-masthead" id="h-the-floor">
+              <span><span>The tape is not decoration.</span></span>
+              <span aria-hidden="true">The tape is not decoration.</span>
+            </h2>
+            <p class="oo-read book-gap">
+              A tape earns its place by reporting state, provenance and continuity. If it communicates
+              nothing it is a moving ornament and should be deleted. The record below was read from the
+              stylesheets this page loaded.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div class="oo-grid-4 oo-content" style="margin-top:32px;">
-        <div class="oo-pane oo-stat">
-          <span class="oo-kicker">Tokens</span>
-          <span class="oo-stat-value voice" id="stat-tokens">n/a</span>
-          <span class="oo-stat-delta">counted in tokens.css via CSSOM</span>
-        </div>
-        <div class="oo-pane oo-stat">
-          <span class="oo-kicker">Component classes</span>
-          <span class="oo-stat-value voice" id="stat-components">n/a</span>
-          <span class="oo-stat-delta">counted in components.css via CSSOM</span>
-        </div>
-        <div class="oo-pane oo-stat">
-          <span class="oo-kicker">Registers</span>
-          <span class="oo-stat-value voice">02</span>
-          <span class="oo-stat-delta">console (default) · broadcast</span>
-        </div>
-        <div class="oo-pane oo-stat">
-          <span class="oo-kicker">CSS labs</span>
-          <span class="oo-stat-value voice">07</span>
-          <span class="oo-stat-delta">evidence, not contract</span>
-        </div>
-      </div>
+      <dl class="oo-ledger oo-content book-readout" aria-label="Contract readout">
+        <div><dt>Release</dt><dd><span class="book-readout-value" id="readout-release">Unavailable</span><span class="book-readout-source">--oo-release in the loaded tokens.css</span></dd></div>
+        <div><dt>Tokens</dt><dd><span class="book-readout-value" id="readout-tokens">Unavailable</span><span class="book-readout-source">distinct --oo- names counted in tokens.css through the CSSOM</span></dd></div>
+        <div><dt>Component classes</dt><dd><span class="book-readout-value" id="readout-components">Unavailable</span><span class="book-readout-source">distinct .oo- classes counted in components.css through the CSSOM</span></dd></div>
+        <div><dt>Registers</dt><dd><span class="book-readout-value">2</span><span class="book-readout-source">Console (default) and Broadcast, authored in tokens.css</span></dd></div>
+      </dl>
 
-      <div class="oo-tape oo-content" style="margin-top:28px;" aria-hidden="true">
-        <div class="oo-tickwrap" id="tape-crawl"></div>
+      <div class="oo-rail oo-content book-static-tape">
+        <span>&gt; static book · read once when this page loaded</span>
+        <span>no live feed · no refresh</span>
       </div>
-      <p class="book-caption oo-content" style="margin-top:10px;">
-        moving crawl · decorative duplicate of the figures above · never holds a control
-      </p>
     </section>
 
     <!-- ══ ACT III · TWO VOICES ══════════════════════════════ -->
     <section class="book-act oo-plate" id="act-two-voices" aria-labelledby="h-two-voices">
-      <div class="oo-kicker">// act 03 · two voices — one subject</div>
-      <div class="reg-broadcast" style="margin-top:18px;">
+      <div class="oo-kicker">// act 03 · two voices — one decision</div>
+      <div class="reg-broadcast book-gap">
         <h2 class="book-fit book-masthead" id="h-two-voices">
           <span><span>A decision begins as a sentence.</span></span>
           <span aria-hidden="true">A decision begins as a sentence.</span>
         </h2>
       </div>
-      <p class="book-note" style="margin-top:20px;">
-        Register law is not two mood boards. It is one subject handled twice: the human states the
-        judgment, the machine records the consequence. The machine never imitates the voice, and the
-        voice never pretends to be evidence.
+      <p class="oo-read book-gap">
+        The same decision, read in both directions. The claim opens a machine receipt; the record
+        opens an operator note. Each control opens one inset. The plate around it keeps its
+        register.
       </p>
 
-      <div class="book-sequence" style="margin-top:34px;">
+      <div class="book-sequence book-gap-l">
 
-        <!-- Broadcast plate -->
-        <article class="oo-pane book-voice-plate reg-broadcast" style="background-color:var(--oo-broadcast-stage);">
+        <article class="oo-pane oo-pane--roomy book-voice-plate reg-broadcast" aria-labelledby="h-voice-claim">
           <div class="oo-grain oo-overlay" aria-hidden="true"></div>
           <div class="oo-content">
-            <div class="oo-kicker">&lt; register = <span style="color:var(--oo-terracotta)">"broadcast"</span> &gt; dominant</div>
-            <p class="oo-display-broadcast" style="font-size:clamp(26px,3.2vw,40px); margin-top:16px;">
+            <div class="oo-kicker">&lt; register = <span class="voice">"broadcast"</span> &gt; the claim</div>
+            <h3 class="oo-display book-voice-display" id="h-voice-claim">
               We stop shipping the theme switcher. It was <em>a costume, not a register</em>.
-            </p>
-            <p class="book-note" style="margin-top:18px;">
-              Judgment, stated once, in the operator's own words. Serif, warm surface, a single italic
-              peach phrase. No metrics, no proof — that is the other plate's job.
+            </h3>
+            <p class="oo-read book-gap">
+              A register tells the reader who is speaking. A theme switch repaints both the judgment
+              and the evidence.
             </p>
             <div class="book-reveal">
               <button type="button" class="oo-btn oo-pane oo-hover" id="btn-receipt"
                       aria-expanded="false" aria-controls="quote-receipt">Show machine receipt</button>
-              <div class="oo-register-quote oo-register-quote--block" id="quote-receipt" hidden>
-                &gt; git log --oneline -1 -- index.html<br>
-                <span class="voice">register toggle retired</span> · quotation reveal replaces it<br>
-                scope: one inset · dominant register unchanged
-              </div>
+              <aside class="oo-register-quote" id="quote-receipt" aria-label="Machine receipt" hidden>
+                <dl class="oo-ledger">
+                  <div><dt>Decision</dt><dd>Retire the whole-page register toggle</dd></div>
+                  <div><dt>Replaced by</dt><dd>One quotation inset per plate</dd></div>
+                  <div><dt>Scope</dt><dd>The inset only; the dominant register stays</dd></div>
+                  <div><dt>State</dt><dd><span class="up">✓ Applied</span> · specimen</dd></div>
+                </dl>
+              </aside>
             </div>
           </div>
         </article>
 
-        <!-- Console plate -->
-        <article class="oo-pane oo-scanlines book-voice-plate reg-console" style="background-color:var(--oo-console-stage);">
+        <article class="oo-pane oo-pane--roomy oo-scanlines book-voice-plate reg-console" aria-labelledby="h-voice-record">
           <div class="oo-scanbeam" aria-hidden="true"></div>
           <div class="oo-content">
-            <div class="oo-kicker">&gt; register = <span class="voice">console</span> · dominant</div>
-            <h3 class="oo-display-console" style="font-size:clamp(22px,2.6vw,32px); margin-top:14px;">Decision receipt.</h3>
-            <dl class="book-receipt" style="padding:18px 0 0; line-height:1.9;">
-              <dt>Intent</dt><dd>retire the whole-page register toggle</dd>
-              <dt>Input</dt><dd>register law §1 · quotation clause</dd>
-              <dt>Action</dt><dd>per-plate quotation control, <span class="voice">aria-expanded</span></dd>
-              <dt>Evidence</dt><dd>inset only; dominant register never repaints</dd>
-              <dt>State</dt><dd><span class="up">APPLIED</span> · <span class="book-badge">specimen</span></dd>
+            <div class="oo-kicker">&gt; register = <span class="voice">console</span> · the record</div>
+            <h3 class="oo-display book-voice-display" id="h-voice-record">Decision receipt.</h3>
+            <dl class="oo-ledger book-gap">
+              <div><dt>Intent</dt><dd>Retire the whole-page register toggle</dd></div>
+              <div><dt>Input</dt><dd>Register law: one dominant voice per plate</dd></div>
+              <div><dt>Action</dt><dd>Per-plate quotation control with <span class="voice">aria-expanded</span></dd></div>
+              <div><dt>Evidence</dt><dd>Opening a quotation changes the inset only</dd></div>
+              <div><dt>State</dt><dd><span class="up">✓ Applied</span> · specimen</dd></div>
             </dl>
             <div class="book-reveal">
               <button type="button" class="oo-btn oo-pane oo-hover" id="btn-note"
                       aria-expanded="false" aria-controls="quote-note">Show operator note</button>
-              <blockquote class="book-operator-note" id="quote-note" hidden>
-                “A toggle that repaints the whole page teaches the reader that register is a skin.
-                It is a <em>claim about who is speaking</em>.”
-              </blockquote>
+              <aside class="oo-register-quote reg-broadcast" id="quote-note" aria-label="Operator note" hidden>
+                <p class="oo-read">
+                  “A toggle that repaints the whole page teaches the reader that register is a skin.
+                  It is a <em>claim about who is speaking</em>.”
+                </p>
+              </aside>
             </div>
           </div>
         </article>
       </div>
 
-      <p class="book-caption" style="margin-top:16px;">
-        two plates · one subject · each dominant in its own region — never a 50/50 split on one plate
+      <p class="book-caption book-gap">
+        Two plates, one decision. Each is dominant in its own region; neither splits 50/50.
       </p>
     </section>
 
     <!-- ══ ACT IV · THE LEDGER — Console ═════════════════════ -->
     <section class="book-act oo-plate" id="act-the-ledger" aria-labelledby="h-the-ledger">
       <div class="oo-kicker">// act 04 · the ledger — the system under dense content</div>
-      <h2 class="book-fit book-masthead book-masthead--console" id="h-the-ledger" style="margin-top:16px;">
+      <h2 class="book-fit book-masthead book-masthead--console" id="h-the-ledger">
         <span><span>The ledger.</span></span>
         <span aria-hidden="true">The ledger.</span>
       </h2>
 
-      <nav class="book-subnav" aria-label="Ledger sections">
-        <span class="oo-kicker book-subnav-label">// jump to</span>
-        <a href="#ledger-tokens">tokens</a>
-        <a href="#ledger-seated">seated fills</a>
+      <nav class="book-subnav book-gap" aria-label="Ledger sections">
+        <span class="book-subnav-label">Jump to</span>
+        <a href="#ledger-tokens">ink roles</a>
+        <a href="#ledger-seated">tape semantics</a>
         <a href="#ledger-type">type</a>
-        <a href="#ledger-hardware">hardware</a>
+        <a href="#ledger-lines">lines</a>
+        <a href="#ledger-hardware">interaction</a>
         <a href="#ledger-states">states</a>
+        <a href="#ledger-chart">chart</a>
+        <a href="#ledger-paper">paper</a>
+        <a href="#ledger-media">media</a>
         <a href="#ledger-motion">motion</a>
       </nav>
 
-      <!-- IV-A -->
-      <h3 class="oo-kicker book-sub" id="ledger-tokens" style="margin-top:44px; color:var(--r-fg-dim);">IV-A · token ledger</h3>
-      <p class="book-note" style="margin-top:10px;">
-        Values are read from the loaded stylesheet at runtime, so this table cannot drift from
-        <span class="voice">tokens.css</span>. Cells abut at <span class="voice">gap: 0</span> and are framed by
-        four zero-blur box-shadows rather than borders, so every seam stays one stroke wide.
+      <!-- IV-A · ink roles -->
+      <h3 class="book-sub oo-heading" id="ledger-tokens">IV-A · Ink roles</h3>
+      <p class="oo-read book-gap">
+        Each value was resolved by this browser from the loaded tokens.css, once per register and
+        once on Paper. Components read these roles, never a raw swatch, so one register class changes
+        the whole plate.
       </p>
-      <div class="book-ledger" id="token-ledger" style="margin-top:18px;"></div>
+      <div class="book-scroll book-gap" role="region" aria-labelledby="cap-roles" tabindex="0">
+        <table class="book-table book-role-table">
+          <caption id="cap-roles">Register roles · resolved sRGB · read at runtime</caption>
+          <thead>
+            <tr><th scope="col">Role</th><th scope="col">Console</th><th scope="col">Broadcast</th><th scope="col">Paper · Console</th><th scope="col">Paper · Broadcast</th></tr>
+          </thead>
+          <tbody id="role-ledger">
+            <tr><th scope="row">Roles</th><td colspan="4">Unavailable: brandbook.js did not run</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="role-probes" hidden>
+        <div class="reg-console" data-probe="console"></div>
+        <div class="reg-broadcast" data-probe="broadcast"></div>
+        <div class="oo-paper">
+          <div class="reg-console" data-probe="paper-console"></div>
+          <div class="reg-broadcast" data-probe="paper-broadcast"></div>
+        </div>
+      </div>
 
-      <h3 class="oo-kicker book-sub" id="ledger-seated" style="margin-top:34px; color:var(--r-fg-dim);">IV-A2 · a semantic is ink; seat it before you fill with it</h3>
-      <p class="book-note" style="margin-top:10px;">
-        The market tokens are tuned as ink on the stage. Used raw as a fill they are neon slabs that
-        break the void law, so a fill is the same token mixed into the surface beneath it —
-        <span class="voice">color-mix(in srgb, var(--oo-green) 18%, var(--r-stage))</span>. No new colour
-        decision. The zero-state rule holds in both columns: a zero keeps base ink.
+      <!-- IV-B · tape semantics -->
+      <h3 class="book-sub oo-heading" id="ledger-seated">IV-B · Tape semantics</h3>
+      <p class="oo-read book-gap">
+        Up, down and caution are ink. To fill a cell, seat the ink into the stage at 14%. Every value
+        carries a sign or a word as well as a colour. Missing data is not zero, and an empty count
+        stays neutral.
       </p>
-      <div class="oo-grid-2 oo-grid-2--wide" style="margin-top:18px;">
-        <div class="oo-pane" style="padding:16px;">
-          <div class="oo-kicker" style="margin-bottom:10px;">raw token as fill — prohibited</div>
-          <div class="book-ledger">
-            <div class="book-ledger-row oo-frame" style="background-color:var(--oo-green); color:var(--oo-void);"><span>EURUSD</span><span>+1.4R</span><span class="book-ledger-role" style="color:var(--oo-void)">neon slab</span></div>
-            <div class="book-ledger-row oo-frame" style="background-color:var(--oo-red); color:var(--oo-void);"><span>GBPJPY</span><span>-0.8R</span><span class="book-ledger-role" style="color:var(--oo-void)">neon slab</span></div>
-            <div class="book-ledger-row oo-frame"><span>XAUUSD</span><span>0.0R</span><span class="book-ledger-role">zero keeps base ink</span></div>
+      <div class="book-scroll book-gap" role="region" aria-labelledby="cap-tape" tabindex="0">
+        <table class="book-table book-table--figures">
+          <caption id="cap-tape">Session change · USD · illustrative values</caption>
+          <thead>
+            <tr><th scope="col">Symbol</th><th scope="col">Last</th><th scope="col">Change</th><th scope="col">State</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SPY</th><td>738.93</td><td class="up book-seat-up">▲ +0.75</td><td>Up</td></tr>
+            <tr><th scope="row">QQQ</th><td>684.23</td><td class="down book-seat-down">▼ −7.73</td><td>Down</td></tr>
+            <tr><th scope="row">TLT</th><td>83.25</td><td>· 0.00</td><td>Unchanged</td></tr>
+            <tr><th scope="row">GLD</th><td>—</td><td>—</td><td>Missing: no observation</td></tr>
+            <tr><th scope="row">IWM</th><td>291.17</td><td class="book-seat-warn">⚠ −0.92</td><td>Stale: last read 2 sessions ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="book-caption book-gap">
+        The full desk, with search and a chart, is in <a class="oo-link" href="examples/market-desk.html">the market desk</a>.
+      </p>
+
+      <!-- IV-C · type -->
+      <h3 class="book-sub oo-heading" id="ledger-type">IV-C · Type by task</h3>
+      <p class="oo-read book-gap">
+        Fraunces may carry sustained Broadcast prose. A price, a date rail, a navigation item, a path
+        or a button stays in mono, even halfway through an essay. No fourth family.
+      </p>
+      <div class="book-type-list book-gap">
+        <div class="book-type-row reg-broadcast">
+          <div class="book-type-spec"><b>Broadcast display</b><span>Fraunces 560 · 40–96px · 1.08 · one italic phrase</span></div>
+          <p class="oo-display book-type-sample">Freeze the source <em>when you publish.</em></p>
+        </div>
+        <div class="book-type-row reg-console">
+          <div class="book-type-spec"><b>Console display</b><span>Pixelify Sans 600 · 36–88px · 1.05 · short, uppercase, with a period</span></div>
+          <p class="oo-display book-type-sample">Order rejected.</p>
+        </div>
+        <div class="book-type-row reg-broadcast">
+          <div class="book-type-spec"><b>Section heading</b><span>Register display · 26–40px · 1.16 · no fit-to-width</span></div>
+          <p class="oo-heading book-type-sample">Two questions, two sources</p>
+        </div>
+        <div class="book-type-row reg-broadcast">
+          <div class="book-type-spec"><b>Broadcast reading</b><span>Fraunces 400 · 20px/1.55 (18px narrow) · 64ch · real italics</span></div>
+          <p class="oo-read book-type-sample">A live lookup keeps a dashboard useful. The same lookup can change the evidence beneath a <em>dated argument</em>.</p>
+        </div>
+        <div class="book-type-row reg-console">
+          <div class="book-type-spec"><b>Console reading</b><span>JetBrains Mono 400 · 16px/1.65 · up to 68ch</span></div>
+          <p class="oo-read book-type-sample">Reading the source… The affected region is marked busy until the record arrives.</p>
+        </div>
+        <div class="book-type-row reg-console">
+          <div class="book-type-spec"><b>Evidence and controls</b><span>JetBrains Mono 14px/1.5 · controls 700 · tabular figures</span></div>
+          <p class="book-type-sample book-type-evidence">SPY 738.93 ▲ +0.75 · source: examples/market-desk.html · −1,204,880.00</p>
+        </div>
+        <div class="book-type-row reg-console">
+          <div class="book-type-spec"><b>Auxiliary mark</b><span>JetBrains Mono 12px/1.4 · a redundant marker only</span></div>
+          <p class="book-type-sample book-type-aux"><span aria-hidden="true">01</span> <span class="book-type-aux-note">duplicates a visible chapter name; never the only value</span></p>
+        </div>
+      </div>
+
+      <!-- IV-D · lines -->
+      <h3 class="book-sub oo-heading" id="ledger-lines">IV-D · Lines</h3>
+      <p class="oo-read book-gap">
+        Three line levels, all 1px. A hairline is optional rhythm. A structural rule breaks sections.
+        A control edge is the boundary a reader needs to find an input, so it must hold 3:1 against
+        its neighbours.
+      </p>
+      <div class="book-lines book-gap">
+        <div class="book-line-row"><span class="book-line book-line--hair" aria-hidden="true"></span><b>Hairline</b><span>Rhythm between rows that are already distinguishable.</span></div>
+        <div class="book-line-row"><span class="book-line book-line--structure" aria-hidden="true"></span><b>Structure</b><span>Section breaks and edges of panes nobody acts on.</span></div>
+        <div class="book-line-row"><span class="book-line book-line--control" aria-hidden="true"></span><b>Control edge</b><span>Inputs and buttons, on stage or on a pane.</span></div>
+      </div>
+      <div class="book-compare book-gap">
+        <div class="book-case book-case--ok">
+          <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+          <span class="book-field-demo book-field-demo--control" aria-hidden="true">Symbol</span>
+          <p>The field edge uses the control role, so the input is findable without focus.</p>
+        </div>
+        <div class="book-case book-case--no">
+          <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+          <span class="book-field-demo book-field-demo--hair" aria-hidden="true">Symbol</span>
+          <p>The same field on a hairline: the boundary drops below 3:1 and the input disappears into the pane.</p>
+        </div>
+      </div>
+
+      <!-- IV-E · interaction -->
+      <h3 class="book-sub oo-heading" id="ledger-hardware">IV-E · Interaction</h3>
+      <p class="oo-read book-gap">
+        Hover may ignite a border. Press inverts to dark text on voice. Focus is a separate 2px
+        outline with a 2px offset. Controls keep a 44px minimum height; links stay underlined
+        without hover.
+      </p>
+      <div class="oo-grid-2 book-gap">
+        <div class="oo-pane book-controls">
+          <div class="book-controls-row">
+            <button type="button" class="oo-btn oo-pane oo-hover">Default</button>
+            <button type="button" class="oo-btn oo-pane oo-pane--armed oo-hover">Primary</button>
+            <button type="button" class="oo-btn oo-pane" disabled>Disabled</button>
           </div>
+          <p class="book-caption">Inline link: <a class="oo-link" href="#ledger-hardware">return to interaction</a></p>
         </div>
-        <div class="oo-pane" style="padding:16px;">
-          <div class="oo-kicker" style="margin-bottom:10px;">seated fill — sanctioned</div>
-          <div class="book-ledger">
-            <div class="book-ledger-row oo-frame" style="background-color:var(--r-seat-up);"><span>EURUSD</span><span class="up">+1.4R</span><span class="book-ledger-role">18% into the stage</span></div>
-            <div class="book-ledger-row oo-frame" style="background-color:var(--r-seat-down);"><span>GBPJPY</span><span class="down">-0.8R</span><span class="book-ledger-role">18% into the stage</span></div>
-            <div class="book-ledger-row oo-frame"><span>XAUUSD</span><span>0.0R</span><span class="book-ledger-role">zero keeps base ink</span></div>
-          </div>
+        <div class="oo-pane book-controls">
+          <label class="book-label" for="demo-period">Period</label>
+          <select class="oo-field" id="demo-period" aria-describedby="demo-period-help">
+            <option>30 sessions</option>
+            <option>60 sessions</option>
+            <option>90 sessions</option>
+          </select>
+          <p class="book-caption" id="demo-period-help">Native select · visible label · 16px input text</p>
         </div>
       </div>
 
-      <!-- IV-B -->
-      <h3 class="oo-kicker book-sub" id="ledger-type" style="margin-top:44px; color:var(--r-fg-dim);">IV-B · type has three jobs</h3>
-      <div class="oo-grid-3" style="margin-top:18px;">
-        <div class="oo-pane" style="padding:22px;">
-          <div class="oo-kicker">Fraunces · judgment</div>
-          <p style="font-family:var(--oo-font-serif); font-size:26px; line-height:1.15; margin-top:14px; color:var(--oo-fg-warm);">
-            Thesis, quotation, <em style="color:var(--oo-peach)">the accent phrase</em>.
-          </p>
-          <p class="book-caption" style="margin-top:14px;">variable opsz + ital · broadcast display only</p>
-        </div>
-        <div class="oo-pane" style="padding:22px;">
-          <div class="oo-kicker">Pixelify Sans · mechanism</div>
-          <p class="oo-display-console" style="font-size:26px; margin-top:14px;">Alert. Command.</p>
-          <p class="book-caption" style="margin-top:14px;">all caps · short phrase · trailing period</p>
-        </div>
-        <div class="oo-pane" style="padding:22px;">
-          <div class="oo-kicker">JetBrains Mono · evidence</div>
-          <p style="font-size:14px; line-height:1.8; margin-top:14px;">
-            body · rails · controls · labels · <span style="font-variant-numeric:tabular-nums;">1234567890</span>
-          </p>
-          <p class="book-caption" style="margin-top:14px;">everything that must be counted or clicked</p>
-        </div>
-      </div>
-      <div class="oo-pane" style="margin-top:16px; padding:18px 20px;">
-        <div class="oo-kicker">longest-string specimen · the mobile floor</div>
-        <p style="margin-top:12px; font-size:13px; overflow-wrap:anywhere;">
-          <span class="voice">--oo-broadcast-stage</span> · <span class="voice">.oo-register-quote--block</span> ·
-          <span style="font-variant-numeric:tabular-nums;">-1,204,880.00</span> ·
-          <span class="voice">prefers-reduced-motion: reduce</span>
-        </p>
-        <p class="book-caption" style="margin-top:12px;">
-          fit-to-measure is restricted to the four chapter mastheads on this page. Body and component
-          type never use it — the technique puts the string in the DOM twice, which is correct for a
-          masthead and wrong for prose.
-        </p>
-      </div>
-
-      <!-- IV-C -->
-      <h3 class="oo-kicker book-sub" id="ledger-hardware" style="margin-top:44px; color:var(--r-fg-dim);">IV-C · hardware earns its frame</h3>
-      <p class="book-note" style="margin-top:10px;">
-        A frame means the object is independent, actionable, or an explicit specimen. Anything else is
-        card carpet.
+      <!-- IV-F · states -->
+      <h3 class="book-sub oo-heading" id="ledger-states">IV-F · States say what happened</h3>
+      <p class="oo-read book-gap">
+        Every state names itself in words. A green dot alone proves nothing, and missing values are
+        never reported as zero. Search the table to try the no-match state.
       </p>
-      <div class="oo-grid-3" style="margin-top:18px;">
-        <div class="oo-pane" style="padding:20px;">
-          <div class="oo-kicker">pane</div>
-          <p class="book-caption" style="margin-top:10px;">smoky fill · 1px stroke · 2px radius ceiling</p>
+      <div class="book-filter book-gap">
+        <label class="book-label" for="state-filter">Filter states</label>
+        <div class="book-filter-row">
+          <input class="oo-field" id="state-filter" type="search" autocomplete="off" spellcheck="false" aria-describedby="state-filter-count">
+          <button type="button" class="oo-btn oo-pane oo-hover" id="state-filter-reset">Clear search</button>
         </div>
-        <div class="oo-pane oo-pane--armed" style="padding:20px;">
-          <div class="oo-kicker">pane · armed</div>
-          <p class="book-caption" style="margin-top:10px;">amber stroke — the object is live</p>
-        </div>
-        <div class="oo-pane oo-hover" style="padding:20px;">
-          <div class="oo-kicker">pane · hover-arm</div>
-          <p class="book-caption" style="margin-top:10px;">hover ignites · click inverts black-on-voice</p>
-        </div>
+        <p class="book-caption" id="state-filter-count" role="status" aria-live="polite">6 of 6 states</p>
       </div>
-      <div class="oo-grid-3" style="margin-top:16px; align-items:start;">
-        <div class="oo-pane" style="padding:20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-          <button type="button" class="oo-btn oo-pane oo-hover">Default</button>
-          <button type="button" class="oo-btn oo-pane oo-pane--armed oo-hover">Primary</button>
-          <a class="oo-link" href="#act-the-ledger">a link</a>
-        </div>
-        <div class="oo-pane oo-warning" style="padding:20px;">
-          <div class="oo-kicker">▸ warning</div>
-          <p class="book-caption" style="margin-top:10px; color:var(--r-fg-dim);">
-            red stroke and red kicker · the state is named in text, never colour alone
-          </p>
-        </div>
-        <div class="oo-pane oo-stat">
-          <span class="oo-kicker">pending</span>
-          <span class="oo-stat-value">0</span>
-          <span class="oo-stat-delta">zero-state law · a red 0 is a false alarm</span>
-        </div>
+      <div class="book-scroll book-gap" role="region" aria-labelledby="cap-states" tabindex="0">
+        <table class="book-table book-state-table">
+          <caption id="cap-states">Conditions · what the reader sees · what it must never imply</caption>
+          <thead><tr><th scope="col">Condition</th><th scope="col">User sees</th><th scope="col">Never imply</th></tr></thead>
+          <tbody id="state-rows">
+            <tr><th scope="row">Loading</th><td>“Reading the source…” and the affected region marked busy</td><td>A successful zero or live data</td></tr>
+            <tr><th scope="row">Empty</th><td>“No records in this period.” with the period named</td><td>Failure</td></tr>
+            <tr><th scope="row">No search match</th><td>“No matching sections.” plus Clear search</td><td>An empty source</td></tr>
+            <tr><th scope="row">Partial or stale</th><td>Last successful time, missing scope and the values still available</td><td>Freshness</td></tr>
+            <tr><th scope="row">Failure</th><td>The failed source by name, and Retry only when it works</td><td>That missing values are zero</td></tr>
+            <tr><th scope="row">Success</th><td>A named outcome with a source or timestamp where relevant</td><td>That a green dot alone proves it</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="oo-rail" style="margin-top:20px;">
-        <span>&gt; rail · path + state</span>
-        <span><span class="oo-dot" aria-hidden="true"></span> specimen</span>
+      <p class="book-caption book-empty" id="state-empty" hidden>No matching states. Clear search to see all six.</p>
+
+      <!-- IV-G · chart -->
+      <h3 class="book-sub oo-heading" id="ledger-chart">IV-G · Charts</h3>
+      <p class="oo-read book-gap">
+        A plot states its question, unit, period, source and finding, and keeps a readable table
+        beside it. This specimen counts the contract this page loaded. One revision is available, so it
+        shows two labelled bars, not a trend.
+      </p>
+      <figure class="oo-pane book-chart book-gap" aria-labelledby="chart-question">
+        <div class="oo-plate-head">
+          <h4 class="book-chart-q" id="chart-question">How large is the loaded contract?</h4>
+          <span class="book-caption">Unit: distinct names · Period: this page load</span>
+        </div>
+        <div class="book-bars" id="chart-bars" aria-hidden="true"></div>
+        <figcaption class="book-chart-finding" id="chart-finding">Unavailable: brandbook.js did not run, so nothing was counted.</figcaption>
+        <table class="book-table book-table--figures book-chart-table">
+          <caption>Loaded contract · count of distinct names</caption>
+          <thead><tr><th scope="col">Stylesheet</th><th scope="col">Counted</th><th scope="col">Count</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">tokens.css</th><td>--oo- custom properties</td><td id="chart-tokens">Unavailable</td></tr>
+            <tr><th scope="row">components.css</th><td>.oo- classes</td><td id="chart-components">Unavailable</td></tr>
+          </tbody>
+        </table>
+        <p class="book-caption">Source: the CSSOM of this page · release <span class="oo-version" data-release></span></p>
+      </figure>
+      <p class="book-caption book-gap">
+        Market movement uses signed values, rising and falling glyphs and a labelled baseline, and a gap
+        in observations breaks the line. See <a class="oo-link" href="examples/market-desk.html">the market desk</a>.
+      </p>
+
+      <!-- IV-H · paper -->
+      <h3 class="book-sub oo-heading" id="ledger-paper">IV-H · Paper</h3>
+      <p class="oo-read book-gap">
+        Paper is a medium, not a third register. The ink changes; the speaker does not. Printing this
+        page applies the same remap automatically, drops the engravings and motion, and opens hidden
+        quotations.
+      </p>
+      <div class="oo-paper reg-broadcast book-paper book-gap">
+        <div class="oo-kicker">Paper preview · research note</div>
+        <p class="oo-display book-paper-display">A published note should <em>carry its own receipt</em>.</p>
+        <p class="oo-read">Freeze the source when you publish. Tomorrow’s price cannot explain yesterday’s decision.</p>
+        <aside class="oo-register-quote" aria-label="Machine receipt on paper">
+          <dl class="oo-ledger">
+            <div><dt>Source</dt><dd>Publication snapshot</dd></div>
+            <div><dt>Refresh</dt><dd>None</dd></div>
+            <div><dt>Move</dt><dd><span class="up">▲ +0.75</span> · <span class="down">▼ −7.73</span></dd></div>
+          </dl>
+        </aside>
       </div>
-      <div class="oo-grid-2" style="margin-top:16px;">
-        <div class="oo-pane" style="padding:14px;"><span class="book-caption">grid-2</span></div>
-        <div class="oo-pane" style="padding:14px;"><span class="book-caption">minmax(0, 1fr)</span></div>
-      </div>
-      <div class="oo-grid-4" style="margin-top:12px;">
-        <div class="oo-pane" style="padding:14px;"><span class="book-caption">grid-4</span></div>
-        <div class="oo-pane" style="padding:14px;"><span class="book-caption">collapses to 2</span></div>
-        <div class="oo-pane" style="padding:14px;"><span class="book-caption">below 720px</span></div>
-        <div class="oo-pane" style="padding:14px;"><span class="book-caption">never tears</span></div>
+      <p class="book-caption book-gap">
+        The Console receipt inside the Broadcast sheet takes Paper ink at its own boundary. Signs and
+        glyphs keep up and down apart with print backgrounds off.
+      </p>
+
+      <!-- IV-I · instructional media -->
+      <h3 class="book-sub oo-heading" id="ledger-media">IV-I · Instructional media</h3>
+      <p class="oo-read book-gap">
+        Instructional media is content: original colours, intrinsic proportions, a caption and a
+        source. Pixel art scales up by whole multiples only. The engraving behind an opening is a
+        different thing, a tinted mask, and it ends before the first data row.
+      </p>
+      <div class="book-compare book-gap">
+        <div class="book-case book-case--ok">
+          <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+          <figure class="oo-media oo-media--pixel">
+            <img src="examples/field-manual-assets/signal-evidence.png" width="48" height="48" alt="Pixel sprite: blue magnifying glass, shown at 3×">
+            <figcaption class="oo-media-caption">16px sprite at a whole 3× (48px). Original artwork; examples/field-manual-assets/PROVENANCE.md.</figcaption>
+          </figure>
+        </div>
+        <div class="book-case book-case--no">
+          <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+          <figure class="oo-media book-media-fail">
+            <img src="examples/field-manual-assets/signal-evidence.png" width="40" height="40" alt="The same sprite smoothed at 2.5×">
+            <figcaption class="oo-media-caption">The same sprite at 2.5× (40px) with smoothing: edges blur and the glyph loses its pixels.</figcaption>
+          </figure>
+        </div>
       </div>
 
-      <!-- IV-D -->
-      <h3 class="oo-kicker book-sub" id="ledger-states" style="margin-top:44px; color:var(--r-fg-dim);">IV-D · state must say what happened</h3>
-      <p class="book-note" style="margin-top:10px;">
-        Every row below is a <span class="voice">specimen</span>, not live personal data. Semantic colour is
-        always reinforced by a word and a glyph.
+      <!-- IV-J · motion -->
+      <h3 class="book-sub oo-heading" id="ledger-motion">IV-J · Motion reports state</h3>
+      <p class="oo-read book-gap">
+        Linear or stepped, never eased. A static artifact gets a static Tape. Under reduced motion the
+        beam, blink, crawl and reveal stop, and nothing essential goes with them.
       </p>
-      <div class="book-ledger" style="margin-top:18px;">
-        <div class="book-state-row oo-frame"><span class="book-badge">specimen</span><span class="voice">MARKET</span><span>ACTION: NONE</span><span>STATE: <span aria-hidden="true">●</span> CLOSED</span></div>
-        <div class="book-state-row oo-frame"><span class="book-badge">specimen</span><span class="voice">AGENT RUN</span><span>RECEIPT: ATTACHED</span><span>STATE: <span class="up" aria-hidden="true">●</span> <span class="up">PASS</span></span></div>
-        <div class="book-state-row oo-frame"><span class="book-badge">specimen</span><span class="voice">SERVICE / SYNC</span><span>LAST: 00:00:14 AGO</span><span>STATE: <span class="up" aria-hidden="true">●</span> <span class="up">HEALTHY</span></span></div>
-        <div class="book-state-row oo-frame"><span class="book-badge">specimen</span><span class="voice">ARCHIVE</span><span>SOURCE: LCCN 00651213</span><span>STATE: <span class="up" aria-hidden="true">●</span> <span class="up">VERIFIED</span></span></div>
-        <div class="book-state-row oo-frame"><span class="book-badge">specimen</span><span class="voice">EXECUTION</span><span>ORDER: REJECTED</span><span>STATE: <span class="down" aria-hidden="true">●</span> <span class="down">FAILED</span></span></div>
+      <div class="book-scroll book-gap" role="region" aria-labelledby="cap-motion" tabindex="0">
+        <table class="book-table">
+          <caption id="cap-motion">Sanctioned motion · duration and timing · reduced motion</caption>
+          <thead><tr><th scope="col">Specimen</th><th scope="col">Duration · timing</th><th scope="col">Reduced motion</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tape crawl, live data only</th><td>28s · linear · pausable</td><td>Stopped; text stays</td></tr>
+            <tr><th scope="row">Cursor <span class="oo-cursor" aria-hidden="true"></span></th><td>950ms · steps(1)</td><td>Static block</td></tr>
+            <tr><th scope="row">Scan beam</th><td>4s · linear</td><td>Removed</td></tr>
+            <tr><th scope="row">Path draw, when it explains a flow</th><td>2.6s · linear · once</td><td>Drawn immediately</td></tr>
+            <tr><th scope="row">Hover arm</th><td>150ms · linear</td><td>Unchanged; pointer state</td></tr>
+            <tr><th scope="row">Plate reveal, once per chapter</th><td>900ms · linear · opacity and 24px mask</td><td>Painted at strength</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <!-- IV-E -->
-      <h3 class="oo-kicker book-sub" id="ledger-motion" style="margin-top:44px; color:var(--r-fg-dim);">IV-E · motion communicates state</h3>
-      <p class="book-note" style="margin-top:10px;">
-        Linear or <span class="voice">steps()</span>. Machines do not ease-in-out. Each specimen declares its
-        duration, its timing function, and what it becomes under reduced motion.
-      </p>
-      <div class="book-ledger" style="margin-top:18px;">
-        <div class="book-motion-row oo-frame book-ledger-head"><span>specimen</span><span>duration · easing</span><span>reduced motion</span></div>
-        <div class="book-motion-row oo-frame">
-          <span><span class="voice">tape crawl</span> — continuity of state</span>
-          <span>28s · linear · infinite</span>
-          <span class="book-ledger-role">animation removed; text stays</span>
-        </div>
-        <div class="book-motion-row oo-frame">
-          <span><span class="voice">cursor</span> — the brand heartbeat <span class="oo-cursor" aria-hidden="true"></span></span>
-          <span>950ms · steps(1)</span>
-          <span class="book-ledger-role">static block</span>
-        </div>
-        <div class="book-motion-row oo-frame">
-          <span><span class="voice">scan beam</span> — an idle panel is still powered</span>
-          <span>4s · linear · infinite</span>
-          <span class="book-ledger-role">display: none</span>
-        </div>
-        <div class="book-motion-row oo-frame">
-          <span><span class="voice">path draw</span> — only when the drawing explains a flow</span>
-          <span>2.6s · linear · once, on entry</span>
-          <span class="book-ledger-role">drawn immediately, offset 0</span>
-        </div>
-        <div class="book-motion-row oo-frame">
-          <span><span class="voice">hover-arm</span> — the object is actionable</span>
-          <span>150ms · linear</span>
-          <span class="book-ledger-role">unchanged; it is a pointer state</span>
-        </div>
-        <div class="book-motion-row oo-frame">
-          <span><span class="voice">plate reveal</span> — once per chapter, page-local</span>
-          <span>900ms · linear · opacity + 24px mask</span>
-          <span class="book-ledger-role">plate paints at full strength, no transition</span>
-        </div>
-      </div>
-      <div class="oo-pane" style="margin-top:16px; padding:20px; position:relative; overflow:hidden;">
-        <div class="oo-kicker">path draw · specimen</div>
-        <svg viewBox="0 0 320 90" width="100%" height="90" role="img" aria-label="Diagram: voice to receipt to tape" style="margin-top:12px;">
+      <figure class="oo-pane book-draw book-gap">
+        <svg viewBox="0 0 320 90" width="100%" height="90" role="img" aria-labelledby="draw-cap">
           <path class="oo-draw-path" d="M12 70 L92 70 L92 24 L206 24 L206 70 L308 70"
-                fill="none" stroke="var(--oo-amber)" stroke-width="2" stroke-linejoin="miter"></path>
+                fill="none" stroke="var(--r-voice)" stroke-width="2" stroke-linejoin="miter"></path>
           <circle cx="12" cy="70" r="4" fill="var(--oo-peach)"></circle>
-          <circle cx="206" cy="24" r="4" fill="var(--oo-amber)"></circle>
-          <circle cx="308" cy="70" r="4" fill="var(--oo-green)"></circle>
+          <circle cx="206" cy="24" r="4" fill="var(--r-voice)"></circle>
+          <circle cx="308" cy="70" r="4" fill="var(--r-up, var(--oo-green))"></circle>
         </svg>
-        <p class="book-caption" style="margin-top:6px;">voice → receipt → tape · 2px stroke · miter joins · amber ink</p>
-      </div>
+        <figcaption class="book-caption" id="draw-cap">Path draw specimen: voice, then receipt, then Tape. 2px stroke, miter joins.</figcaption>
+      </figure>
     </section>
 
     <!-- ══ ACT V · RULES OF THE FLOOR — Broadcast ════════════ -->
-    <section class="book-act oo-plate oo-plate--bleed reg-broadcast" id="act-rules" aria-labelledby="h-rules" style="background-color:var(--r-stage);">
+    <section class="book-act oo-plate oo-plate--bleed reg-broadcast book-act--stage" id="act-rules" aria-labelledby="h-rules">
       <div class="oo-grain oo-overlay" aria-hidden="true"></div>
       <div class="oo-content">
-        <div class="oo-kicker">&lt; act = <span style="color:var(--oo-terracotta)">"V"</span> &gt; rules of the floor</div>
-        <h2 class="book-fit book-masthead" id="h-rules" style="margin-top:18px;">
+        <div class="oo-kicker">&lt; act = <span class="voice">"V"</span> &gt; rules of the floor</div>
+        <h2 class="book-fit book-masthead" id="h-rules">
           <span><span>Taste, written down, becomes law.</span></span>
           <span aria-hidden="true">Taste, written down, becomes law.</span>
         </h2>
-        <p class="book-note" style="margin-top:22px;">
-          Each pair states the sanctioned move against the failure it replaces. The governing test never
-          changes: <em style="color:var(--oo-peach)">does it feel like a serious operator broadcasting from a live desk?</em>
+        <p class="oo-read book-gap">
+          Each rule shows the sanctioned move beside one real failure. The governing test never
+          changes: <em>does it feel like a serious operator broadcasting from a live desk?</em> And one
+          more: can someone tell the judgment from the evidence without colour or the title?
         </p>
 
-        <div class="book-law" style="margin-top:26px;">
-          <div class="book-law-pair">
-            <div class="book-law-cell book-law-cell--ok oo-frame"><span class="book-verdict">▸ correct</span>one dominant register; the other appears once, as a quotation</div>
-            <div class="book-law-cell book-law-cell--no oo-frame"><span class="book-verdict">▸ prohibited</span>a 50/50 mixture that leaves no one speaking</div>
+        <div class="book-law book-gap-l">
+
+          <div class="book-law-rule">
+            <h3 class="book-law-name">One dominant register</h3>
+            <div class="book-compare">
+              <div class="book-case book-case--ok">
+                <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+                <div class="book-demo book-demo-register" aria-hidden="true"><span class="book-demo-serif">A claim, at length.</span><span class="book-demo-quote">receipt · once</span></div>
+                <p>Broadcast owns the plate; Console appears once, as a marked quotation.</p>
+              </div>
+              <div class="book-case book-case--no">
+                <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+                <div class="book-demo book-demo-split" aria-hidden="true"><span class="book-demo-serif">A claim.</span><span class="book-demo-mono">A RECORD.</span></div>
+                <p>A 50/50 split: two voices at equal weight and nobody speaking.</p>
+              </div>
+            </div>
           </div>
-          <div class="book-law-pair">
-            <div class="book-law-cell book-law-cell--ok oo-frame"><span class="book-verdict">▸ correct</span>a 1-bit plate cropped at native pixel scale</div>
-            <div class="book-law-cell book-law-cell--no oo-frame"><span class="book-verdict">▸ prohibited</span>the same dither downscaled to fit — the browser averages it into flat grey</div>
+
+          <div class="book-law-rule">
+            <h3 class="book-law-name">Seat a semantic before filling with it</h3>
+            <div class="book-compare">
+              <div class="book-case book-case--ok">
+                <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+                <div class="book-demo book-demo-value book-seat-down" aria-hidden="true"><span class="down">▼ −0.80R</span></div>
+                <p>Down ink on a 14% seat: the value stays readable and the cell still reads as a loss.</p>
+              </div>
+              <div class="book-case book-case--no">
+                <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+                <div class="book-demo book-demo-value book-demo-slab" aria-hidden="true"><span class="down">▼ −0.80R</span></div>
+                <p>Down ink on the raw down fill: the value loses its contrast and only the slab is left.</p>
+              </div>
+            </div>
           </div>
-          <div class="book-law-pair">
-            <div class="book-law-cell book-law-cell--ok oo-frame"><span class="book-verdict">▸ correct</span>imagery as the second read, behind the copy</div>
-            <div class="book-law-cell book-law-cell--no oo-frame"><span class="book-verdict">▸ prohibited</span>mascot-scale illustration competing with the text</div>
+
+          <div class="book-law-rule">
+            <h3 class="book-law-name">Missing is not zero</h3>
+            <div class="book-compare">
+              <div class="book-case book-case--ok">
+                <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+                <div class="book-demo book-demo-value" aria-hidden="true"><span>Tokens · Unavailable</span></div>
+                <p>The stylesheet could not be read, so the count says Unavailable and names why.</p>
+              </div>
+              <div class="book-case book-case--no">
+                <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+                <div class="book-demo book-demo-value" aria-hidden="true"><span>Tokens · 0</span></div>
+                <p>A zero claims the count succeeded and found nothing.</p>
+              </div>
+            </div>
           </div>
-          <div class="book-law-pair">
-            <div class="book-law-cell book-law-cell--ok oo-frame"><span class="book-verdict">▸ correct</span>a semantic fill seated into the surface with color-mix</div>
-            <div class="book-law-cell book-law-cell--no oo-frame"><span class="book-verdict">▸ prohibited</span>the raw market token as a slab</div>
+
+          <div class="book-law-rule">
+            <h3 class="book-law-name">Prose speaks in the reading voice</h3>
+            <div class="book-compare">
+              <div class="book-case book-case--ok">
+                <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+                <p class="oo-read book-demo-prose" aria-hidden="true">Freeze the source when you publish.</p>
+                <p>An argument set in Fraunces at reading size sounds like a person deciding.</p>
+              </div>
+              <div class="book-case book-case--no">
+                <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+                <p class="book-demo-caps" aria-hidden="true">Freeze the source when you publish.</p>
+                <p>The same sentence as small tracked capitals reads as a label, not a judgment.</p>
+              </div>
+            </div>
           </div>
-          <div class="book-law-pair">
-            <div class="book-law-cell book-law-cell--ok oo-frame"><span class="book-verdict">▸ correct</span>square hardware — 0 to 2px radius, thin stroke, smoky fill</div>
-            <div class="book-law-cell book-law-cell--no oo-frame"><span class="book-verdict">▸ prohibited</span>a rounded generic card with a drop shadow</div>
+
+          <div class="book-law-rule">
+            <h3 class="book-law-name">Crop the engraving; never shrink it</h3>
+            <div class="book-compare">
+              <div class="book-case book-case--ok">
+                <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+                <div class="book-demo book-demo-plate" aria-hidden="true"></div>
+                <p>The 1-bit plate cropped at native scale keeps its dither lines.</p>
+              </div>
+              <div class="book-case book-case--no">
+                <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+                <div class="book-demo book-demo-plate book-demo-plate--shrunk" aria-hidden="true"></div>
+                <p>The same plate downscaled to fit: the browser averages the dither into flat grey.</p>
+              </div>
+            </div>
           </div>
-          <div class="book-law-pair">
-            <div class="book-law-cell book-law-cell--ok oo-frame"><span class="book-verdict">▸ correct</span>motion that reports state, linear or steps()</div>
-            <div class="book-law-cell book-law-cell--no oo-frame"><span class="book-verdict">▸ prohibited</span>a decorative loop, parallax soup, or bounce easing</div>
+
+          <div class="book-law-rule">
+            <h3 class="book-law-name">Square hardware</h3>
+            <div class="book-compare">
+              <div class="book-case book-case--ok">
+                <span class="book-verdict"><span aria-hidden="true">✓</span> Correct</span>
+                <div class="book-demo book-demo-box" aria-hidden="true">pane</div>
+                <p>0–2px corners, a 1px edge and an opaque fill.</p>
+              </div>
+              <div class="book-case book-case--no">
+                <span class="book-verdict"><span aria-hidden="true">✕</span> Failed</span>
+                <div class="book-demo book-demo-box book-demo-box--soft" aria-hidden="true">card</div>
+                <p>A rounded generic card with a drop shadow.</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="oo-grid-2 oo-grid-2--wide" style="margin-top:30px;">
-          <div class="oo-pane" style="padding:24px;">
-            <div class="oo-kicker">plate imagery law</div>
-            <p class="book-note" style="margin-top:12px; max-width:none;">
-              One sourced public-domain engraving family. 1-bit alpha masks, tinted by
-              <span class="voice">--r-voice</span> so a single file serves both registers. Native pixel scale,
-              cropped never shrunk. Default <span class="voice">.14</span>, hard ceiling
-              <span class="voice">.26</span>. <span class="voice">aria-hidden</span>, no pointer events,
-              editorial openers only. No named character, no poses, no sticker system, no generated
-              pseudo-history, no unrelated stock art.
+        <div class="oo-grid-2 oo-grid-2--wide book-gap-l">
+          <div class="oo-pane oo-pane--roomy">
+            <h3 class="oo-heading">Plate imagery</h3>
+            <p class="oo-read book-gap">
+              One sourced public-domain engraving family, delivered as 1-bit masks tinted by the
+              register voice. Native scale, cropped and never shrunk. Strength .14 by default and never
+              above .26. The mask is decoration: hidden from assistive technology, and it stops before
+              the first data row.
             </p>
           </div>
-          <div class="oo-pane" style="padding:24px;">
-            <div class="oo-kicker">promotion doctrine</div>
-            <p class="book-note" style="margin-top:12px; max-width:none;">
-              A lab is evidence, not contract. A primitive enters <span class="voice">tokens.css</span> or
-              <span class="voice">components.css</span> only when two real consumers independently exhibit the
-              same friction and the new rule reduces total variation. On <span class="voice">2026-08-09</span>
-              four of the six Lab 06/07 mechanisms cleared that bar and entered the contract: the
-              four-shadow frame, seated fills, selection ink and the plate figure. This page consumes
-              them now like any other surface. Two did not clear it and stay page-local in
-              <span class="voice">brandbook.css</span> — the container-relative unit, which Lab 06 rated
-              <em>do not promote on this evidence</em>, and fit-to-measure, which still has one consumer.
-              Being used here is evidence, not entitlement.
+          <div class="oo-pane oo-pane--roomy">
+            <h3 class="oo-heading">Promotion</h3>
+            <p class="oo-read book-gap">
+              A lab is evidence, not contract. A new shared class needs two independent production uses
+              with the same friction. A brand-book demonstration does not count. Until then the recipe
+              ships locally, and this book says so.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ CLOSING RECEIPT — Console quotation ═══════════════ -->
-    <section class="book-act oo-plate" id="act-receipt" aria-labelledby="h-receipt" style="border-bottom:none;">
-      <div class="oo-kicker">// receipt · what this artifact actually is</div>
-      <h2 class="oo-display-console" id="h-receipt" style="font-size:clamp(24px,3vw,38px); margin-top:14px;">Signed off.</h2>
-      <div class="oo-register-quote book-receipt" style="margin-top:22px;">
-        <dl>
-          <dt>Name</dt><dd>OPEN OUTCRY / MACHINE-SUGGESTED BY FABLE / OPERATOR-RATIFIED BY USE</dd>
-          <dt>Spec</dt><dd>Open Outcry Living Brand Book Reconstruction Spec, 2026-08-08 — direction “Pit &amp; Ledger”</dd>
-          <dt>Design language</dt><dd>Open Outcry Design Language Spec, 2026-06-09 (still canonical; not superseded)</dd>
-          <dt>Contract</dt><dd>tokens.css <span class="voice" data-ver="tokens">n/a</span> · components.css <span class="voice" data-ver="components">n/a</span> · frozen again after the 2026-08-09 promotion — mirrored from the opening contract block, never typed twice</dd>
-          <dt>Files loaded</dt><dd id="fact-files">n/a</dd>
-          <dt>Tokens (live)</dt><dd><span class="voice" id="fact-tokens-2">n/a</span> — counted from the loaded tokens.css</dd>
-          <dt>Component classes (live)</dt><dd><span class="voice" id="fact-components-2">n/a</span> — counted from the loaded components.css</dd>
-          <dt>Promoted 2026-08-09</dt><dd>three bug-class fixes (focus ring, grid-item min-width, tape containment) plus four primitives: <span class="voice">.oo-frame</span> · <span class="voice">--r-seat-*</span> · <span class="voice">::selection</span> · <span class="voice">.oo-plate-figure</span></dd>
-          <dt>Page-local</dt><dd>brandbook.css · brandbook.js — the container-relative unit and fit-to-measure, both still one consumer short of promotion</dd>
-          <dt>Plate source</dt><dd>Schell and Hogan, “The Panic — Scenes in Wall Street Wednesday Morning, May 14,” Harper's Weekly, 24 May 1884</dd>
-          <dt>Plate rights</dt><dd>Library of Congress, <a class="oo-link" href="https://lccn.loc.gov/00651213">LCCN 00651213</a> — public domain</dd>
-          <dt>Plate delivery</dt><dd>1-bit alpha masks, native scale, <span class="voice">.14</span> strength, <span class="voice">.26</span> ceiling</dd>
-          <dt>Reduced motion</dt><dd id="fact-motion">n/a</dd>
-          <dt>Viewport</dt><dd id="fact-viewport">n/a</dd>
-          <dt>Horizontal overflow</dt><dd id="fact-overflow">n/a</dd>
-          <dt>Contract check</dt><dd>node experiments/verify-contract.mjs — run in CI, not in the browser: <span class="book-badge">not run here</span></dd>
-          <dt>Build</dt><dd>none — static files, no bundler, no package manager, no analytics</dd>
-          <dt>Repository</dt><dd><a class="oo-link" href="https://github.com/ar221/open-outcry">github.com/ar221/open-outcry</a></dd>
+    <!-- ══ CLOSING RECEIPT — Console ═════════════════════════ -->
+    <section class="book-act oo-plate book-act--last" id="act-receipt" aria-labelledby="h-receipt">
+      <div class="oo-kicker">// receipt · what this artifact is</div>
+      <h2 class="oo-display book-display-sub" id="h-receipt">Signed off.</h2>
+      <div class="oo-register-quote oo-pane--roomy book-receipt book-gap">
+        <dl class="oo-ledger">
+          <div><dt>Name</dt><dd>Open Outcry / machine-suggested by Fable / operator-ratified by use</dd></div>
+          <div><dt>Direction</dt><dd>“Pit &amp; Ledger”, Living Brand Book Reconstruction Spec, 2026-08-08</dd></div>
+          <div><dt>Design language</dt><dd>Open Outcry Design Language v2, “The reading voice and the record”, 2026-12-17</dd></div>
+          <div><dt>Release</dt><dd><span class="voice oo-version" data-release></span> — read from the loaded tokens.css; one number for both sheets</dd></div>
+          <div><dt>Files loaded</dt><dd id="fact-files">Unavailable</dd></div>
+          <div><dt>Tokens counted</dt><dd><span class="voice" id="fact-tokens">Unavailable</span> — distinct --oo- names in the loaded tokens.css</dd></div>
+          <div><dt>Classes counted</dt><dd><span class="voice" id="fact-components">Unavailable</span> — distinct .oo- classes in the loaded components.css</dd></div>
+          <div><dt>Plate source</dt><dd>Schell and Hogan, “The Panic — Scenes in Wall Street Wednesday Morning, May 14,” Harper's Weekly, 24 May 1884</dd></div>
+          <div><dt>Plate rights</dt><dd>Library of Congress, <a class="oo-link" href="https://lccn.loc.gov/00651213">LCCN 00651213</a> — public domain</dd></div>
+          <div><dt>Plate delivery</dt><dd>1-bit alpha masks, native scale, strength .14, ceiling .26</dd></div>
+          <div><dt>Sprites</dt><dd>Original artwork published with this repository; examples/field-manual-assets/PROVENANCE.md</dd></div>
+          <div><dt>Fonts</dt><dd>Fraunces, Pixelify Sans, JetBrains Mono — SIL Open Font License 1.1</dd></div>
+          <div><dt>Reduced motion</dt><dd id="fact-motion">Unavailable</dd></div>
+          <div><dt>Viewport</dt><dd id="fact-viewport">Unavailable</dd></div>
+          <div><dt>Horizontal overflow</dt><dd id="fact-overflow">Unavailable</dd></div>
+          <div><dt>Contract check</dt><dd>node experiments/verify-contract.mjs — <span class="book-tag">not run here</span></dd></div>
+          <div><dt>Artifact check</dt><dd>experiments/verify-artifact.py — <span class="book-tag">not run here</span></dd></div>
+          <div><dt>Build</dt><dd>None: static files, no bundler, no package manager, no analytics</dd></div>
+          <div><dt>Repository</dt><dd><a class="oo-link" href="https://github.com/ar221/open-outcry">github.com/ar221/open-outcry</a></dd></div>
         </dl>
       </div>
-      <p class="book-caption" style="margin-top:14px;">
-        every field above is either a fact this document owns or an explicit
-        <span class="book-badge">not run here</span>. no compliance score.
+      <p class="book-caption book-gap">
+        Every field is a fact this page owns, a measurement taken in this session, or marked not run
+        here. No compliance score.
       </p>
+      <details class="book-history book-gap-l">
+        <summary class="book-history-summary">Release history</summary>
+        <div class="book-history-body">
+          <dl class="oo-ledger">
+            <div><dt>2.0.0</dt><dd>2026-12-17 · Broadcast reading voice, opaque panes and three line roles, Paper, one release number for both sheets</dd></div>
+            <div><dt>Before 2.0.0</dt><dd>tokens.css and components.css versioned separately; last pair tokens 1.4 and components 1.7, under the 2026-06-09 design-language spec</dd></div>
+          </dl>
+        </div>
+      </details>
     </section>
 
   </main>

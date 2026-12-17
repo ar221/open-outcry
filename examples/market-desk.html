@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<!-- OPEN OUTCRY · market desk (Console consumer example, v2)
+
+     Subject: one dated market archive read as evidence — SPY daily closes and
+     a seven-quote tape. Every figure comes from
+     experiments/data/market-2026-07-26.json (Alpha Vantage, fetched
+     2026-07-26), embedded below as #md-source. Nothing is fetched
+     live; nothing is invented. VIX is shown as MISSING because the source
+     could not supply it (experiments/TAPE-RIBBON-RECEIPT.md); the VIXY ETF
+     quote is a different instrument and is labelled as such.
+
+     Contract: ../tokens.css + ../components.css v2.0.0, untouched.
+     Composition: page-local .md-* below (chart, tables, reflow, print).
+
+     The regions marked data-md-slot are pre-rendered by the script at the foot
+     of this file (same functions, default 30-session range), so the page reads
+     completely without JavaScript and in print. With JavaScript the script
+     re-renders them from #md-source and enables range, search and disclosure.
+
+     Verify:  uv run --with playwright python experiments/verify-artifact.py examples/market-desk.html
+     Package: uv run --with playwright python experiments/package-artifact.py examples/market-desk.html dist/market-desk.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing tape — Open Outcry market desk</title>
+<meta name="description" content="Console specimen: SPY daily closes and a seven-quote tape from a dated Alpha Vantage archive, with range, search, missing and stale states labelled.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pixelify+Sans:wght@500;600&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  /* ── page-local composition; nothing here is contract ── */
+  .md-desk [hidden] { display: none !important; }
+  .md-desk :is(a, button, input):focus-visible { outline: 2px solid var(--r-voice); outline-offset: 2px; }
+
+  .md-rail { flex-wrap: wrap; gap: 4px 24px; }
+  .md-desk .oo-plate { padding-block: var(--oo-space-32); }
+  .md-desk .oo-display { font-size: clamp(2rem, 7vw, 3.625rem); }
+  [data-md-stale] { margin-top: 8px; color: var(--r-warn); }
+  .md-failure { margin-top: 16px; border-color: var(--r-down); font: 14px/1.5 var(--oo-font-mono); }
+
+  .md-sub { font: 14px/1.5 var(--oo-font-mono); color: var(--r-fg-dim); margin: 0; }
+  .md-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+  .md-range-group { display: flex; gap: 8px; }
+  .md-range-group .oo-btn { min-width: 56px; font-size: 14px; }
+  .md-range-group .oo-btn[aria-pressed="true"] {
+    background-color: var(--r-voice); border-color: var(--r-voice); color: var(--r-stage);
+  }
+  .md-range-label { font: 700 14px/1.5 var(--oo-font-mono); color: var(--r-fg); margin: 0; }
+
+  .md-figure { margin: 16px 0 0; font: 14px/1.5 var(--oo-font-mono); font-variant-numeric: tabular-nums; }
+  .md-spot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0; }
+  .md-spot b { font: 700 26px/1.25 var(--oo-font-mono); color: var(--r-fg); }
+  .md-spot .md-unit { color: var(--r-fg-dim); }
+  .md-plot { position: relative; height: 240px; margin: 24px 8px 8px 76px; border-left: 1px solid var(--r-structure); border-bottom: 1px solid var(--r-structure); }
+  .md-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .md-line { fill: none; stroke: var(--r-voice); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .md-guide, .md-base { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--r-line); }
+  .md-base { border-top: 1px dashed var(--r-fg-dim); }
+  .md-y { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); color: var(--r-fg-dim); white-space: nowrap; }
+  .md-base-label {
+    position: absolute; right: 24px; padding: 0 4px; white-space: nowrap;
+    background-color: var(--r-pane); color: var(--r-fg-dim);
+  }
+  .md-base-label.is-above { transform: translateY(calc(-100% - 4px)); }
+  .md-base-label.is-below { transform: translateY(4px); }
+  .md-mark { position: absolute; right: 0; transform: translate(50%, -50%); line-height: 1; }
+  .md-x { display: flex; justify-content: space-between; gap: 16px; margin: 0 8px 0 76px; color: var(--r-fg-dim); }
+  .md-figure figcaption { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--r-line); }
+  .md-figure figcaption p { margin: 0; max-width: 68ch; }
+  .md-figure figcaption p + p { margin-top: 8px; color: var(--r-fg-dim); }
+
+  .md-toggle { margin-top: 16px; font-size: 14px; }
+  .md-toggle::before { content: "+ "; white-space: pre; }
+  .md-toggle[aria-expanded="true"]::before { content: "\2212 "; }
+  .md-closes { margin-top: 16px; }
+
+  .md-table { width: 100%; border-collapse: collapse; font: 14px/1.5 var(--oo-font-mono); font-variant-numeric: tabular-nums; }
+  .md-table caption { caption-side: top; text-align: left; color: var(--r-fg-dim); padding-bottom: 8px; }
+  .md-table :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--r-line); text-align: right; font-weight: 400; vertical-align: top; }
+  .md-table :is(th, td):first-child { text-align: left; }
+  .md-table thead th { font-weight: 700; color: var(--r-fg-dim); border-bottom-color: var(--r-structure); }
+  .md-table tbody th { font-weight: 700; color: var(--r-fg); }
+  .md-table .md-state { text-align: left; }
+  .md-up { color: var(--r-up); }
+  .md-down { color: var(--r-down); }
+  .md-flat { color: var(--r-fg); }
+  .md-missing { color: var(--r-fg-dim); font-style: italic; }
+  .md-seat-up { background-color: var(--r-seat-up); }
+  .md-seat-down { background-color: var(--r-seat-down); }
+
+  .md-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 24px 0 16px; }
+  .md-search label { font: 700 14px/1.5 var(--oo-font-mono); color: var(--r-fg); }
+  .md-search input { flex: 1 1 200px; min-width: 0; }
+  .md-search .oo-btn { font-size: 14px; }
+  .md-status { font: 14px/1.5 var(--oo-font-mono); color: var(--r-fg-dim); margin: 12px 0 0; }
+  .md-empty td { text-align: left; color: var(--r-fg); }
+  .md-empty .oo-btn { margin-left: 12px; font-size: 14px; }
+
+  .md-breadth { margin-top: 32px; font: 14px/1.5 var(--oo-font-mono); font-variant-numeric: tabular-nums; }
+  .md-note { margin-top: 32px; }
+  .md-cite { font: 14px/1.5 var(--oo-font-mono); }
+  .md-cite a { overflow-wrap: anywhere; }
+
+  @media (max-width: 560px) {
+    .md-plot { height: 200px; margin-left: 64px; }
+    .md-x { margin-left: 64px; }
+    .md-spot b { font-size: 22px; }
+    /* tape: reflow simple records with visible labels */
+    .md-tape thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .md-tape tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--r-line); }
+    .md-tape tbody :is(th, td) { display: block; min-width: 0; padding: 4px 8px; border: 0; text-align: left; }
+    .md-tape tbody th, .md-tape .md-state, .md-tape .md-empty td { grid-column: 1 / -1; }
+    .md-tape td[data-label]::before { content: attr(data-label); display: block; color: var(--r-fg-dim); font-style: normal; }
+    .md-empty .oo-btn { margin: 8px 0 0; }
+  }
+
+  @media print {
+    /* print is the full record: controls go, filtered rows and the collapsed closes return */
+    .md-range-group, .md-search, .md-toggle, .md-status, .md-desk .md-empty { display: none !important; }
+    .md-desk .md-tape tr[data-symbol][hidden] { display: table-row !important; }
+    .md-desk .md-closes[hidden] { display: block !important; }
+    .md-plot { height: 180px; }
+    .md-figure, .md-table tr, .md-breadth > div { break-inside: avoid; }
+    .oo-plate-head { break-after: avoid; }
+  }
+</style>
+</head>
+<body class="oo-root reg-console oo-print">
+<main class="oo-stage md-desk">
+  <header class="oo-rail md-rail">
+    <span>&gt; <span class="voice">Market desk</span></span>
+    <span>Archive · last session 24 Jul 2026 · no live feed</span>
+    <span class="oo-version">Open Outcry </span>
+  </header>
+
+  <section class="oo-plate" aria-labelledby="md-title">
+    <div class="oo-plate-head">
+      <h1 class="oo-display" id="md-title">Closing tape.</h1>
+      <p class="md-sub">Alpha Vantage · fetched 26 Jul 2026</p>
+    </div>
+    <p class="oo-pane oo-pane--compact md-failure" id="md-failure" role="alert" hidden>Source failed: the embedded copy of market-2026-07-26.json could not be read. The figures on this page are the last pre-rendered copy; range and search are unavailable.</p>
+    <p id="spy" data-md-stale>Stale snapshot · 90 SPY sessions · 7 quotes · VIX unavailable</p>
+    <div class="md-controls">
+      <div class="md-range-group" role="group" aria-label="Chart range in sessions" data-md-range-group hidden>
+        <button type="button" class="oo-btn oo-pane oo-hover" data-md-period="10" aria-pressed="false">10</button>
+        <button type="button" class="oo-btn oo-pane oo-hover" data-md-period="30" aria-pressed="true">30</button>
+        <button type="button" class="oo-btn oo-pane oo-hover" data-md-period="90" aria-pressed="false">90</button>
+      </div>
+      <p class="md-range-label" id="md-range" aria-live="polite" data-md-slot="range">30 sessions · 11 Jun – 24 Jul 2026</p>
+    </div>
+    <figure class="oo-pane md-figure" id="md-chart" aria-labelledby="md-finding">
+      <p class="md-spot" data-md-slot="spot"><strong>SPY</strong><b>738.93</b><span class="md-up" data-md-state="up">▲ +1.17 (+0.16%)</span><span class="md-unit">USD · 30 sessions</span></p>
+      <div data-md-slot="plot"><div class="md-plot" aria-hidden="true"><span class="md-guide" style="top:8.00%"></span><span class="md-guide" style="top:92.00%"></span><span class="md-y" style="top:8.00%">754.95</span><span class="md-y" style="top:92.00%">728.99</span><span class="md-base" style="top:63.62%"></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><polyline class="md-line" points="0.00,63.62 3.45,50.71 6.90,8.39 10.34,22.95 13.79,53.27 17.24,34.57 20.69,42.17 24.14,77.15 27.59,78.25 31.03,74.82 34.48,92.00 37.93,53.14 41.38,34.47 44.83,37.74 48.28,40.91 51.72,19.88 55.17,31.43 58.62,38.90 62.07,18.48 65.52,8.00 68.97,26.70 72.41,18.10 75.86,8.45 79.31,21.69 82.76,45.73 86.21,49.61 89.66,29.58 93.10,32.40 96.55,62.26 100.00,59.84"/></svg><span class="md-base-label is-below" style="top:63.62%">Base 737.76</span><span class="md-mark md-up" style="top:59.84%">▲</span></div><p class="md-x" aria-hidden="true"><span>11 Jun 2026</span><span>24 Jul 2026</span></p></div>
+      <figcaption>
+        <p id="md-finding" data-md-slot="finding">SPY closed at 738.93 USD on 24 Jul 2026, up 1.17 (+0.16%) from the 11 Jun close of 737.76. Range high 754.95 on 10 Jul; low 728.99 on 26 Jun.</p>
+        <p>Question: where did SPY close across the selected sessions? Dashed line: the first close in range. Dates skip weekends and exchange holidays (3 Apr, 25 May, 19 Jun, 3 Jul); no trading session is missing from the archive window. Source: Alpha Vantage, SPY daily bars, fetched 26 Jul 2026.</p>
+      </figcaption>
+    </figure>
+    <button type="button" class="oo-btn oo-pane oo-hover md-toggle" id="md-closes-toggle" aria-expanded="true" aria-controls="md-closes" data-md-slot="toggle" hidden>Daily closes · 30 sessions</button>
+    <div class="md-closes" id="md-closes">
+      <table class="md-table">
+        <caption data-md-slot="caption">SPY daily closes, newest first, 11 Jun – 24 Jul 2026.</caption>
+        <thead><tr><th scope="col">Session</th><th scope="col">Close USD</th><th scope="col">Change USD vs prior session</th></tr></thead>
+        <tbody data-md-slot="closes"><tr><th scope="row">24 Jul 2026</th><td>738.93</td><td class="md-up" data-md-state="up">▲ +0.75</td></tr><tr><th scope="row">23 Jul 2026</th><td>738.18</td><td class="md-down" data-md-state="down">▼ −9.23</td></tr><tr><th scope="row">22 Jul 2026</th><td>747.41</td><td class="md-down" data-md-state="down">▼ −0.87</td></tr><tr><th scope="row">21 Jul 2026</th><td>748.28</td><td class="md-up" data-md-state="up">▲ +6.19</td></tr><tr><th scope="row">20 Jul 2026</th><td>742.09</td><td class="md-down" data-md-state="down">▼ −1.20</td></tr><tr><th scope="row">17 Jul 2026</th><td>743.29</td><td class="md-down" data-md-state="down">▼ −7.43</td></tr><tr><th scope="row">16 Jul 2026</th><td>750.72</td><td class="md-down" data-md-state="down">▼ −4.09</td></tr><tr><th scope="row">15 Jul 2026</th><td>754.81</td><td class="md-up" data-md-state="up">▲ +2.98</td></tr><tr><th scope="row">14 Jul 2026</th><td>751.83</td><td class="md-up" data-md-state="up">▲ +2.66</td></tr><tr><th scope="row">13 Jul 2026</th><td>749.17</td><td class="md-down" data-md-state="down">▼ −5.78</td></tr><tr><th scope="row">10 Jul 2026</th><td>754.95</td><td class="md-up" data-md-state="up">▲ +3.24</td></tr><tr><th scope="row">9 Jul 2026</th><td>751.71</td><td class="md-up" data-md-state="up">▲ +6.31</td></tr><tr><th scope="row">8 Jul 2026</th><td>745.40</td><td class="md-down" data-md-state="down">▼ −2.31</td></tr><tr><th scope="row">7 Jul 2026</th><td>747.71</td><td class="md-down" data-md-state="down">▼ −3.57</td></tr><tr><th scope="row">6 Jul 2026</th><td>751.28</td><td class="md-up" data-md-state="up">▲ +6.50</td></tr><tr><th scope="row">2 Jul 2026</th><td>744.78</td><td class="md-down" data-md-state="down">▼ −0.98</td></tr><tr><th scope="row">1 Jul 2026</th><td>745.76</td><td class="md-down" data-md-state="down">▼ −1.01</td></tr><tr><th scope="row">30 Jun 2026</th><td>746.77</td><td class="md-up" data-md-state="up">▲ +5.77</td></tr><tr><th scope="row">29 Jun 2026</th><td>741.00</td><td class="md-up" data-md-state="up">▲ +12.01</td></tr><tr><th scope="row">26 Jun 2026</th><td>728.99</td><td class="md-down" data-md-state="down">▼ −5.31</td></tr><tr><th scope="row">25 Jun 2026</th><td>734.30</td><td class="md-up" data-md-state="up">▲ +1.06</td></tr><tr><th scope="row">24 Jun 2026</th><td>733.24</td><td class="md-down" data-md-state="down">▼ −0.34</td></tr><tr><th scope="row">23 Jun 2026</th><td>733.58</td><td class="md-down" data-md-state="down">▼ −10.81</td></tr><tr><th scope="row">22 Jun 2026</th><td>744.39</td><td class="md-down" data-md-state="down">▼ −2.35</td></tr><tr><th scope="row">18 Jun 2026</th><td>746.74</td><td class="md-up" data-md-state="up">▲ +5.78</td></tr><tr><th scope="row">17 Jun 2026</th><td>740.96</td><td class="md-down" data-md-state="down">▼ −9.37</td></tr><tr><th scope="row">16 Jun 2026</th><td>750.33</td><td class="md-down" data-md-state="down">▼ −4.50</td></tr><tr><th scope="row">15 Jun 2026</th><td>754.83</td><td class="md-up" data-md-state="up">▲ +13.08</td></tr><tr><th scope="row">12 Jun 2026</th><td>741.75</td><td class="md-up" data-md-state="up">▲ +3.99</td></tr><tr><th scope="row">11 Jun 2026</th><td>737.76</td><td class="md-up" data-md-state="up">▲ +12.33</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="oo-plate" id="tape" aria-labelledby="md-tape-title">
+    <div class="oo-plate-head">
+      <h2 class="oo-heading" id="md-tape-title">Session tape</h2>
+      <p class="md-sub">7 quotes · 1 missing · USD</p>
+    </div>
+    <div class="md-search" data-md-search hidden>
+      <label for="md-symbol">Find symbol</label>
+      <input class="oo-field" id="md-symbol" type="search" autocomplete="off" spellcheck="false" aria-describedby="md-status">
+      <button type="button" class="oo-btn oo-pane oo-hover" id="md-clear">Clear</button>
+    </div>
+    <table class="md-table md-tape" id="md-tape">
+      <caption>Session change by symbol. Signs and the state column carry direction; colour repeats it.</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Last USD</th><th scope="col">Change USD</th><th scope="col">Change %</th><th scope="col" class="md-state">State</th></tr></thead>
+      <tbody data-md-slot="tape"><tr id="q-SPY" data-symbol="SPY"><th scope="row">SPY</th><td data-label="Last USD">738.93</td><td data-label="Change USD" class="md-up md-seat-up">+0.75</td><td data-label="Change %" class="md-up md-seat-up">+0.10%</td><td data-label="State" class="md-state md-up" data-md-state="up">▲ Up</td></tr><tr id="q-QQQ" data-symbol="QQQ"><th scope="row">QQQ</th><td data-label="Last USD">684.23</td><td data-label="Change USD" class="md-down md-seat-down">−7.73</td><td data-label="Change %" class="md-down md-seat-down">−1.12%</td><td data-label="State" class="md-state md-down" data-md-state="down">▼ Down</td></tr><tr id="q-IWM" data-symbol="IWM"><th scope="row">IWM</th><td data-label="Last USD">291.17</td><td data-label="Change USD" class="md-down md-seat-down">−0.92</td><td data-label="Change %" class="md-down md-seat-down">−0.31%</td><td data-label="State" class="md-state md-down" data-md-state="down">▼ Down</td></tr><tr id="q-DIA" data-symbol="DIA"><th scope="row">DIA</th><td data-label="Last USD">518.76</td><td data-label="Change USD" class="md-up md-seat-up">+2.50</td><td data-label="Change %" class="md-up md-seat-up">+0.48%</td><td data-label="State" class="md-state md-up" data-md-state="up">▲ Up</td></tr><tr id="q-GLD" data-symbol="GLD"><th scope="row">GLD</th><td data-label="Last USD">371.90</td><td data-label="Change USD" class="md-up md-seat-up">+0.38</td><td data-label="Change %" class="md-up md-seat-up">+0.10%</td><td data-label="State" class="md-state md-up" data-md-state="up">▲ Up</td></tr><tr id="q-TLT" data-symbol="TLT"><th scope="row">TLT</th><td data-label="Last USD">83.25</td><td data-label="Change USD" class="md-up md-seat-up">+0.08</td><td data-label="Change %" class="md-up md-seat-up">+0.10%</td><td data-label="State" class="md-state md-up" data-md-state="up">▲ Up</td></tr><tr id="q-VIXY" data-symbol="VIXY"><th scope="row">VIXY</th><td data-label="Last USD">21.44</td><td data-label="Change USD" class="md-down md-seat-down">−0.34</td><td data-label="Change %" class="md-down md-seat-down">−1.56%</td><td data-label="State" class="md-state md-down" data-md-state="down">▼ Down</td></tr><tr id="q-VIX" data-symbol="VIX"><th scope="row">VIX</th><td data-label="Last USD" class="md-missing">No value</td><td data-label="Change USD" class="md-missing">No value</td><td data-label="Change %" class="md-missing">No value</td><td data-label="State" class="md-state md-missing" data-md-state="missing">∅ Missing. Unobtainable from the source. VIXY is an ETF, not the index.</td></tr></tbody>
+      <tbody>
+        <tr class="md-empty" data-md-empty hidden><td colspan="5">No matching symbols for “<span data-md-query></span>”.<button type="button" class="oo-btn oo-pane oo-hover" id="md-clear-empty">Clear search</button></td></tr>
+      </tbody>
+    </table>
+    <p class="md-status" id="md-status" role="status" data-md-slot="status">8 rows: 7 quotes, 1 missing.</p>
+    <dl class="oo-ledger md-breadth" aria-label="Tape breadth" data-md-slot="breadth"><div><dt>Advancing</dt><dd data-md-count="up"><span class="md-up">▲ 4</span></dd></div><div><dt>Declining</dt><dd data-md-count="down"><span class="md-down">▼ 3</span></dd></div><div><dt>Unchanged</dt><dd class="md-flat" data-md-count="unchanged">0 · no flat quotes</dd></div><div><dt>Missing</dt><dd data-md-count="missing"><span class="md-missing">1</span> · <a class="oo-link" href="#q-VIX">VIX</a></dd></div><div><dt>Quote day</dt><dd>Not stored in the snapshot; fetched 26 Jul 2026</dd></div><div><dt>Cross-check</dt><dd>SPY quote 738.93 equals the 24 Jul 2026 daily close</dd></div></dl>
+    <aside class="oo-register-quote reg-broadcast md-note" aria-label="Operator note">
+      <p class="oo-read">The SPY series ends on 24 July. The archive does not date the individual quotes. A missing value stays missing; the quote beside it is a different instrument.</p>
+    </aside>
+  </section>
+
+  <section class="oo-plate" id="source" aria-labelledby="md-source-title">
+    <div class="oo-plate-head">
+      <h2 class="oo-heading" id="md-source-title">Source</h2>
+      <p class="md-sub">Cited archive, not a feed</p>
+    </div>
+    <dl class="oo-ledger md-cite">
+      <div><dt>Provider</dt><dd>Alpha Vantage</dd></div>
+      <div><dt>Fetched</dt><dd>26 Jul 2026, once; never refreshed</dd></div>
+      <div><dt>Daily bars</dt><dd>SPY, 90 sessions, 17 Mar – 24 Jul 2026</dd></div>
+      <div><dt>Quotes</dt><dd>SPY, QQQ, IWM, DIA, GLD, TLT, VIXY: per-symbol global quotes. A bulk payload flagged as sample data was discarded.</dd></div>
+      <div><dt>Missing</dt><dd>VIX: unobtainable from the source. Recorded in <a class="oo-link" href="../experiments/TAPE-RIBBON-RECEIPT.md">experiments/TAPE-RIBBON-RECEIPT.md</a></dd></div>
+      <div><dt>File</dt><dd><a class="oo-link" href="../experiments/data/market-2026-07-26.json">experiments/data/market-2026-07-26.json</a>, embedded in this page</dd></div>
+    </dl>
+  </section>
+
+  <footer class="oo-rail oo-rail--foot md-rail">
+    <span>Source: Alpha Vantage archive · market-2026-07-26.json</span>
+    <span>Prices in USD · static snapshot · no live feed</span>
+  </footer>
+</main>
+
+<script type="application/json" id="md-source">{"fetched":"2026-07-26","source":"Alpha Vantage","bars":{"symbol":"SPY","series":[{"date":"2026-03-17","open":672.39,"high":674.44,"low":669.7,"close":670.79,"volume":87128044},{"date":"2026-03-18","open":668.36,"high":669.72,"low":661.19,"close":661.43,"volume":82062576},{"date":"2026-03-19","open":656.97,"high":662.98,"low":655.17,"close":659.8,"volume":111272539},{"date":"2026-03-20","open":656.51,"high":656.69,"low":644.72,"close":648.57,"volume":163617522},{"date":"2026-03-23","open":658.07,"high":662.62,"low":653.94,"close":655.38,"volume":134802732},{"date":"2026-03-24","open":651.32,"high":657.03,"low":649.88,"close":653.18,"volume":96457478},{"date":"2026-03-25","open":658.67,"high":660.89,"low":654.24,"close":656.82,"volume":90653787},{"date":"2026-03-26","open":652.06,"high":654.85,"low":644.82,"close":645.09,"volume":96494375},{"date":"2026-03-27","open":642.5,"high":642.66,"low":633.11,"close":634.09,"volume":103649368},{"date":"2026-03-30","open":640.11,"high":640.37,"low":629.28,"close":631.97,"volume":99275851},{"date":"2026-03-31","open":638.94,"high":651.54,"low":637.98,"close":650.34,"volume":152534102},{"date":"2026-04-01","open":653.9,"high":658.52,"low":653,"close":655.24,"volume":97841472},{"date":"2026-04-02","open":646.42,"high":658.2,"low":645.11,"close":655.83,"volume":68358713},{"date":"2026-04-06","open":655.86,"high":659.72,"low":655.52,"close":658.93,"volume":39105758},{"date":"2026-04-07","open":656.65,"high":659.61,"low":651.06,"close":659.22,"volume":69980362},{"date":"2026-04-08","open":676.39,"high":677.08,"low":671.46,"close":676.01,"volume":93606114},{"date":"2026-04-09","open":674.84,"high":681.16,"low":673.77,"close":679.91,"volume":57134445},{"date":"2026-04-10","open":681.32,"high":682.03,"low":678.45,"close":679.46,"volume":42253456},{"date":"2026-04-13","open":677.41,"high":686.3,"low":676.58,"close":686.1,"volume":54185819},{"date":"2026-04-14","open":687.69,"high":694.58,"low":687.66,"close":694.46,"volume":63480529},{"date":"2026-04-15","open":695.26,"high":700.28,"low":694.2,"close":699.94,"volume":58240384},{"date":"2026-04-16","open":701.06,"high":702.78,"low":698.53,"close":701.66,"volume":49972363},{"date":"2026-04-17","open":706.14,"high":712.39,"low":705.76,"close":710.14,"volume":70661926},{"date":"2026-04-20","open":708.78,"high":709.91,"low":706.14,"close":708.72,"volume":43546812},{"date":"2026-04-21","open":710.28,"high":711.28,"low":702.64,"close":704.08,"volume":58941384},{"date":"2026-04-22","open":709.15,"high":711.45,"low":708.22,"close":711.21,"volume":42518498},{"date":"2026-04-23","open":709.5,"high":712.36,"low":702.28,"close":708.45,"volume":56173990},{"date":"2026-04-24","open":710.75,"high":714.47,"low":709.01,"close":713.94,"volume":45181957},{"date":"2026-04-27","open":713.17,"high":715.63,"low":712.3,"close":715.17,"volume":33135943},{"date":"2026-04-28","open":711.82,"high":712.88,"low":709.25,"close":711.69,"volume":43117436},{"date":"2026-04-29","open":711,"high":712.2,"low":708.37,"close":711.58,"volume":41859227},{"date":"2026-04-30","open":714.63,"high":719.79,"low":710.45,"close":718.66,"volume":67240949},{"date":"2026-05-01","open":721.25,"high":724.87,"low":720.47,"close":720.65,"volume":43049849},{"date":"2026-05-04","open":720.07,"high":722.12,"low":714.99,"close":718.01,"volume":51950558},{"date":"2026-05-05","open":721.77,"high":725.04,"low":721.49,"close":723.77,"volume":36933226},{"date":"2026-05-06","open":728.16,"high":734.59,"low":727.82,"close":733.83,"volume":53288940},{"date":"2026-05-07","open":735.05,"high":736.13,"low":729.75,"close":731.58,"volume":51724642},{"date":"2026-05-08","open":734.93,"high":738.08,"low":734.57,"close":737.62,"volume":47227085},{"date":"2026-05-11","open":736.45,"high":740.79,"low":736.45,"close":739.3,"volume":44023951},{"date":"2026-05-12","open":736.89,"high":738.84,"low":731.83,"close":738.18,"volume":54185273},{"date":"2026-05-13","open":738.47,"high":743.91,"low":735.47,"close":742.31,"volume":44200203},{"date":"2026-05-14","open":743.65,"high":749.53,"low":743.56,"close":748.17,"volume":45307603},{"date":"2026-05-15","open":741.79,"high":743.46,"low":737.96,"close":739.17,"volume":60410771},{"date":"2026-05-18","open":739.83,"high":741.42,"low":733.39,"close":738.65,"volume":47843865},{"date":"2026-05-19","open":734.78,"high":737.65,"low":731.53,"close":733.73,"volume":54255913},{"date":"2026-05-20","open":735.71,"high":741.87,"low":733.89,"close":741.25,"volume":43381500},{"date":"2026-05-21","open":738.64,"high":744.87,"low":737.03,"close":742.72,"volume":43332225},{"date":"2026-05-22","open":746.24,"high":748.94,"low":744.48,"close":745.64,"volume":41762006},{"date":"2026-05-26","open":750.01,"high":752.13,"low":748.37,"close":750.59,"volume":41123621},{"date":"2026-05-27","open":750.88,"high":751.38,"low":748.22,"close":750.46,"volume":42106285},{"date":"2026-05-28","open":750.25,"high":755.15,"low":749.23,"close":754.6,"volume":41562563},{"date":"2026-05-29","open":755.9,"high":758.08,"low":754.69,"close":756.48,"volume":55075739},{"date":"2026-06-01","open":755.36,"high":760.28,"low":754.69,"close":758.54,"volume":43634933},{"date":"2026-06-02","open":757.03,"high":760.4,"low":756.75,"close":759.57,"volume":31581852},{"date":"2026-06-03","open":758.15,"high":758.8,"low":753.57,"close":754.24,"volume":51402518},{"date":"2026-06-04","open":752.1,"high":758.31,"low":751.47,"close":757.09,"volume":49923036},{"date":"2026-06-05","open":752.31,"high":752.82,"low":735.53,"close":737.55,"volume":93989416},{"date":"2026-06-08","open":743.36,"high":745.34,"low":738.19,"close":739.22,"volume":49319144},{"date":"2026-06-09","open":743.63,"high":746.9,"low":722.59,"close":737.05,"volume":87683517},{"date":"2026-06-10","open":733.39,"high":738.38,"low":725.33,"close":725.43,"volume":60341349},{"date":"2026-06-11","open":728.76,"high":740,"low":724.41,"close":737.76,"volume":86330522},{"date":"2026-06-12","open":740.71,"high":744.44,"low":735.03,"close":741.75,"volume":57079533},{"date":"2026-06-15","open":751.85,"high":756.68,"low":751.76,"close":754.83,"volume":60176425},{"date":"2026-06-16","open":754.55,"high":755.44,"low":749.88,"close":750.33,"volume":67093142},{"date":"2026-06-17","open":751.29,"high":752.15,"low":739.22,"close":740.96,"volume":85945227},{"date":"2026-06-18","open":747.76,"high":748.23,"low":743.86,"close":746.74,"volume":80875657},{"date":"2026-06-22","open":747.7,"high":750.18,"low":743.13,"close":744.39,"volume":46628074},{"date":"2026-06-23","open":733.81,"high":739.63,"low":732.3,"close":733.58,"volume":66846780},{"date":"2026-06-24","open":735.17,"high":739.95,"low":730.84,"close":733.24,"volume":57439507},{"date":"2026-06-25","open":738.91,"high":739.37,"low":729.6,"close":734.3,"volume":54128065},{"date":"2026-06-26","open":728.95,"high":736.53,"low":716.58,"close":728.99,"volume":71033969},{"date":"2026-06-29","open":736.53,"high":741.56,"low":732.09,"close":741,"volume":58035228},{"date":"2026-06-30","open":741.29,"high":748.02,"low":740.89,"close":746.77,"volume":55626035},{"date":"2026-07-01","open":745,"high":749.44,"low":742.38,"close":745.76,"volume":47100878},{"date":"2026-07-02","open":747.4,"high":751.31,"low":740.03,"close":744.78,"volume":57505953},{"date":"2026-07-06","open":748.74,"high":752.41,"low":747.41,"close":751.28,"volume":50673310},{"date":"2026-07-07","open":750.22,"high":750.96,"low":745.21,"close":747.71,"volume":43721494},{"date":"2026-07-08","open":743.16,"high":746.15,"low":739.51,"close":745.4,"volume":43767393},{"date":"2026-07-09","open":747.35,"high":751.97,"low":745.59,"close":751.71,"volume":41441718},{"date":"2026-07-10","open":752.05,"high":755.42,"low":748.1,"close":754.95,"volume":42191313},{"date":"2026-07-13","open":752.47,"high":753.91,"low":748,"close":749.17,"volume":44013628},{"date":"2026-07-14","open":750.91,"high":753.34,"low":748.66,"close":751.83,"volume":35143138},{"date":"2026-07-15","open":754.24,"high":755.58,"low":750.2,"close":754.81,"volume":43844769},{"date":"2026-07-16","open":752.76,"high":754.57,"low":747.88,"close":750.72,"volume":46409814},{"date":"2026-07-17","open":742.08,"high":747.29,"low":740.8,"close":743.29,"volume":62650961},{"date":"2026-07-20","open":747.06,"high":748.73,"low":741.51,"close":742.09,"volume":50422324},{"date":"2026-07-21","open":746.29,"high":749.04,"low":744.18,"close":748.28,"volume":34324262},{"date":"2026-07-22","open":746.62,"high":750.02,"low":746.37,"close":747.41,"volume":32836200},{"date":"2026-07-23","open":739.37,"high":742.56,"low":735.21,"close":738.18,"volume":55437332},{"date":"2026-07-24","open":738.51,"high":743.72,"low":737.29,"close":738.93,"volume":44781983}]},"tape":[{"symbol":"SPY","last":738.93,"change":0.75,"changePercent":0.1},{"symbol":"QQQ","last":684.23,"change":-7.73,"changePercent":-1.12},{"symbol":"IWM","last":291.17,"change":-0.92,"changePercent":-0.31},{"symbol":"DIA","last":518.76,"change":2.5,"changePercent":0.48},{"symbol":"GLD","last":371.9,"change":0.38,"changePercent":0.1},{"symbol":"TLT","last":83.25,"change":0.08,"changePercent":0.1},{"symbol":"VIXY","last":21.44,"change":-0.34,"changePercent":-1.56}]}</script>
+<script id="md-app">
+(() => {
+  'use strict';
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const DEFAULT_PERIOD = 30;
+  // The source could not supply these; they are shown as missing, never as zero.
+  const UNOBTAINABLE = [{ symbol: 'VIX', note: 'Unobtainable from the source. VIXY is an ETF, not the index.' }];
+  const GLYPH = { up: '▲', down: '▼', flat: '■', missing: '∅' };
+  const WORD = { up: 'Up', down: 'Down', flat: 'Unchanged', missing: 'Missing' };
+
+  const day = iso => +iso.slice(8) + ' ' + MONTHS[iso.slice(5, 7) - 1];
+  const full = iso => day(iso) + ' ' + iso.slice(0, 4);
+  const cents = n => Math.round(n * 100) / 100;
+  const dir = n => (n > 0 ? 'up' : n < 0 ? 'down' : 'flat');
+  const signed = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2);
+
+  function periodView(src, period) {
+    const all = src.bars.series;
+    const offset = all.length - period;
+    const data = all.slice(offset);
+    const first = data[0], last = data[data.length - 1];
+    const closes = data.map(d => d.close);
+    const hi = Math.max(...closes), lo = Math.min(...closes);
+    const hiDay = data[closes.indexOf(hi)].date, loDay = data[closes.indexOf(lo)].date;
+    const y = p => (8 + 84 * (hi - p) / ((hi - lo) || 1)).toFixed(2);
+    const x = i => (i * 100 / (data.length - 1)).toFixed(2);
+    const delta = cents(last.close - first.close);
+    const pct = cents(delta / first.close * 100);
+    const d = dir(delta);
+    const sym = src.bars.symbol;
+    const move = d === 'flat'
+      ? 'unchanged'
+      : (d === 'up' ? 'up' : 'down') + ' ' + Math.abs(delta).toFixed(2) + ' (' + signed(pct) + '%)';
+
+    const rows = data.slice().reverse().map((s, r) => {
+      const i = data.length - 1 - r;
+      const prev = all[offset + i - 1];
+      if (!prev) {
+        return '<tr><th scope="row">' + full(s.date) + '</th><td>' + s.close.toFixed(2) +
+          '</td><td class="md-missing" data-md-state="missing">Missing: prior close not in archive</td></tr>';
+      }
+      const c = cents(s.close - prev.close), cd = dir(c);
+      return '<tr><th scope="row">' + full(s.date) + '</th><td>' + s.close.toFixed(2) +
+        '</td><td class="md-' + cd + '" data-md-state="' + cd + '">' + GLYPH[cd] + ' ' + signed(c) + '</td></tr>';
+    }).join('');
+
+    return {
+      range: period + ' sessions · ' + day(first.date) + ' – ' + full(last.date),
+      spot: '<strong>' + sym + '</strong><b>' + last.close.toFixed(2) + '</b>' +
+        '<span class="md-' + d + '" data-md-state="' + d + '">' + GLYPH[d] + ' ' + signed(delta) + ' (' + signed(pct) + '%)</span>' +
+        '<span class="md-unit">USD · ' + period + ' sessions</span>',
+      plot: '<div class="md-plot" aria-hidden="true">' +
+        '<span class="md-guide" style="top:' + y(hi) + '%"></span><span class="md-guide" style="top:' + y(lo) + '%"></span>' +
+        '<span class="md-y" style="top:' + y(hi) + '%">' + hi.toFixed(2) + '</span>' +
+        '<span class="md-y" style="top:' + y(lo) + '%">' + lo.toFixed(2) + '</span>' +
+        '<span class="md-base" style="top:' + y(first.close) + '%"></span>' +
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><polyline class="md-line" points="' +
+        closes.map((c, i) => x(i) + ',' + y(c)).join(' ') + '"/></svg>' +
+        '<span class="md-base-label ' + (d === 'up' ? 'is-below' : 'is-above') + '" style="top:' + y(first.close) + '%">Base ' + first.close.toFixed(2) + '</span>' +
+        '<span class="md-mark md-' + d + '" style="top:' + y(last.close) + '%">' + GLYPH[d] + '</span>' +
+        '</div><p class="md-x" aria-hidden="true"><span>' + full(first.date) + '</span><span>' + full(last.date) + '</span></p>',
+      finding: sym + ' closed at ' + last.close.toFixed(2) + ' USD on ' + full(last.date) + ', ' + move +
+        ' from the ' + day(first.date) + ' close of ' + first.close.toFixed(2) + '. Range high ' + hi.toFixed(2) +
+        ' on ' + day(hiDay) + '; low ' + lo.toFixed(2) + ' on ' + day(loDay) + '.',
+      toggle: 'Daily closes · ' + period + ' sessions',
+      caption: sym + ' daily closes, newest first, ' + day(first.date) + ' – ' + full(last.date) + '.',
+      closes: rows
+    };
+  }
+
+  function tapeView(src) {
+    const quotes = src.tape;
+    const count = { up: 0, down: 0, flat: 0 };
+    const rows = quotes.map(q => {
+      const d = dir(cents(q.change));
+      count[d]++;
+      const seat = d === 'flat' ? '' : ' md-seat-' + d;
+      return '<tr id="q-' + q.symbol + '" data-symbol="' + q.symbol + '"><th scope="row">' + q.symbol + '</th>' +
+        '<td data-label="Last USD">' + q.last.toFixed(2) + '</td>' +
+        '<td data-label="Change USD" class="md-' + d + seat + '">' + signed(q.change) + '</td>' +
+        '<td data-label="Change %" class="md-' + d + seat + '">' + signed(q.changePercent) + '%</td>' +
+        '<td data-label="State" class="md-state md-' + d + '" data-md-state="' + d + '">' + GLYPH[d] + ' ' + WORD[d] + '</td></tr>';
+    }).concat(UNOBTAINABLE.map(m =>
+      '<tr id="q-' + m.symbol + '" data-symbol="' + m.symbol + '"><th scope="row">' + m.symbol + '</th>' +
+      '<td data-label="Last USD" class="md-missing">No value</td><td data-label="Change USD" class="md-missing">No value</td>' +
+      '<td data-label="Change %" class="md-missing">No value</td>' +
+      '<td data-label="State" class="md-state md-missing" data-md-state="missing">' + GLYPH.missing + ' ' + WORD.missing + '. ' + m.note + '</td></tr>'
+    )).join('');
+
+    const spyQuote = quotes.find(q => q.symbol === src.bars.symbol);
+    const lastBar = src.bars.series[src.bars.series.length - 1];
+    const check = !spyQuote ? 'No ' + src.bars.symbol + ' quote in the tape to compare'
+      : spyQuote.last === lastBar.close
+        ? src.bars.symbol + ' quote ' + spyQuote.last.toFixed(2) + ' equals the ' + full(lastBar.date) + ' daily close'
+        : src.bars.symbol + ' quote ' + spyQuote.last.toFixed(2) + ' differs from the ' + full(lastBar.date) + ' daily close ' + lastBar.close.toFixed(2);
+    const item = (term, value, attrs) => '<div><dt>' + term + '</dt><dd' + (attrs || '') + '>' + value + '</dd></div>';
+
+    return {
+      tape: rows,
+      breadth:
+        item('Advancing', '<span class="md-up">' + GLYPH.up + ' ' + count.up + '</span>', ' data-md-count="up"') +
+        item('Declining', '<span class="md-down">' + GLYPH.down + ' ' + count.down + '</span>', ' data-md-count="down"') +
+        item('Unchanged', count.flat + (count.flat ? '' : ' · no flat quotes'), ' class="md-flat" data-md-count="unchanged"') +
+        item('Missing', '<span class="md-missing">' + UNOBTAINABLE.length + '</span> · ' +
+          UNOBTAINABLE.map(m => '<a class="oo-link" href="#q-' + m.symbol + '">' + m.symbol + '</a>').join(', '), ' data-md-count="missing"') +
+        item('Quote day', 'Not stored in the snapshot; fetched ' + full(src.fetched)) +
+        item('Cross-check', check),
+      status: statusText(quotes.length + UNOBTAINABLE.length, quotes.length + UNOBTAINABLE.length, '')
+    };
+  }
+
+  function statusText(shown, total, query) {
+    if (!query) return total + ' rows: ' + (total - UNOBTAINABLE.length) + ' quotes, ' + UNOBTAINABLE.length + ' missing.';
+    if (!shown) return 'No matching symbols for “' + query + '”. Clear the search to restore all ' + total + ' rows.';
+    return shown + ' of ' + total + ' rows match “' + query + '”.';
+  }
+
+  function fill(view) {
+    for (const key in view) {
+      const el = document.querySelector('[data-md-slot="' + key + '"]');
+      if (el) el.innerHTML = view[key];
+    }
+  }
+
+  let src;
+  try {
+    src = JSON.parse(document.getElementById('md-source').textContent);
+    // The fallback and the three ranges describe this complete dated archive.
+    if (src.bars.series.length !== 90 || src.tape.length !== 7 ||
+        src.bars.series.some(bar => !Number.isFinite(bar.close))) throw Error('Incomplete archive');
+  } catch (err) {
+    document.getElementById('md-failure').hidden = false;
+    return;
+  }
+
+  const chips = [...document.querySelectorAll('[data-md-period]')];
+  const toggle = document.getElementById('md-closes-toggle');
+  const panel = document.getElementById('md-closes');
+  const field = document.getElementById('md-symbol');
+  const status = document.getElementById('md-status');
+  const empty = document.querySelector('[data-md-empty]');
+  function setPeriod(period) {
+    chips.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.mdPeriod === period)));
+    fill(periodView(src, period));
+  }
+
+  function filter(value) {
+    const q = value.trim().toUpperCase();
+    const rows = [...document.querySelectorAll('#md-tape [data-symbol]')];
+    let shown = 0;
+    rows.forEach(r => { r.hidden = !r.dataset.symbol.includes(q); if (!r.hidden) shown++; });
+    empty.hidden = shown > 0;
+    empty.querySelector('[data-md-query]').textContent = value.trim();
+    status.textContent = statusText(shown, rows.length, value.trim());
+  }
+
+  function clear() {
+    field.value = '';
+    filter('');
+    field.focus();
+  }
+
+  // An anchor into a filtered row or a collapsed panel reveals its destination.
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    if (panel.contains(target) && panel.hidden) setOpen(true);
+    if (target.closest('#md-tape') && target.hidden) { field.value = ''; filter(''); }
+    target.scrollIntoView({ block: 'center' });
+  }
+
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+
+  chips.forEach(b => {
+    b.addEventListener('click', () => setPeriod(+b.dataset.mdPeriod));
+  });
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  field.addEventListener('input', () => filter(field.value));
+  field.addEventListener('keydown', e => { if (e.key === 'Escape' && field.value) { e.preventDefault(); clear(); } });
+  document.getElementById('md-clear').addEventListener('click', clear);
+  document.getElementById('md-clear-empty').addEventListener('click', clear);
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && link.hash) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target?.matches('#md-tape tr[hidden]')) { field.value = ''; filter(''); }
+      if (link.hash === location.hash) reveal();
+    }
+  });
+  window.addEventListener('hashchange', reveal);
+
+  fill(tapeView(src));
+  setPeriod(DEFAULT_PERIOD);
+  setOpen(false);
+  document.querySelector('[data-md-range-group]').hidden = false;
+  document.querySelector('[data-md-search]').hidden = false;
+  toggle.hidden = false;
+  filter(field.value);
+  reveal();
+})();
+</script>
+</body>
+</html>

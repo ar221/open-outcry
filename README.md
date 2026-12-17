@@ -10,22 +10,31 @@ The repository is static: no build, framework, or package manager. Google Fonts 
 
 Consumers need two files:
 
-1. `tokens.css` v1.4 — variables, the `--r-*` register alias layer, and seated semantic fills.
-2. `components.css` v1.7 — the `.oo-*` class contract.
+1. `tokens.css` v2.0.0 — palette, spacing, type and register aliases.
+2. `components.css` v2.0.0 — scoped defaults and reusable classes.
 
-Import `tokens.css` first, then `components.css`. Everything else in this repository is evidence: a public reference surface, consumer examples, experiments, or receipts.
-
-Set the dominant register explicitly on the consumer root so register aliases and selection ink resolve together:
+Load the fonts, then these sheets in order. The book and examples are consumers, not dependencies.
 
 ```html
-<body class="reg-broadcast"> <!-- or reg-console -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<body class="oo-root reg-broadcast oo-print">
+  <main class="oo-stage">
+    <header class="oo-rail">Research note · static snapshot</header>
+    <article class="oo-plate">
+      <h1 class="oo-display">Freeze the source <em>when you publish.</em></h1>
+      <p class="oo-read">Tomorrow’s price cannot explain yesterday’s decision.</p>
+      <aside class="oo-register-quote" aria-label="Machine receipt">
+        <dl class="oo-ledger"><div><dt>Refresh</dt><dd>None</dd></div></dl>
+      </aside>
+    </article>
+  </main>
+</body>
 ```
 
-Do not rely on the Console fallback at `:root`; the root class is part of the consumer setup.
+**Migrating from v1:** take both files together. Put `.reg-console` or `.reg-broadcast` on each owning plate and replace the two register-specific display classes with `.oo-display` (cover) or `.oo-heading` (section). Apply `.oo-read` to paragraphs, not a page wrapper. Add `.reg-broadcast` to a labelled operator quotation inside Console. Drop manual pane padding; select compact, standard or roomy. Replace the old amber line and armed pane tokens with `--r-control` for controls, `--r-structure` for sections or `--r-voice` for armed edges. Use `.oo-print` with an explicit body register for automatic Paper output; `.oo-paper` previews a subtree. Keep page geometry local. Pinned v1 consumers can take the matched pair and markup from revision `81658d4`.
 
-The contract stays frozen until two independent production consumers exhibit the same friction. A primitive enters the contract on repeated use, not because one page wants it.
-
-Consumers must load Fraunces variable, Pixelify Sans, and JetBrains Mono. The contract declares fallbacks but does not fetch the fonts. Controls use mono chrome in either register, keep a visible focus ring, and have a 44px minimum height. Use `--oo-muted` (`#91877f`) or `--oo-muted-warm` (`#a08b7b`) for readable secondary copy; `--oo-ghost` is decorative-only, never text or essential metadata.
+Consumers must load Fraunces variable (optical sizes and italics, 400–700), Pixelify Sans 600 and JetBrains Mono 400/700. The contract declares fallbacks but does not fetch the fonts. Controls use mono chrome in either register, keep a visible focus ring, and have a 44px minimum height. Use `--oo-muted` (`#91877f`) or `--oo-muted-warm` (`#a08b7b`) for readable secondary copy; `--oo-ghost` is decorative-only, never text or essential metadata.
 
 Imagery is two classes with opposite laws. `.oo-plate-figure` is decorative atmosphere: masked, register-tinted, `aria-hidden`, opacity-capped. `.oo-media` is instructional content — screenshots, native assets, diagrams — with original colors and intrinsic proportions preserved (`height: auto` + `aspect-ratio: auto` beat stale width/height attributes), alt text and captions required, contain by default, `--crop` as explicit editorial opt-in, and `--pixel` for integer-scale sprite upscaling. Never apply the engraving-mask rules to instructional images.
 
@@ -43,14 +52,15 @@ The book consumes the promoted `.oo-frame`, seated `--r-seat-*` fills, register-
 
 ## Examples and composition recipes
 
-The artifact examples use one deliberately illustrative subject — choosing static provenance for a published research note — so format changes can be compared without inventing a new primitive:
+The report, decision brief and deck use one deliberately illustrative subject — choosing static provenance for a published research note — so format changes can be compared without inventing a new primitive:
 
 - [`examples/editorial-report.html`](examples/editorial-report.html) — **quiet report:** start with a Broadcast `.oo-stage`, use restrained `.oo-plate` sections and sustained-reading prose, then attach static provenance in a Console quotation pane.
 - [`examples/decision-brief.html`](examples/decision-brief.html) — **decision brief:** Broadcast recommendation, concise consequence paragraphs and alternative rows, then a Console evidence quotation. Prints on one A4 page.
 - [`examples/presentation.html`](examples/presentation.html) — **presentation:** five consumer-local `.art-slide` sections, each with one dominant first read; the evidence slide speaks Console, the others Broadcast. Prints one slide per landscape A4 page.
 - [`examples/field-manual.html`](examples/field-manual.html) — **illustrated manual:** a Console reference manual with desktop section navigation and phone reflow, `.oo-media` explanatory imagery with captions and provenance, sprite/name/mechanic rows, labeled responsive tables, section search, and `<details>` disclosures.
+- [Console market desk](examples/market-desk.html) — archived prices, range changes, accessible daily closes and a searchable quote ledger.
 
-Their shared artifact layout lives in consumer-local [`examples/artifact-compositions.css`](examples/artifact-compositions.css). Receipt rows also remain consumer-local pending repeated, independently agreed shape; neither the stylesheet nor those rows extend the v1.4/v1.7 contract.
+The document layouts in [artifact-compositions.css](examples/artifact-compositions.css) are optional. Native tables retain local reflow and scrolling rules: a comparison matrix and a list of individual records have different narrow layouts.
 
 Existing references remain:
 
@@ -70,15 +80,17 @@ From the repository root:
 python -m http.server
 ```
 
-Open `index.html` over HTTP. Under `file://`, stylesheet CSSOM introspection fails and the Tape reports `n/a`.
+Open `index.html` over HTTP. Under `file://`, stylesheet CSSOM introspection fails and counts report `Unavailable`.
 
 ## Verify the contract
 
 ```sh
 node experiments/verify-contract.mjs
+node experiments/verify-release.mjs
+uv run --with playwright python experiments/verify-registers.py
 ```
 
-The script statically asserts that every contract class declaring a non-`none` `display` value appears in the top-level `[hidden] { display: none }` guard, and that the guard has no stale entries. `.github/workflows/contract.yml` runs the same command on pushes and pull requests in an Ubuntu checkout-only job, using the runner's preinstalled Node and no install step. It does not render pages or verify tokens, accessibility, HTML, links, or examples.
+CI verifies hidden-guard parity and checks the stylesheet pair and documented release against `--oo-release` (including the tag on a version-tag push). The separate Chromium check exercises register changes, Paper, semantic contrast and the public version receipt. Inspect the rendered examples before release.
 
 ## Verify an artifact
 

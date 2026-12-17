@@ -10,8 +10,10 @@
      screenshots depict this repository's own brand book; sprites are original
      specimens (examples/field-manual-assets/PROVENANCE.md).
 
-     Contract: ../tokens.css v1.4 + ../components.css v1.7, untouched.
-     Composition: artifact-compositions.css (quiet recipe, rails, ledgers,
+     Contract: ../tokens.css + ../components.css (release read from the loaded
+     contract through .oo-version): .oo-root shell, .oo-display / .oo-heading,
+     .oo-read, .oo-ledger, .oo-field, .oo-media, Paper at print via .oo-print.
+     Composition: artifact-compositions.css (quiet recipe, rails, standfirst,
      citations, static provenance tape) + page-local .fm-* below.
 
      Verify:  uv run --with playwright python experiments/verify-artifact.py examples/field-manual.html
@@ -33,50 +35,48 @@
   .fm-skip {
     position: absolute; left: -999px; top: 0; z-index: 30;
     background-color: var(--r-pane); color: var(--r-voice);
-    padding: 12px 16px; font-size: 13px;
+    padding: 12px 16px; font-size: 14px;
   }
   .fm-skip:focus { left: 0; }
-  .fm-mast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 44px 0 36px; border-bottom: 1px solid var(--r-line); align-items: start; }
-  .fm-title { font-size: clamp(34px, 5vw, 64px); margin: 16px 0 10px; }
+  .fm-mast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 44px 0 36px; border-bottom: 1px solid var(--r-structure); align-items: start; }
+  .fm-title { font-size: clamp(36px, 5vw, 64px); margin: 16px 0 10px; }
   .fm-deck { font-size: 18px; line-height: 1.5; color: var(--r-fg); max-width: 30ch; }
   .fm-mast-note { margin-top: 14px; font-size: 14px; color: var(--r-fg-dim); max-width: 46ch; }
   .fm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .fm-stamp { margin-top: 18px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--r-muted); }
+  .fm-stamp { margin-top: 18px; font-size: 14px; color: var(--r-fg-dim); }
 
-  /* tools: search is a control; controls are mono chrome, 44px floor */
+  /* tools: search is a control; .oo-field supplies the control, this row
+     supplies the layout. The label stays visible; the count is announced. */
   .fm-tools {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px;
-    align-items: center; padding: 14px 0; border-bottom: 1px solid var(--r-line);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px;
+    align-items: end; padding: 14px 0; border-bottom: 1px solid var(--r-structure);
   }
-  .fm-tools input {
-    font: inherit; font-size: 14px; color: var(--r-fg);
-    background-color: var(--r-pane); border: 1px solid var(--oo-pane-border);
-    border-radius: var(--oo-radius); min-height: 44px; padding: 8px 12px;
-    width: 100%; min-width: 0;
-  }
-  .fm-tools input:focus-visible,
+  .fm-tools label { grid-column: 1 / -1; font-size: 14px; color: var(--r-fg-dim); }
+  .fm-tools .oo-field { width: 100%; min-width: 0; }
   .fm-navlink:focus-visible,
   .fm-details summary:focus-visible { outline: 2px solid var(--r-voice); outline-offset: 2px; }
-  .fm-results { grid-column: 1 / -1; font-size: 12px; color: var(--r-muted); letter-spacing: .06em; }
+  .fm-results { grid-column: 1 / -1; font-size: 14px; color: var(--r-fg-dim); }
 
   /* layout: sticky section nav on desktop, grid strip on a phone */
   .fm-layout { display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 28px; align-items: start; }
   .fm-nav { position: sticky; top: 16px; display: grid; gap: 2px; padding-top: 26px; }
   .fm-navlink {
     display: flex; align-items: center; gap: 10px; min-height: 44px;
-    padding: 4px 10px; font-size: 12px; letter-spacing: .06em;
+    padding: 4px 10px; font-size: 14px;
     color: var(--r-fg-dim); text-decoration: none;
-    border: 1px solid transparent; border-left: 1px solid var(--r-line);
+    border: 1px solid transparent; border-left: 1px solid var(--r-structure);
   }
-  .fm-navlink span { color: var(--r-muted); font-size: 11px; }
-  .fm-navlink:hover { color: var(--r-voice); border-left-color: var(--r-voice-dim); }
-  .fm-navlink[aria-current] { color: var(--r-voice); border-left-color: var(--r-voice); }
-  .fm-section { padding: 30px 0 34px; border-bottom: 1px solid var(--r-line); }
-  .fm-section .art-h2 { margin: 6px 0 14px; }
-  .fm-empty { padding: 40px 0; color: var(--r-muted); }
+  .fm-navlink span { color: var(--r-muted); font-size: 12px; }
+  .fm-navlink:hover { color: var(--r-voice); border-left-color: var(--r-voice); }
+  .fm-navlink[aria-current] { color: var(--r-voice); border-left-color: var(--r-voice); box-shadow: inset 2px 0 var(--r-voice); }
+  .fm-section { padding: 30px 0 34px; border-bottom: 1px solid var(--r-structure); }
+  .fm-section .oo-heading { margin: 6px 0 14px; }
+  .fm-section .oo-ledger { margin-top: 18px; }
+  .fm-section .art-sources { margin-top: 22px; }
+  .fm-empty { padding: 40px 0; color: var(--r-fg-dim); }
 
   /* figures: .oo-media supplies the law; this page supplies the frame */
-  .fm-figure { border: 1px solid var(--r-line); padding: 10px; margin: 22px 0 6px; }
+  .fm-figure { border: 1px solid var(--r-structure); padding: 10px; margin: 22px 0 6px; }
   .fm-figure img { width: 100%; }
   .fm-figure + .art-cite { margin-bottom: 8px; }
   .fm-crop { aspect-ratio: 32 / 7; }  /* the HOST declares the frame */
@@ -88,25 +88,30 @@
     align-items: start; padding: 14px 0; border-top: 1px solid var(--r-line);
   }
   .fm-signal:last-child { border-bottom: 1px solid var(--r-line); }
-  .fm-signal-name { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: 7px; }
+  .fm-signal-name { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: 7px; }
+  .fm-ink-quote    { color: var(--oo-peach); }
+  .fm-ink-evidence { color: var(--r-evidence); }
+  .fm-ink-provider { color: var(--r-provider); }
   .fm-signal p { font-size: 14px; line-height: 1.6; color: var(--r-fg-dim); padding-top: 6px; margin: 0; }
   .fm-signal p b { color: var(--r-fg); }
 
   /* hardware table: real table on desktop, labeled rows on a phone */
   .fm-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px; }
-  .fm-table caption { text-align: left; font-size: 12px; color: var(--r-muted); letter-spacing: .08em; text-transform: uppercase; padding-bottom: 10px; }
-  .fm-table th, .fm-table td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--r-line); vertical-align: top; }
-  .fm-table th { color: var(--r-voice); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .fm-table caption { text-align: left; font-size: 14px; color: var(--r-fg-dim); padding-bottom: 10px; }
+  .fm-table th, .fm-table td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--r-line); vertical-align: top; }
+  .fm-table thead th { border-bottom-color: var(--r-structure); }
+  .fm-table th { color: var(--r-voice); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
   .fm-table td { color: var(--r-fg-dim); }
   .fm-table td:first-child { color: var(--r-fg); white-space: nowrap; }
 
-  .fm-details { border: 1px solid var(--r-line); margin-top: 16px; }
+  .fm-details { border: 1px solid var(--r-control); margin-top: 16px; }
   .fm-details summary {
     display: flex; align-items: center; min-height: 44px; padding: 8px 14px;
-    cursor: pointer; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    cursor: pointer; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
     color: var(--r-voice); list-style: none;
   }
-  .fm-details summary::before { content: "+ "; margin-right: 8px; color: var(--r-voice-dim); }
+  .fm-details summary:hover { background-color: var(--r-pane); }
+  .fm-details summary::before { content: "+ "; margin-right: 8px; color: var(--r-voice); }
   .fm-details[open] summary::before { content: "− "; }
   .fm-details summary::-webkit-details-marker { display: none; }
   .fm-details-body { padding: 2px 14px 16px; }
@@ -121,7 +126,7 @@
     .fm-actions .oo-btn { flex: 1 1 100%; justify-content: center; }
     .fm-layout { display: block; }
     .fm-nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px 0 6px; }
-    .fm-navlink { border: 1px solid var(--r-line); }
+    .fm-navlink { border: 1px solid var(--r-structure); }
     .fm-tools { grid-template-columns: minmax(0, 1fr); }
     .fm-signal { grid-template-columns: 48px minmax(0, 1fr); }
     .fm-signal p { grid-column: 2; }
@@ -129,18 +134,21 @@
     .fm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .fm-table, .fm-table tbody, .fm-table tr, .fm-table td { display: block; }
     .fm-table caption { display: block; }
-    .fm-table tr { border: 1px solid var(--oo-pane-border); margin-bottom: 12px; }
+    .fm-table tr { border: 1px solid var(--r-structure); margin-bottom: 12px; }
     .fm-table td { border-bottom: 1px solid var(--r-line); padding: 9px 12px; white-space: normal; }
     .fm-table tr td:last-child { border-bottom: none; }
-    .fm-table td::before { content: attr(data-label); display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--r-voice); margin-bottom: 4px; }
+    /* on a phone the restated label is the only column label: evidence size */
+    .fm-table td::before { content: attr(data-label); display: block; font-size: 14px; font-weight: 700; color: var(--r-voice); margin-bottom: 4px; }
   }
   @media print {
-    .fm-nav, .fm-tools, .fm-actions, .fm-skip { display: none; }
+    .fm-nav, .fm-tools, .fm-actions, .fm-skip, .fm-empty { display: none !important; }
     .fm-layout { display: block; }
+    /* disclosures print open: evidence hidden behind a toggle is still evidence */
+    .fm-details summary::before { content: none; }
   }
 </style>
 </head>
-<body class="reg-console art-quiet">
+<body class="oo-root reg-console art-quiet oo-print">
 <a class="fm-skip" href="#manual">Skip to sections</a>
 <div class="oo-stage">
 
@@ -152,15 +160,15 @@
   <section class="fm-mast">
     <div>
       <div class="oo-kicker">// field manual · desk operations</div>
-      <h1 class="oo-display-console fm-title">Run the desk.</h1>
+      <h1 class="oo-display fm-title">Run the desk.</h1>
       <p class="fm-deck">Hardware, signals, and the media discipline — one manual, searchable, verified.</p>
-      <p class="fm-mast-note">A reusable illustrated-manual composition: desktop section navigation that reflows on a phone, explanatory imagery under the v1.7 instructional-media contract, sprite/name/mechanic rows, a labeled responsive table, section search, and optional disclosures.</p>
+      <p class="fm-mast-note">A reusable illustrated-manual composition: desktop section navigation that reflows on a phone, explanatory imagery under the instructional-media contract (promoted in v1.7), sprite/name/mechanic rows, a labeled responsive table, section search, and optional disclosures.</p>
       <div class="fm-actions">
         <a class="oo-btn oo-pane oo-pane--armed oo-hover" href="#hardware">[ Hardware ]</a>
         <a class="oo-btn oo-pane oo-hover" href="#signals">[ Signals ]</a>
         <a class="oo-btn oo-pane oo-hover" href="#media">[ Media rules ]</a>
       </div>
-      <p class="fm-stamp">tokens v1.4 · components v1.7 · illustrative specimen</p>
+      <p class="fm-stamp">Open Outcry <span class="oo-version"></span> · tokens.css + components.css · illustrative specimen</p>
     </div>
     <figure class="oo-media fm-figure">
       <img src="field-manual-assets/brandbook-contract-1280.png" width="1280" height="720"
@@ -170,7 +178,8 @@
   </section>
 
   <div class="fm-tools" role="search">
-    <input id="search" type="search" placeholder="Search sections — try “crop”, “focus”, “sprite”" aria-label="Search manual sections">
+    <label for="search">Search manual sections</label>
+    <input class="oo-field" id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Try “crop”, “focus”, “sprite”" aria-describedby="results">
     <button id="clear" class="oo-btn oo-pane oo-hover" type="button">[ Clear ]</button>
     <p class="fm-results" id="results" aria-live="polite"></p>
   </div>
@@ -188,7 +197,7 @@
 
       <section class="fm-section" id="desk" aria-labelledby="h-desk">
         <span class="art-secnum">01 / THE DESK</span>
-        <h2 class="oo-display-console art-h2" id="h-desk">One identity, two registers.</h2>
+        <h2 class="oo-heading" id="h-desk">One identity, two registers.</h2>
         <p class="art-lede"><b>Broadcast</b> carries judgment, <b>Console</b> carries mechanism, and the <b>Tape</b> binds both to state. Every artifact picks one dominant register and quotes the other at most once — this manual is Console, quiet recipe: no crawl, no cursor, no liveness a dated document cannot honestly claim.</p>
         <figure class="oo-media fm-figure">
           <img src="field-manual-assets/brandbook-ledger-1280.png" width="1280" height="720"
@@ -200,17 +209,19 @@
 
       <section class="fm-section" id="hardware" aria-labelledby="h-hardware">
         <span class="art-secnum">02 / HARDWARE</span>
-        <h2 class="oo-display-console art-h2" id="h-hardware">Square hardware, one stroke.</h2>
-        <p class="art-read">Corners stay at 0–2px, strokes stay thin, and every control keeps mono chrome, a visible focus ring, and a 44px floor. The table reflows into labeled rows below 720px — the header row is visually removed, and each cell restates its column so a phone reader never loses which number is which.</p>
+        <h2 class="oo-heading" id="h-hardware">Square hardware, one stroke.</h2>
+        <p class="oo-read">Corners stay at 0–2px, strokes stay thin, and every control keeps mono chrome, a visible focus ring, and a 44px floor. The table reflows into labeled rows below 720px — the header row is visually removed, and each cell restates its column so a phone reader never loses which number is which.</p>
         <table class="fm-table">
           <caption>Contract hardware — class, role, composition</caption>
           <thead>
             <tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col">Composes with</th></tr>
           </thead>
           <tbody>
-            <tr><td data-label="Class">.oo-pane</td><td data-label="Role">Smoky square hardware: cards, receipts, warnings, stats</td><td data-label="Composes with">.oo-pane--armed for the primary state</td></tr>
+            <tr><td data-label="Class">.oo-pane</td><td data-label="Role">Opaque square hardware with a standard 20px inset: evidence, receipts, warnings</td><td data-label="Composes with">--compact / --roomy insets; .oo-pane--armed for the primary state</td></tr>
             <tr><td data-label="Class">.oo-frame</td><td data-label="Role">Hairline as four shadows — abutting cells at gap 0 keep a one-stroke seam</td><td data-label="Composes with">ledgers, token tables, heat fields</td></tr>
-            <tr><td data-label="Class">.oo-btn</td><td data-label="Role">Control chrome: mono, uppercase, 44px minimum, focus ring</td><td data-label="Composes with">.oo-pane + .oo-hover</td></tr>
+            <tr><td data-label="Class">.oo-btn</td><td data-label="Role">Control chrome: mono, 44px minimum, focus ring; owns its inset</td><td data-label="Composes with">.oo-pane + .oo-hover</td></tr>
+            <tr><td data-label="Class">.oo-field</td><td data-label="Role">Native input or select: visible label, 44px minimum, 16px text, focus and disabled states</td><td data-label="Composes with">a visible &lt;label&gt;; this manual's search</td></tr>
+            <tr><td data-label="Class">.oo-ledger</td><td data-label="Role">Label + value rows on a native &lt;dl&gt;; stacks on a phone</td><td data-label="Composes with">.oo-register-quote for machine receipts</td></tr>
             <tr><td data-label="Class">.oo-rail / .oo-tape</td><td data-label="Role">Path and state chrome; ticker strip with real counts</td><td data-label="Composes with">.oo-rail--foot, .art-static-strip (quiet)</td></tr>
             <tr><td data-label="Class">.oo-plate-figure</td><td data-label="Role">Decorative atmosphere: masked engraving, register-tinted, aria-hidden</td><td data-label="Composes with">broadcast openers only — never content</td></tr>
             <tr><td data-label="Class">.oo-media</td><td data-label="Role">Instructional content: original colors, intrinsic proportions, captioned</td><td data-label="Composes with">--crop (declared), --pixel (sprites), .oo-media-caption</td></tr>
@@ -220,8 +231,8 @@
 
       <section class="fm-section" id="signals" aria-labelledby="h-signals">
         <span class="art-secnum">03 / SIGNALS</span>
-        <h2 class="oo-display-console art-h2" id="h-signals">Read the tape.</h2>
-        <p class="art-read">Color is earned by function. Six signals cover the whole semantic ramp; anything else is decoration and does not ship. Sprites are original 16px specimens rendered at an integer 3× through <code>.oo-media--pixel</code> — recognition rows, not an icon pack.</p>
+        <h2 class="oo-heading" id="h-signals">Read the tape.</h2>
+        <p class="oo-read">Color is earned by function. Six signals cover the whole semantic ramp; anything else is decoration and does not ship. Sprites are original 16px specimens rendered at an integer 3× through <code>.oo-media--pixel</code> — recognition rows, not an icon pack.</p>
         <div class="fm-signals">
           <div class="fm-signal">
             <figure class="oo-media oo-media--pixel"><img src="field-manual-assets/signal-live.png" width="48" height="48" alt="Pixel sprite: green lamp radiating light"></figure>
@@ -240,17 +251,17 @@
           </div>
           <div class="fm-signal">
             <figure class="oo-media oo-media--pixel"><img src="field-manual-assets/signal-quote.png" width="48" height="48" alt="Pixel sprite: two pairs of peach quotation marks"></figure>
-            <span class="fm-signal-name" style="color:var(--oo-peach)">Quote</span>
+            <span class="fm-signal-name fm-ink-quote">Quote</span>
             <p><b>The other register appears as a quotation.</b> A Console pane quoted in Broadcast (or the reverse) is labeled machine output — never a 50/50 mix.</p>
           </div>
           <div class="fm-signal">
             <figure class="oo-media oo-media--pixel"><img src="field-manual-assets/signal-evidence.png" width="48" height="48" alt="Pixel sprite: blue magnifying glass"></figure>
-            <span class="fm-signal-name" style="color:var(--oo-blue)">Evidence</span>
+            <span class="fm-signal-name fm-ink-evidence">Evidence</span>
             <p><b>Blue is rare search-and-evidence ink.</b> Never a background, surface, or glow — the one blue thing on a plate is the citation.</p>
           </div>
           <div class="fm-signal">
             <figure class="oo-media oo-media--pixel"><img src="field-manual-assets/signal-provider.png" width="48" height="48" alt="Pixel sprite: violet two-prong plug"></figure>
-            <span class="fm-signal-name" style="color:var(--oo-violet)">Provider</span>
+            <span class="fm-signal-name fm-ink-provider">Provider</span>
             <p><b>Violet marks external systems.</b> Provider ink names the outside dependency; it never becomes atmosphere.</p>
           </div>
         </div>
@@ -258,8 +269,8 @@
 
       <section class="fm-section" id="media" aria-labelledby="h-media">
         <span class="art-secnum">04 / MEDIA RULES</span>
-        <h2 class="oo-display-console art-h2" id="h-media">Evidence is shown whole.</h2>
-        <p class="art-read">Two imagery classes, opposite laws. <code>.oo-plate-figure</code> is atmosphere: masked, register-tinted, opacity-capped, aria-hidden. <code>.oo-media</code> is content: a screenshot, a native asset, a diagram — original colors, intrinsic proportions, alt text, a caption, and provenance beside the artifact. The engraving-mask rules never touch an instructional image.</p>
+        <h2 class="oo-heading" id="h-media">Evidence is shown whole.</h2>
+        <p class="oo-read">Two imagery classes, opposite laws. <code>.oo-plate-figure</code> is atmosphere: masked, register-tinted, opacity-capped, aria-hidden. <code>.oo-media</code> is content: a screenshot, a native asset, a diagram — original colors, intrinsic proportions, alt text, a caption, and provenance beside the artifact. The engraving-mask rules never touch an instructional image.</p>
         <figure class="oo-media fm-figure">
           <img src="field-manual-assets/brandbook-ledger-1280.png" width="1280" height="720"
                alt="Brand book token ledger, full frame: masthead, jump rail and three token rows all visible.">
@@ -289,23 +300,23 @@
 
       <section class="fm-section" id="adoption" aria-labelledby="h-adoption">
         <span class="art-secnum">05 / ADOPTION</span>
-        <h2 class="oo-display-console art-h2" id="h-adoption">Take the contract, not the page.</h2>
-        <p class="art-read">Two files, in order: <code>tokens.css</code> then <code>components.css</code>. Put the dominant register on the consumer root, load the declared fonts, and keep composition page-local until two independent production consumers converge on the same shape — that is how <code>.oo-media</code> itself got in.</p>
-        <dl class="art-ledger" style="margin-top:18px;">
-          <div><dt>Contract</dt><dd><a class="oo-link" href="../tokens.css">../tokens.css</a> v1.4 · <a class="oo-link" href="../components.css">../components.css</a> v1.7</dd></div>
+        <h2 class="oo-heading" id="h-adoption">Take the contract, not the page.</h2>
+        <p class="oo-read">Two files, in order: <code>tokens.css</code> then <code>components.css</code>. Put <code>.oo-root</code> and the dominant register on the consumer root, load the declared fonts, and keep composition page-local until two independent production consumers converge on the same shape — that is how <code>.oo-media</code> itself got in.</p>
+        <dl class="oo-ledger">
+          <div><dt>Contract</dt><dd><a class="oo-link" href="../tokens.css">../tokens.css</a> · <a class="oo-link" href="../components.css">../components.css</a> · <span class="oo-version"></span></dd></div>
           <div><dt>Design rules</dt><dd><a class="oo-link" href="../DESIGN.md">../DESIGN.md</a> — registers, media discipline, traps</dd></div>
           <div><dt>Verify</dt><dd>experiments/verify-artifact.py — images, fonts, overflow, proportions, focus, interactions at 390/768/1440</dd></div>
           <div><dt>Package</dt><dd>experiments/package-artifact.py — self-contained export, fonts embedded, provenance sidecar, offline re-verification</dd></div>
           <div><dt>Media provenance</dt><dd><a class="oo-link" href="field-manual-assets/PROVENANCE.md">field-manual-assets/PROVENANCE.md</a> — sources, hashes, licenses for every image above</dd></div>
         </dl>
-        <ul class="art-sources" style="margin-top:22px;">
+        <ul class="art-sources">
           <li><span>brandbook-contract-1280.png · brandbook-ledger-1280.png</span><span class="art-role">content screenshots of this repository's index.html · sha256 in PROVENANCE.md</span></li>
           <li><span>signal-*.png × 6</span><span class="art-role">original 16px pixel specimens on the token palette · CC-with-repo</span></li>
           <li><span>Fraunces · Pixelify Sans · JetBrains Mono</span><span class="art-role">SIL OFL 1.1 · this page loads Pixelify Sans + JetBrains Mono</span></li>
         </ul>
       </section>
 
-      <p class="fm-empty" id="empty" hidden>No sections match. <button id="empty-clear" class="oo-btn oo-pane oo-hover" type="button">[ Clear the search ]</button></p>
+      <p class="fm-empty" id="empty" hidden>No matching sections. <button id="empty-clear" class="oo-btn oo-pane oo-hover" type="button">[ Clear search ]</button></p>
 
     </div>
   </div>
@@ -314,7 +325,7 @@
     <div class="oo-tape"><span class="art-static-strip">STATIC PROVENANCE · 5 SECTIONS · 10 IMAGE ELEMENTS · 8 ASSET HASHES IN PROVENANCE.MD · VERIFIED IN CHROMIUM AT 390 / 768 / 1440 · NO LIVE FEEDS CLAIMED</span></div>
     <div class="oo-rail oo-rail--foot art-rail">
       <span>open-outcry · illustrated manual example</span>
-      <span class="art-rail-right"><span class="art-nowrap">tokens v1.4 · components v1.7</span></span>
+      <span class="art-rail-right"><span class="art-nowrap">Open Outcry <span class="oo-version"></span></span></span>
     </div>
   </footer>
 
@@ -361,6 +372,10 @@
       if (s?.closest('.fm-section')?.hidden || s?.hidden) { q.value = ''; filter(); }
     });
   }
+  // Print exposes evidence otherwise hidden behind disclosure.
+  window.addEventListener('beforeprint', () => {
+    for (const d of document.querySelectorAll('.fm-details')) d.open = true;
+  });
   filter();
   if (location.hash) revealHash();
 </script>

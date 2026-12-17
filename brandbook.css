@@ -1,56 +1,29 @@
 /* ═══════════════════════════════════════════════════════════
    OPEN OUTCRY — brand book composition (page-local)
-   Pit & Ledger. Spec: ™ Open Outcry Living Brand Book Reconstruction
-   Spec 2026-08-08.
+   Pit & Ledger, rebuilt for the v2 contract.
 
    THIS FILE IS NOT THE CONTRACT. Import order is tokens.css →
    components.css → brandbook.css. Everything here is prefixed
-   --book- / .book- precisely so it cannot be consumed by accident.
-   The reusable contract is tokens.css v1.4 and components.css v1.7,
-   frozen again after the 2026-08-09 promotion. This page consumes it
-   like any other surface; nothing here is contract.
+   --book- / .book- so it cannot be consumed by accident. The body
+   opts into .oo-root and .oo-print; this file owns only the book's
+   own layout: the shell, the Tape rail, the fitted mastheads, the
+   specimens and the comparison cells.
 
-   Candidates carried page-locally, per the promotion doctrine:
-     · --book-u          Lab 06 A — container-relative unit, three floors
-     · .book-fit         Lab 06 C — fit-to-measure masthead (four uses, max)
-
-   PROMOTED to the contract on 2026-08-09 and REMOVED from this file — the
-   brand book now consumes them like any other consumer:
-     · .oo-frame / .oo-frame--armed        (was .book-frame)
-     · --r-seat-up / -down / -warn         (was --book-*-seat)
-     · ::selection, register-scoped        (was a bare rule here)
-     · .oo-plate-figure + --oo-plate-*     (was .book-figure)
-   Still page-local because one consumer is not two: the unit and
-   fit-to-measure. Lab 06 ranked the unit "do not promote on this evidence".
+   Still page-local because one consumer is not two:
+     · --book-u          container-relative unit, three floors
+     · .book-fit         fit-to-measure chapter mastheads (wide only)
 
    TRAP inherited from components.css: never the `background:`
    shorthand on anything carrying scanlines. background-color only.
-   TRAP inherited from Lab 06: do not write the glob-slash form of
-   the --oo- / .oo- namespaces inside a CSS comment; the pair closes
-   the comment and the rest of the block silently becomes CSS.
+   TRAP: do not write the glob-slash form of the --oo- / .oo-
+   namespaces inside a CSS comment; the pair closes the comment.
    ═══════════════════════════════════════════════════════════ */
 
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: auto; }       /* machines don't smooth-scroll */
-body {
-  background-color: var(--oo-void);
-  color: var(--r-fg);
-  font-family: var(--oo-font-mono);
-  font-size: var(--oo-type-body);
-  line-height: 1.6;
-}
-
-/* selection ink: PROMOTED v1.6 (Lab 06 D1) — register-scoped in components.css */
-
-/* ── Lab 06 A · the unit ──
+/* ── The unit ──
    Authored in artboard pixels against a 1440px container: calc(28 * u)
-   is literally 28px when the container is 1440 wide and scales with the
-   PLATE, not the window. Three floors, each doing a different job:
-     --book-u-anchor  chrome floor — layout stops shrinking, then wraps
-     --book-u-text    text floor, deliberately above the chrome floor
-     per-role rem     absolute legibility backstop on every text rule
-   The third is not decoration: Lab 06's first pass shipped two floors and
-   body copy computed to 11.1px. Narrow flips to a 460px artboard. */
+   is 28px when the container is 1440 wide and scales with the PLATE, not
+   the window. Chrome floor, text floor, then a rem backstop on every text
+   rule that uses it. Narrow flips to a 460px artboard. */
 .book-u { container-type: inline-size; }
 .book-u > * {
   --book-u-anchor: 0.58px;
@@ -63,19 +36,12 @@ body {
   }
 }
 
-/* four-shadow frame: PROMOTED v1.6 as .oo-frame (Lab 06 B) — the brand book's
-   token ledger was the abutting-cell consumer the candidate still owed */
-
-/* ── Lab 06 C · the masthead fits its measure ──
+/* ── Chapter mastheads fit their measure (wide screens only) ──
    tan(atan2(a, a - c)) == a / c. CSS has no length division; this is the
    workaround (Roman Komarov's text-fit, ratio credited to Jane Ori).
-   All three parts are load-bearing — registration, the hidden ruler copy,
-   and the ratio. Ship only the third and every masthead pins to its
-   ceiling, because atan2(a, 0) is 90deg and tan(90deg) is infinity.
-   Display type only. Four chapter mastheads, which is the authored
-   ceiling; body and component type never use it. The opening plate is
-   deliberately NOT one of them: it carries the identity lockup, whose two
-   lines must be free to reflow on a narrow measure. */
+   Registration, the hidden ruler copy and the ratio are all load-bearing.
+   At 720px and below fitting stops: the masthead wraps at a 28px floor
+   instead of shrinking to rescue one line. */
 @property --book-cap {
   syntax: "<length>";
   initial-value: 0px;
@@ -84,54 +50,41 @@ body {
 .book-fit {
   display: flex;
   container-type: inline-size;
-  /* sentinel: without @property support --book-cap stays `initial`, the
-     var() falls back to 9999px, the max term goes negative, and clamp()
-     collapses to the 1em floor rather than rendering at infinity */
   --book-cap: initial;
   --book-sentinel: var(--book-cap, 9999px);
-  /* below the floor a long string overruns; clip rather than tear the stage */
   overflow: clip;
 }
 .book-fit > [aria-hidden] { visibility: hidden; }
 .book-fit > :not([aria-hidden]) {
   flex-grow: 1;
   container-type: inline-size;
-  --book-cap: 100cqi;                 /* available: the whole measure */
+  --book-cap: 100cqi;
   --book-avail: var(--book-cap);
 }
 .book-fit > :not([aria-hidden]) > * {
   --book-sentinel: inherit;
-  --book-cap: 100cqi;                 /* captured: what the ruler copy left */
+  --book-cap: 100cqi;
   --book-ratio: tan(atan2(var(--book-avail), var(--book-avail) - var(--book-cap)));
   display: block;
   inline-size: var(--book-avail);
-  /* --book-fit-nudge exists because the fitted size only APPROXIMATES: the
-     ratio is measured from the ruler copy and lands a few percent high on
-     faces whose advance widths are uniform, which is exactly Pixelify. One
-     scalar per face beats a per-breakpoint ceiling for every masthead. */
+  /* the fitted size only approximates; Pixelify's uniform advances land a
+     few percent high, hence one nudge scalar per face */
   font-size: clamp(
     1em,
     1em * var(--book-ratio) * var(--book-fit-nudge, 1),
     var(--book-fit-max, infinity * 1px) - var(--book-sentinel)
   );
 }
-/* the fitted size only approximates; nowrap keeps any overshoot on one line
-   rather than letting a display string wrap and blow past its own measure */
 @container (inline-size > 0) {
   .book-fit > :not([aria-hidden]) > * { white-space: nowrap; }
 }
 
-/* seated semantics: PROMOTED v1.4 (Lab 06 D2) as --r-seat-up / --r-seat-down /
-   --r-seat-warn, declared per register so a fill seats into the surface it
-   actually sits on */
-
-/* plate figure: PROMOTED v1.6 as .oo-plate-figure. Only the asset URLs stay
-   here — an image path is consumer data, not contract. */
+/* plate figures: the contract owns the mask; the asset URLs are consumer data */
 .book-plate--crowd   { --oo-plate-image: url("assets/plates/panic-crowd-1884.png"); }
 .book-plate--portico { --oo-plate-image: url("assets/plates/panic-portico-1884.png"); }
 
 /* Plate reveal: opacity to authored strength plus a 24px mask shift, once
-   per chapter. No scale, no blur, no repeated fade-up choreography. */
+   per chapter. No scale, no blur, no repeated fade-up. */
 .oo-plate-figure[data-reveal] {
   opacity: 0;
   --oo-plate-position: center calc(50% + 24px);
@@ -144,38 +97,35 @@ body {
 
 /* ═══ Page shell ═══════════════════════════════════════════ */
 
+:root { --book-shell-max: 1360px; --book-tape-w: 244px; }
+
 .book-skip {
   position: absolute; left: -9999px; top: 0; z-index: 40;
-  font-family: var(--oo-font-mono); font-size: 12px; letter-spacing: .08em;
-  text-transform: uppercase; padding: 10px 16px;
-  background-color: var(--oo-console-pane); color: var(--oo-amber);
-  border: 1px solid var(--oo-pane-border);
+  font-family: var(--oo-font-mono); font-size: 14px; font-weight: 700;
+  padding: 12px 16px;
+  background-color: var(--r-pane); color: var(--r-voice);
+  border: 1px solid var(--r-control);
 }
 .book-skip:focus { left: 8px; top: 8px; }
 
-/* Focus is never colour alone: a 2px ring with an offset, on every
-   interactive element, in either register. Relying on each control to
-   declare its own ring is how a surface ends up with an invisible one —
-   measured on this page, the contract's own button had `outline-style: none`
-   under keyboard focus because nothing had ever restated it. */
+/* Focus is never colour alone: a 2px ring with a 2px offset on every
+   interactive element, in either register. */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
+select:focus-visible,
+input:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--r-voice);
   outline-offset: 2px;
 }
 
-/* Top rail: Console regardless of the act below it. Controls are chrome;
-   chrome is mono. Full-bleed strip, inner measure matched to the shell. */
-/* the shell measure is declared at root because the top rail lives OUTSIDE
-   the shell and has to match its inner gutter exactly */
-:root { --book-shell-max: 1360px; --book-tape-w: 244px; }
-
+/* Top rail: identity and navigation context. Console regardless of the act
+   below it; build counts live in the receipt, not here. */
 .book-top {
   position: sticky; top: 0; z-index: 30;
-  background-color: var(--oo-console-stage);
-  border-bottom: 1px solid var(--oo-line);
+  background-color: var(--r-stage);
+  border-bottom: 1px solid var(--r-structure);
 }
 .book-top > .oo-rail {
   max-width: var(--book-shell-max);
@@ -183,13 +133,16 @@ summary:focus-visible,
   padding: 10px var(--oo-gutter);
   border-bottom: none;
   gap: 18px;
+  font-size: 14px;
+}
+.book-top .book-top-right {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-/* Page footer: the contentinfo landmark, and the only place the plate's
-   provenance appears outside the receipt. */
 .book-foot {
-  border-top: 1px solid var(--oo-line);
-  background-color: var(--oo-console-stage);
+  border-top: 1px solid var(--r-structure);
+  background-color: var(--r-stage);
 }
 .book-foot > .oo-rail {
   max-width: var(--book-shell-max);
@@ -197,36 +150,27 @@ summary:focus-visible,
   padding: 14px var(--oo-gutter);
   border-bottom: none;
   gap: 18px; flex-wrap: wrap;
-}
-.book-top .book-top-right {
-  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
-  justify-content: flex-end;
+  font-size: 14px;
 }
 
 .book-shell {
-  /* both re-measured by brandbook.js: the rail wraps and the Tape flips,
-     so sticky offsets and anchor scroll-margins are observed, not guessed */
-  --book-top-h: 41px;
-  --book-chrome-h: 41px;
+  /* re-measured by brandbook.js: the Tape flips to a strip, so sticky
+     offsets and anchor scroll-margins are observed, not guessed */
+  --book-top-h: 45px;
+  --book-chrome-h: 45px;
   max-width: var(--book-shell-max);
   margin: 0 auto;
   display: grid;
   grid-template-columns: var(--book-tape-w) minmax(0, 1fr);
 }
-/* min-width:0 is load-bearing, not tidiness. minmax(0, 1fr) constrains the
-   TRACK; a grid item still carries min-width:auto and will inflate to its own
-   min-content regardless — which here pinned the stage to its 1080px cap at a
-   390px viewport and tore 690px of horizontal overflow into the document.
-   Same bug class as the v1.4 grid fix, one level up. */
+/* min-width:0 is load-bearing: a grid item keeps min-width:auto and would
+   inflate to its own min-content, tearing horizontal overflow */
 .book-shell > * { min-width: 0; }
-/* the shell owns the measure; the stage keeps its own 1080px content cap */
 .book-shell > .oo-stage { max-width: 1080px; }
 
 /* ── The Tape as navigation ──
-   Functional connective tissue: chapter state, not decorative crawl.
-   Static links only — moving ticker content never contains interactive
-   elements. Vertical rail on wide screens, horizontal strip when the rail
-   would start eating the prose measure. */
+   Chapter state, not a decorative crawl. Vertical rail on wide screens, a
+   sticky horizontal strip when the rail would eat the prose measure. */
 .book-tape-nav {
   position: sticky;
   top: var(--book-top-h);
@@ -236,142 +180,115 @@ summary:focus-visible,
   padding: 28px 20px 28px 0;
   font-family: var(--oo-font-mono);
 }
-.book-tape-nav ol { list-style: none; padding: 0; margin: 10px 0 0; }
+.book-tape-nav ol { list-style: none; padding: 0; margin: 12px 0 0; }
 .book-tape-nav ol ul { list-style: none; padding: 0; margin: 0; }
 .book-tape-nav a {
   display: flex; align-items: center; gap: 10px;
-  padding: 9px 12px;
+  padding: 8px 12px;
   min-height: 44px;
-  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--oo-muted); text-decoration: none;
-  border-left: 2px solid var(--oo-line);
+  font-size: 14px;
+  color: var(--r-fg-dim); text-decoration: none;
+  border-left: 2px solid var(--r-structure);
 }
-.book-tape-nav a:hover { color: var(--oo-fg-dim); border-left-color: var(--oo-amber-line); }
-.book-tape-nav a:focus-visible { outline: 2px solid var(--oo-amber); outline-offset: -2px; }
+.book-tape-nav a:hover { color: var(--r-fg); border-left-color: var(--r-voice-dim); }
+.book-tape-nav a:focus-visible { outline-offset: -2px; }
 /* active state is never colour alone: ink + dot + a filled marker glyph */
 .book-tape-nav a[aria-current="location"] {
-  color: var(--oo-amber);
-  border-left-color: var(--oo-amber);
-  background-color: color-mix(in srgb, var(--oo-amber) 8%, transparent);
+  color: var(--r-voice);
+  border-left-color: var(--r-voice);
 }
-/* the marker glyph is aria-hidden ornament, so it may sit on the ghost ink;
-   the chapter number is metadata a reader actually uses, so it may not */
-.book-tape-nav .book-tape-mark { color: var(--oo-ghost); }
-.book-tape-nav a[aria-current="location"] .book-tape-mark { color: var(--oo-amber); }
+.book-tape-nav .book-tape-mark { color: var(--r-muted); }
+.book-tape-nav a[aria-current="location"] .book-tape-mark { color: var(--r-voice); }
 .book-tape-nav .oo-dot { opacity: 0; flex: none; }
 .book-tape-nav a[aria-current="location"] .oo-dot { opacity: 1; }
+/* auxiliary: the chapter number duplicates the chapter name */
 .book-tape-nav .book-tape-num {
-  color: var(--oo-muted); font-size: 11px; margin-left: auto;
+  color: var(--r-muted); font-size: 12px; margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
 
-/* The adoption stop is not a chapter: it is the primary action, so it reads
-   as an affordance — voice-dim ink and a lit left edge even when idle. It
-   keeps its place in the tape's reading order so the chapter resolver stays
-   monotonic; nav order and page order must agree. */
+/* The adoption stop is the primary action: voice-dim ink, lit edge. It
+   keeps its place in reading order so the chapter resolver stays monotonic. */
 .book-tape-use > a {
-  color: var(--oo-amber-dim);
-  border-left-color: var(--oo-amber-line);
+  color: var(--r-voice-dim);
+  border-left-color: var(--r-voice-dim);
 }
-.book-tape-use > a:hover { color: var(--oo-amber); }
+.book-tape-use > a:hover { color: var(--r-voice); }
 
-/* Ledger subsections, nested one level under their chapter. Revealed only
-   while the Ledger is the current chapter and only in the vertical rail —
-   as a horizontal strip the tape is already a scroll container, and the
-   in-plate index (.book-subnav) is the narrow-screen route to the same six
-   anchors. */
+/* Ledger subsections: revealed only while the Ledger is current and only in
+   the vertical rail. Phones use the in-plate index (.book-subnav). */
 .book-tape-sub { display: none; }
 @media (min-width: 1100px) {
   .book-tape-nav a[aria-current="location"] + .book-tape-sub { display: block; }
-  .book-tape-sub a {
-    padding-left: 30px;
-    font-size: 11px; letter-spacing: .08em;
-    border-left-color: var(--oo-line);
-  }
-  .book-tape-sub a::before {
-    content: "└"; color: var(--oo-ghost); margin-right: -2px;
-  }
+  .book-tape-sub a { padding-left: 30px; }
+  .book-tape-sub a::before { content: "└"; color: var(--r-muted); margin-right: -2px; }
 }
 
 /* ═══ Acts ═════════════════════════════════════════════════ */
 
 .book-act { scroll-margin-top: calc(var(--book-chrome-h) + 12px); }
-.book-act > h2 { margin-top: 14px; }
-/* Ledger subsection anchors. The measured chrome, not a guessed constant:
-   the top rail wraps and the tape flips to a horizontal strip, so a fixed
-   offset lands a heading under the sticky bars on exactly the viewport where
-   a reader most needs to see it. Slightly deeper than .book-act because a
-   subsection heading is a kicker, not a masthead — it has no display line
-   underneath it to absorb a tight landing. */
-.book-sub { scroll-margin-top: calc(var(--book-chrome-h) + 20px); }
+.book-act--stage { background-color: var(--r-stage); }
+.book-act--flush { padding-top: 0; padding-bottom: 0; }
+.book-act--last { border-bottom: none; }
+.book-sub { scroll-margin-top: calc(var(--book-chrome-h) + 20px); margin-top: 56px; }
+
+.book-gap   { margin-top: 16px; }
+.book-gap-l { margin-top: 32px; }
+.book-act > .oo-kicker + * { margin-top: 16px; }
+
+.book-display-sub { font-size: clamp(28px, 3.2vw, 40px); margin-top: 16px; }
 
 .book-masthead {
   font-family: var(--r-display);
   font-size: 30px;                 /* the clamp FLOOR; the ratio scales up */
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   color: var(--r-fg);
   font-weight: 560;
+  margin-top: 16px;
 }
 .book-masthead--console {
   --book-fit-nudge: .955;
-  font-family: var(--oo-font-pixel);
   text-transform: uppercase;
-  color: var(--oo-amber);
-  text-shadow: 0 0 24px var(--oo-amber-glow);
-  font-weight: 500;
+  color: var(--r-voice);
+  text-shadow: 0 0 24px var(--r-glow);
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 .book-masthead em { font-style: italic; color: var(--r-voice); font-weight: 500; }
 
-/* The floor is the clamp's `1em`, so it decides where fitting stops and
-   clipping starts. At 348px of measure a 30px floor put every long masthead
-   past the clip edge; dropping the floor hands the string back to the ratio,
-   which then fills the narrow measure exactly instead of losing its tail. */
-@media (max-width: 899px) { .book-masthead { font-size: 24px; } }
-@media (max-width: 720px) { .book-masthead { font-size: 19px; } }
+#h-the-floor    { --book-fit-max: 124px; }
+#h-two-voices   { --book-fit-max:  72px; }
+#h-the-ledger   { --book-fit-max: 158px; }
+#h-rules        { --book-fit-max:  88px; }
+@media (max-width: 899px) { .book-masthead { font-size: 28px; } }
 
 /* ── The identity lockup ──
-   The name was the smallest thing on the page: a path fragment in the top
-   rail, under a 104px headline about market history. Both readings are
-   wanted, so they are one object — the wordmark takes the display slot and
-   the market-history thesis answers it one step down the scale.
-
-   Deliberately clamped rather than fitted. Fit-to-measure needs a single
-   nowrap line, which is exactly the wrong behaviour for the opening pair on
-   a phone: a fitted "Markets once moved by voice." computes to ~19px there,
-   smaller than the body copy beneath it. A clamp keeps a display floor and
-   lets the line reflow. Two faces on the plate, as the register law
-   requires: Fraunces plus mono chrome. */
-.book-lockup { font-size: 1rem; font-weight: 400; }
+   Clamped, never fitted: the opening pair must reflow on a phone. */
+.book-lockup { font-size: 1rem; font-weight: 400; margin-top: 24px; }
 .book-wordmark {
   display: block;
   font-family: var(--oo-font-serif);
   font-size: clamp(48px, 9.4vw, 104px);
   font-weight: 600;
-  /* not 1: Fraunces' descender in "Open Outcry" overflows a 1em line box,
-     and the hero clips its overflow */
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.028em;
-  color: var(--oo-fg-warm);
-  /* glow belongs to display titles; this is the authored broadcast bloom,
-     not decoration, and it introduces no new colour */
-  text-shadow: 0 0 46px var(--oo-peach-glow);
+  color: var(--r-fg);
+  text-shadow: 0 0 46px var(--r-glow);
 }
-/* the identity rule: one terracotta hairline separating name from thesis */
 .book-wordmark::after {
   content: "";
   display: block;
   width: clamp(72px, 9vw, 132px);
   height: 1px;
-  background-color: var(--oo-terracotta);
+  background-color: var(--r-voice-dim);
   margin-top: clamp(18px, 2vw, 28px);
 }
 .book-thesis {
   display: block;
   margin-top: clamp(16px, 1.8vw, 24px);
   font-family: var(--oo-font-serif);
-  font-size: clamp(26px, 3.9vw, 44px);
+  font-size: clamp(28px, 3.9vw, 44px);
   font-weight: 560;
   line-height: 1.14;
   letter-spacing: -0.01em;
@@ -379,38 +296,42 @@ summary:focus-visible,
   max-width: 24ch;
   text-wrap: balance;
 }
-
 .book-lede {
+  margin-top: 24px;
   font-family: var(--oo-font-serif);
-  font-size: max(calc(23 * var(--book-u-text, 1px)), 1.125rem);
-  line-height: 1.5;
+  font-size: max(calc(26 * var(--book-u-text, 1px)), 1.25rem);
+  line-height: 1.45;
   color: var(--r-fg);
   max-width: 46ch;
 }
-.book-note {
-  font-size: max(calc(15 * var(--book-u-text, 1px)), 0.875rem);
-  color: var(--r-fg-dim);
-  max-width: 62ch;
+.book-lede em { color: var(--r-voice); }
+.book-opening-read { margin-top: 20px; max-width: 40ch; }
+.book-actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 12px 24px; margin-top: 28px;
+  font-family: var(--oo-font-mono); font-size: 14px;
 }
+.book-actions > .oo-link { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* supporting line: required information, so 14px and secondary ink */
 .book-caption {
-  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--oo-muted);
+  font-family: var(--oo-font-mono);
+  font-size: 14px; line-height: 1.5;
+  color: var(--r-fg-dim);
 }
 
-/* Register quotation the other way: inside Console, the operator's margin
-   note is the only place the third face appears on the plate. */
-.book-operator-note {
-  font-family: var(--oo-font-serif);
-  font-size: 17px; line-height: 1.5;
-  color: var(--oo-fg-warm);
-  border-left: 2px solid var(--oo-peach);
-  padding: 4px 0 4px 16px;
-  max-width: 46ch;
+/* a short typed label beside a heading or value: required ink, 14px */
+.book-tag {
+  display: inline-block;
+  font-family: var(--oo-font-mono); font-size: 14px; font-weight: 700;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border: 1px solid var(--r-structure);
+  color: var(--r-fg-dim);
 }
-.book-operator-note em { font-style: italic; color: var(--oo-peach); }
+.book-tag--required { border-color: var(--r-voice); color: var(--r-voice); }
 
-/* Hero: the engraving is the second read, so it is sized by cropping and
-   the copy sits above it in the stacking order, never on top of detail. */
+/* Hero: the engraving is the second read, sized by cropping. */
 .book-hero {
   position: relative;
   overflow: clip;
@@ -422,247 +343,340 @@ summary:focus-visible,
   width: 640px; height: 1500px;
   --oo-plate-strength: .14;
 }
+
+/* The Floor: the crowd plate is clipped to the heading block, so the mask
+   ends before the first row of the readout. */
+.book-floor-head { position: relative; isolation: isolate; }
 .book-floor-plate {
-  position: absolute; inset: 0;
+  position: absolute; inset: -120px calc(-1 * var(--oo-gutter)) 0;
   overflow: clip;
-  z-index: 0;
+  z-index: -1;
 }
 .book-floor-plate .oo-plate-figure {
   inset: -10% auto auto -6%;
   width: 1600px; height: 871px;
-  --oo-plate-strength: .12;
+  --oo-plate-strength: .14;
 }
 
-/* crawl containment: PROMOTED v1.6 into .oo-tape itself */
+.book-readout { margin-top: 40px; font-size: 14px; }
+.book-readout dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.book-readout-value {
+  font-weight: 700; color: var(--r-voice);
+  font-variant-numeric: tabular-nums;
+}
+.book-readout-source { color: var(--r-fg-dim); overflow-wrap: anywhere; }
+.book-static-tape { margin-top: 24px; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+
+/* ── Use Open Outcry ── */
+.book-code {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  background-color: var(--r-pane);
+  border: 1px solid var(--r-structure);
+  border-radius: var(--oo-radius);
+  font-family: var(--oo-font-mono);
+  font-size: 14px; line-height: 1.6;
+  color: var(--r-fg);
+  /* a wide preformatted line clips its paint but would still contribute its
+     intrinsic width to every ancestor */
+  contain: inline-size;
+}
+.book-checklist {
+  list-style: none; padding: 0;
+  display: grid; gap: 8px;
+  font-size: 14px; line-height: 1.6; color: var(--r-fg-dim);
+  max-width: 76ch;
+}
+.book-source { display: flex; flex-direction: column; gap: 12px; }
+.book-source-name { font-family: var(--oo-font-mono); font-size: 16px; font-weight: 700; color: var(--r-fg); }
+.book-source-role { font-size: 14px; line-height: 1.6; color: var(--r-fg-dim); }
+.book-source-open { margin-top: auto; align-self: flex-start; }
+
+.book-formats { list-style: none; padding: 0; border-top: 1px solid var(--r-structure); }
+.book-formats li {
+  display: grid;
+  grid-template-columns: minmax(0, 20ch) minmax(0, 15ch) minmax(0, 1fr);
+  gap: 4px 20px; align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--r-line);
+  font-size: 14px;
+}
+.book-format-link {
+  min-height: 44px; display: inline-flex; align-items: center;
+  font-weight: 700; color: var(--r-voice);
+  text-decoration: underline; text-underline-offset: .22em;
+}
+.book-format-reg { color: var(--r-fg); }
+.book-format-role { color: var(--r-fg-dim); }
 
 /* ── Act III · the two-voice sequence ──
-   Sequential plates, not a permanent 50/50 split; each stays dominant in its
-   own region.
-
-   The spec permits a slight horizontal overlap "as editorial pages" and the
-   first build took it: -28px each side, broadcast lifted over console. It
-   read as damage, not depth. Both plates are near-black on near-black, so the
-   only thing the overlap produced was an occluded top-left corner on the
-   console plate — the reader sees a broken box, not one sheet resting on
-   another. The cue that would sell it is a drop shadow, which Act V of this
-   same page prohibits by name. So the stagger is vertical only: the console
-   receipt drops 88px, which is enough offset to read as an answer arriving
-   after the claim, and both plates keep all four of their edges. */
-.book-sequence { display: grid; gap: 28px; }
+   Sequential plates; the Console receipt drops so it reads as an answer. */
+.book-sequence { display: grid; gap: 24px; }
 @media (min-width: 1100px) {
   .book-sequence { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .book-sequence > :last-child { margin-top: 88px; }
 }
-.book-voice-plate { padding: 36px 40px; position: relative; }
+.book-voice-plate { position: relative; }
+.book-voice-display { font-size: clamp(28px, 3vw, 40px); margin-top: 16px; }
 
-/* quotation reveal control — chrome, therefore mono, in either register */
-.book-reveal { margin-top: 22px; }
+.book-reveal { margin-top: 24px; }
 .book-reveal > .oo-btn { width: 100%; }
-.book-reveal > .oo-btn:focus-visible { outline: 2px solid var(--r-voice); outline-offset: 2px; }
-.book-reveal > [id] { margin-top: 14px; }
+.book-reveal > [id] { margin-top: 16px; }
 
-/* Display ceilings live here, not inline, so they can respond.
-   Two rules set them. First: a ceiling below the fitted size is a legitimate
-   design decision, but a masthead that stops at 60% of its measure reads as a
-   failure rather than a choice, so each ceiling sits at or just above what
-   the ratio asks for at the 1080px stage — and the Console masthead is
-   specified to hold the plate edge to edge, so its ceiling is the highest.
-   Second: Pixelify's advance widths make the fitted ratio overshoot by ~3%,
-   which at a 348px narrow measure pushed the trailing period past the clip
-   edge, so that masthead takes a much lower ceiling below 720px. */
-/* #h-opening-bell is absent on purpose: the opening plate carries the
-   identity lockup, which is clamped rather than fitted (see .book-wordmark) */
-#h-the-floor    { --book-fit-max: 124px; }
-#h-two-voices   { --book-fit-max:  72px; }
-#h-the-ledger   { --book-fit-max: 158px; }
-#h-rules        { --book-fit-max:  88px; }
-@media (max-width: 720px) { #h-the-ledger { --book-fit-max: 52px; } }
-
-/* ── The Ledger's own index ──
-   Persistent navigation lives in the tape rail; this is the same six anchors
-   inside the plate, which is the route that survives the narrow layout where
-   the nested rail is suppressed. Chrome, therefore mono, in either register. */
+/* ── The Ledger's own index: the phone route to every subsection ── */
 .book-subnav {
-  display: flex; flex-wrap: wrap; align-items: center;
-  gap: 0;
-  border: 1px solid var(--r-line);
+  display: flex; flex-wrap: wrap; align-items: stretch;
+  border: 1px solid var(--r-structure);
   border-radius: var(--oo-radius);
   background-color: var(--r-pane);
 }
 .book-subnav-label {
-  padding: 0 16px;
-  min-height: 44px;
+  padding: 0 16px; min-height: 44px;
   display: flex; align-items: center;
+  font-size: 14px; color: var(--r-fg-dim);
 }
 .book-subnav a {
   display: flex; align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border-left: 1px solid var(--r-line);
-  font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--r-voice); text-decoration: none;
+  min-height: 44px; padding: 0 16px;
+  border-left: 1px solid var(--r-structure);
+  font-size: 14px; font-weight: 700;
+  color: var(--r-voice);
   transition: background-color .15s linear;
 }
-.book-subnav a:hover { background-color: color-mix(in srgb, var(--r-voice) 10%, transparent); }
+.book-subnav a:hover { background-color: var(--r-seat-warn); }
 
-/* ── Use Open Outcry · the adoption plate ──
-   The primary action in PRODUCT.md is "open or copy the stable source
-   files", and the page had no anchor to any of them. Three source cards,
-   one disclosed recipe, three artifact consumers. No new primitive: the card
-   is .oo-pane, the affordance is .oo-btn, the code block is a page-local
-   monospace pane. */
-.book-source {
-  display: flex; flex-direction: column;
-  gap: 12px;
-  padding: 20px;
+/* ── Tables: native captions, headers, tabular figures ── */
+.book-scroll { overflow-x: auto; }
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--oo-font-mono); font-size: 14px; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
-.book-source-role {
-  font-size: 13px; line-height: 1.6;
+.book-table caption {
+  text-align: left; padding-bottom: 8px;
   color: var(--r-fg-dim);
 }
-/* the control sits at the foot of the card whatever the role text measures,
-   so the three affordances read as one row rather than a ragged staircase */
-.book-source-open { margin-top: auto; align-self: flex-start; }
+.book-table :is(th, td) {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--r-line);
+  text-align: left; vertical-align: top;
+  font-weight: 400;
+}
+.book-table thead th { color: var(--r-fg-dim); border-bottom-color: var(--r-structure); }
+.book-table tbody th { font-weight: 700; color: var(--r-fg); }
+.book-table--figures :is(td, th):not(:first-child) { text-align: right; }
+.book-table--figures td { padding-left: 12px; }
+.book-seat-up   { background-color: var(--r-seat-up); }
+.book-seat-down { background-color: var(--r-seat-down); }
+.book-seat-warn { background-color: var(--r-seat-warn); }
 
-.book-recipe {
-  margin-top: 20px;
-  border: 1px solid var(--r-line);
-  border-radius: var(--oo-radius);
-  background-color: var(--r-pane);
-}
-.book-recipe-summary {
-  display: flex; align-items: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  font-size: 12px; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase;
-  color: var(--r-voice);
-  list-style: none;
-  cursor: crosshair;
-}
-/* the disclosure marker is the register's own glyph syntax, not a chevron.
-   `display: flex` above already drops the UA triangle in every current
-   engine; these two are the belt. They are SEPARATE rules on purpose — a
-   selector list containing one pseudo-element an engine does not know
-   invalidates the whole list, and ::-webkit-details-marker is not universal. */
-.book-recipe-summary::marker { content: ""; }
-.book-recipe-summary::-webkit-details-marker { display: none; }
-.book-recipe-summary::before {
-  content: "+ ";
-  color: var(--r-voice-dim);
-  margin-right: 10px;
-}
-.book-recipe[open] > .book-recipe-summary::before { content: "− "; }
-.book-recipe-body { padding: 0 18px 18px; }
-.book-code {
-  margin: 0;
-  padding: 16px 18px;
-  overflow-x: auto;
-  background-color: var(--oo-console-pane);
-  border: 1px solid var(--r-line);
-  border-radius: var(--oo-radius);
-  font-family: var(--oo-font-mono);
-  font-size: 12px; line-height: 1.8;
-  color: var(--oo-fg-dim);
-  /* same class of bug as the tape: a wide preformatted line clips its paint
-     but still contributes its intrinsic width to every ancestor */
-  contain: inline-size;
-}
-.book-recipe-note { margin-top: 14px; line-height: 1.7; letter-spacing: .06em; }
-
-/* ── Act IV · the ledger ──
-   gap:0 cell field, which is the friction the four-shadow frame exists for. */
-.book-ledger { display: grid; gap: 0; }
-.book-ledger-row {
-  display: grid;
-  grid-template-columns: minmax(0, 15ch) minmax(0, 12ch) minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-  padding: 9px 14px;
-  font-size: 12px;
-  background-color: var(--r-pane);
-}
-.book-ledger-row > :nth-child(2) { font-variant-numeric: tabular-nums; }
-.book-ledger-role { color: var(--oo-muted); }
+.book-role-table { min-width: 720px; }
+.book-role-table td { white-space: nowrap; }
+.book-role-name { display: block; color: var(--r-voice); }
+.book-role-use { display: block; font-weight: 400; color: var(--r-fg-dim); }
 .book-chip {
-  display: inline-block; width: 100%; height: 14px;
-  border: 1px solid var(--oo-line);
+  display: inline-block; vertical-align: -3px;
+  width: 16px; height: 16px; margin-right: 8px;
+  border: 1px solid var(--r-control);
 }
-
-/* Token ledger rows: chip · token · literal value · role. Rendered by
-   brandbook.js from the loaded stylesheet, so the table cannot drift. */
-.book-token-row {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 25ch) minmax(0, 17ch) minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-  padding: 8px 14px;
-  font-size: 12px;
-  background-color: var(--r-pane);
-}
-.book-token-row > .book-token-value { font-variant-numeric: tabular-nums; color: var(--r-fg-dim); }
-/* the rare inks get the sanctioned warn seat, not an undeclared page-local
-   variable — a fill is a semantic mixed into the surface beneath it */
-.book-token-row.is-rare { background-color: var(--r-seat-warn); }
-/* the rare inks are never a surface, so their swatch is not a fill: the
-   token paints a glyph on the void, which is the only sanctioned use */
+/* rare inks are never a surface: their swatch is a glyph, not a fill */
 .book-chip--ink {
-  display: grid; place-items: center;
-  background-color: var(--oo-void);
-  font-size: 11px; line-height: 1;
+  border: none; width: auto; height: auto; vertical-align: 0;
 }
-.book-token-group {
-  padding: 10px 14px 6px;
+
+/* ── Type rows ── */
+.book-type-list { border-top: 1px solid var(--r-structure); }
+.book-type-row {
+  display: grid;
+  grid-template-columns: minmax(0, 28ch) minmax(0, 1fr);
+  gap: 8px 24px; align-items: baseline;
+  padding: 20px 16px;
   background-color: var(--r-stage);
+  border-bottom: 1px solid var(--r-structure);
 }
-.book-ledger-head {
-  color: var(--oo-muted); letter-spacing: .12em; text-transform: uppercase;
-  font-size: 10px;
-}
+.book-type-spec { display: grid; gap: 4px; font-size: 14px; line-height: 1.5; }
+.book-type-spec b { color: var(--r-fg); }
+.book-type-spec span { color: var(--r-fg-dim); }
+.book-type-sample { min-width: 0; overflow-wrap: anywhere; }
+.book-type-sample.oo-display { font-size: clamp(30px, 4vw, 48px); }
+.book-type-evidence { font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.book-type-aux { font-size: 12px; line-height: 1.4; color: var(--r-fg-dim); }
+.book-type-aux-note { font-size: 14px; }
 
-.book-state-row {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
-  padding: 12px 16px; font-size: 12px;
+/* ── Lines ── */
+.book-lines { display: grid; gap: 0; }
+.book-line-row {
+  display: grid; grid-template-columns: 96px minmax(0, 14ch) minmax(0, 1fr);
+  gap: 8px 20px; align-items: center;
+  padding: 12px 0; font-size: 14px;
 }
-/* The specimen stamp inverts: void ink on the muted slab, so its contrast is
-   fixed by the pair and not by whatever surface the row happens to sit on.
-   That pairing is why the badge tracks --oo-muted rather than --oo-ghost —
-   ghost as a slab reads as disabled hardware, and ghost as ink cannot carry
-   a word a reader has to trust. */
-.book-badge {
-  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--oo-void); background-color: var(--oo-muted);
-  padding: 2px 7px;
-}
+.book-line-row span:last-child { color: var(--r-fg-dim); }
+.book-line { display: block; height: 0; border-top: 1px solid; }
+.book-line--hair      { border-top-color: var(--r-line); }
+.book-line--structure { border-top-color: var(--r-structure); }
+.book-line--control   { border-top-color: var(--r-control); }
 
-.book-motion-row {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20ch) minmax(0, 22ch);
-  gap: 14px; padding: 12px 16px; font-size: 12px;
-}
-.book-motion-row .book-ledger-role { color: var(--oo-muted); }
-
-/* ── Act V · correct against prohibited ── */
-.book-law { display: grid; gap: 0; }
-.book-law-pair {
+/* ── Correct / failed comparison cells ── */
+.book-compare {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0;
+  border: 1px solid var(--r-structure);
 }
-.book-law-cell { padding: 14px 16px; font-size: 12px; background-color: var(--r-pane); }
-.book-law-cell .book-verdict {
-  display: block; font-size: 10px; letter-spacing: .14em;
-  text-transform: uppercase; margin-bottom: 6px;
+.book-case {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px;
+  background-color: var(--r-pane);
+  font-size: 14px; line-height: 1.5;
 }
-.book-law-cell--ok  .book-verdict { color: var(--oo-green); }
-.book-law-cell--no  .book-verdict { color: var(--oo-red); }
+.book-case + .book-case { border-left: 1px solid var(--r-structure); }
+.book-case > p:last-child { color: var(--r-fg-dim); }
+.book-verdict { font-family: var(--oo-font-mono); font-size: 14px; font-weight: 700; }
+.book-case--ok .book-verdict { color: var(--r-up); }
+.book-case--no .book-verdict { color: var(--r-down); }
+
+.book-field-demo {
+  display: flex; align-items: center;
+  min-height: 44px; padding: 0 12px;
+  background-color: var(--r-pane);
+  border: 1px solid;
+  color: var(--r-fg-dim);
+}
+.book-field-demo--control { border-color: var(--r-control); }
+.book-field-demo--hair    { border-color: var(--r-line); }
+
+.book-demo {
+  min-height: 72px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--r-structure);
+  background-color: var(--r-stage);
+}
+.book-demo-value { font-family: var(--oo-font-mono); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.book-demo-slab { background-color: var(--r-down); }
+.book-demo-register { flex-direction: column; align-items: flex-start; gap: 8px; }
+.book-demo-serif { font-family: var(--oo-font-serif); font-size: 20px; color: var(--r-fg); }
+.book-demo-quote {
+  font-family: var(--oo-font-mono); font-size: 14px;
+  padding: 2px 8px; border: 1px solid var(--r-structure); color: var(--r-fg-dim);
+}
+.book-demo-split { padding: 0; align-items: stretch; gap: 0; }
+.book-demo-split > * { flex: 1; display: flex; align-items: center; padding: 12px; }
+.book-demo-split > .book-demo-mono {
+  font-family: var(--oo-font-pixel); font-size: 20px;
+  background-color: var(--oo-console-stage); color: var(--oo-amber);
+}
+.book-demo-prose { font-size: 20px; }
+.book-demo-caps {
+  font-family: var(--oo-font-mono); font-size: 12px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--r-fg-dim);
+}
+.book-demo-plate {
+  height: 120px;
+  background-color: var(--r-voice);
+  -webkit-mask: url("assets/plates/panic-portico-1884.png") 40% 30% / auto no-repeat;
+          mask: url("assets/plates/panic-portico-1884.png") 40% 30% / auto no-repeat;
+  opacity: .26;                    /* the plate ceiling holds in a specimen too */
+  border: none;
+}
+.book-demo-plate--shrunk {
+  -webkit-mask-size: 20% auto;
+          mask-size: 20% auto;
+  -webkit-mask-repeat: repeat-x;
+          mask-repeat: repeat-x;
+}
+.book-demo-box {
+  justify-content: center;
+  font-family: var(--oo-font-mono); font-size: 14px; color: var(--r-fg-dim);
+  background-color: var(--r-pane);
+  border-color: var(--r-structure);
+  border-radius: var(--oo-radius);
+  min-height: 72px;
+}
+.book-demo-box--soft {
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .6);
+  border-color: transparent;
+  background-color: var(--r-fg-dim);
+  color: var(--r-stage);
+}
+
+/* ── Interaction ── */
+.book-controls { display: flex; flex-direction: column; gap: 12px; }
+.book-controls-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.book-label { font-family: var(--oo-font-mono); font-size: 14px; font-weight: 700; color: var(--r-fg); }
+.book-filter { display: grid; gap: 8px; max-width: 640px; }
+.book-filter-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.book-filter-row > .oo-field { flex: 1 1 220px; min-width: 0; }
+.book-empty { margin-top: 12px; }
+
+/* ── Chart ── */
+.book-chart { margin-left: 0; margin-right: 0; }
+.book-chart-q { font-family: var(--oo-font-mono); font-size: 16px; font-weight: 700; color: var(--r-fg); }
+.book-bars { margin-top: 20px; display: grid; gap: 12px; }
+.book-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 16ch) minmax(0, 1fr) minmax(0, 6ch);
+  gap: 12px; align-items: center;
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.book-bar-row > :last-child { text-align: right; font-weight: 700; color: var(--r-voice); }
+.book-bar-track { height: 20px; border-left: 1px solid var(--r-fg-dim); }
+.book-bar-track svg { display: block; width: 100%; height: 100%; }
+.book-bar-track rect { fill: var(--r-voice); }
+.book-bar-base {
+  display: grid; grid-template-columns: minmax(0, 16ch) minmax(0, 1fr) minmax(0, 6ch);
+  gap: 12px; font-size: 14px; color: var(--r-fg-dim);
+}
+.book-bar-base > span:nth-child(2) { border-top: 1px solid var(--r-fg-dim); padding-top: 4px; }
+.book-chart-finding { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--r-fg); }
+.book-chart-table { margin-top: 16px; }
+.book-chart > .book-caption { margin-top: 12px; }
+.book-chart > .book-caption .oo-version { color: var(--r-voice); }
+
+/* ── Paper preview ── */
+.book-paper {
+  padding: 32px;
+  background-color: var(--r-stage);
+  color: var(--r-fg);
+  border: 1px solid var(--r-structure);
+  display: grid; gap: 16px;
+}
+.book-paper-display { font-size: clamp(28px, 3.4vw, 40px); }
+
+/* ── Instructional media failure: non-integer, smoothed ── */
+.book-media-fail img { image-rendering: auto; }
+
+/* ── Motion ── */
+.book-draw { margin-left: 0; margin-right: 0; }
+.book-draw .book-caption { margin-top: 8px; }
+
+/* ── Act V · rules ── */
+.book-law { display: grid; gap: 32px; }
+.book-law-name {
+  font-family: var(--oo-font-mono); font-size: 16px; font-weight: 700;
+  color: var(--r-fg); margin-bottom: 12px;
+}
 
 /* ── Closing receipt ── */
-.book-receipt { padding: 30px 34px; font-size: 12px; line-height: 2; }
-.book-receipt dl {
-  display: grid; grid-template-columns: minmax(0, 22ch) minmax(0, 1fr);
-  gap: 2px 18px; margin: 0;
+.book-receipt { font-size: 14px; }
+.book-receipt dd { overflow-wrap: anywhere; }
+.book-history { border: 1px solid var(--r-structure); background-color: var(--r-pane); }
+.book-history-summary {
+  display: flex; align-items: center;
+  min-height: 44px; padding: 8px 16px;
+  font-family: var(--oo-font-mono); font-size: 14px; font-weight: 700;
+  color: var(--r-voice);
+  list-style: none;
+  cursor: pointer;
 }
-.book-receipt dt { color: var(--oo-muted); letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
-.book-receipt dd { margin: 0; overflow-wrap: anywhere; }
+.book-history-summary::marker { content: ""; }
+.book-history-summary::-webkit-details-marker { display: none; }
+.book-history-summary::before { content: "+ "; white-space: pre; color: var(--r-voice-dim); }
+.book-history[open] > .book-history-summary::before { content: "− "; }
+.book-history-body { padding: 0 16px 16px; font-size: 14px; }
 
 /* ── Reduced motion: the artifact stays complete, it just stops moving ── */
 @media (prefers-reduced-motion: reduce) {
@@ -671,11 +685,10 @@ summary:focus-visible,
     opacity: var(--oo-plate-strength);
     --oo-plate-position: center;
   }
+  .book-subnav a { transition: none; }
 }
 
-/* ═══ Responsive ═══════════════════════════════════════════
-   The Tape stays vertical until it threatens the prose measure, then it
-   becomes a sticky horizontal strip beneath the top rail. */
+/* ═══ Responsive ═══════════════════════════════════════════ */
 @media (max-width: 1099px) {
   .book-shell { grid-template-columns: minmax(0, 1fr); }
   .book-tape-nav {
@@ -683,70 +696,83 @@ summary:focus-visible,
     z-index: 20;
     max-height: none;
     padding: 0;
-    background-color: var(--oo-console-stage);
-    border-bottom: 1px solid var(--oo-line);
+    background-color: var(--r-stage);
+    border-bottom: 1px solid var(--r-structure);
     overflow-x: auto;
     overflow-y: hidden;
   }
   .book-tape-nav .book-tape-label { display: none; }
-  .book-tape-nav ol {
-    display: flex; margin: 0;
-    min-width: max-content;
-  }
+  .book-tape-nav ol { display: flex; margin: 0; min-width: max-content; }
   .book-tape-nav a {
     border-left: none;
-    border-bottom: 2px solid var(--oo-line);
+    border-bottom: 2px solid transparent;
     white-space: nowrap;
-    min-height: 44px;
   }
-  .book-tape-nav a:hover { border-bottom-color: var(--oo-amber-line); }
-  .book-tape-nav a[aria-current="location"] { border-bottom-color: var(--oo-amber); }
-  .book-tape-nav .book-tape-num { margin-left: 0; }
-  /* the adoption stop keeps its lit edge when the rail becomes a strip */
-  .book-tape-use > a { border-bottom-color: var(--oo-amber-line); }
-  .book-act { scroll-margin-top: calc(var(--book-chrome-h) + 12px); }
+  .book-tape-nav a:hover { border-bottom-color: var(--r-voice-dim); }
+  .book-tape-nav a[aria-current="location"] { border-bottom-color: var(--r-voice); }
+  .book-tape-nav .book-tape-num { display: none; }
+  .book-tape-use > a { border-bottom-color: var(--r-voice-dim); }
 }
 
 @media (max-width: 899px) {
-  .book-motion-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .book-ledger-row { grid-template-columns: minmax(0, 1fr) minmax(0, 12ch); }
-  .book-ledger-row > .book-ledger-role { grid-column: 1 / -1; }
-  /* the token ledger keeps its swatch column and stacks the rest: name,
-     literal value, role — wrapping by field, never mid-token */
-  .book-token-row {
-    grid-template-columns: 40px minmax(0, 1fr);
-    row-gap: 3px;
-    align-items: start;
-  }
-  .book-token-row > .book-chip { align-self: center; }
-  .book-token-row > .book-token-value,
-  .book-token-row > .book-ledger-role { grid-column: 2; }
+  .book-type-row { grid-template-columns: minmax(0, 1fr); }
+  .book-formats li { grid-template-columns: minmax(0, 1fr) auto; }
+  .book-format-role { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {
-  .book-top > .oo-rail { flex-wrap: wrap; gap: 6px 14px; font-size: 11px; }
+  /* the sticky header shrinks to identity; the Tape strip below it is the
+     navigation */
+  .book-top .book-top-right { display: none; }
   .book-hero { padding: 64px 0 56px; min-height: 0; }
-  /* the dial, never `opacity` — a raw opacity here would outrank the reveal
-     class and paint the plate before its chapter is reached */
-  .book-hero .oo-plate-figure { inset: auto -30% -6% auto; --oo-plate-strength: .10; }
+  .book-hero .oo-plate-figure { inset: auto -30% -6% auto; }
   .book-floor-plate .oo-plate-figure { inset: -4% auto auto -30%; }
-  .book-voice-plate { padding: 24px 20px; }
-  .book-law-pair { grid-template-columns: minmax(0, 1fr); }
-  .book-receipt { padding: 22px 20px; }
-  .book-receipt dl { grid-template-columns: minmax(0, 1fr); gap: 0 0; }
-  .book-receipt dt { margin-top: 12px; }
-  .book-lede { max-width: none; }
-  /* long receipt/ledger values wrap by field, not character */
-  .book-state-row { gap: 4px 12px; }
-  /* the opening pair reflows instead of fitting: the wordmark holds a 48px
-     display floor and the thesis wraps at 26px, both well above body copy */
   .book-thesis { max-width: none; }
-  /* the Ledger index stacks — a wrapped row of framed chips leaves border
-     stubs mid-row, and a stacked list is the larger tap target anyway */
-  .book-subnav { flex-direction: column; align-items: stretch; }
-  .book-subnav a { border-left: none; border-top: 1px solid var(--r-line); }
-  .book-source { padding: 18px; }
-  .book-recipe-summary { padding: 10px 16px; }
-  .book-recipe-body { padding: 0 16px 16px; }
-  .book-code { padding: 14px; font-size: 11px; line-height: 1.7; }
+  .book-lede { max-width: none; }
+
+  /* fitting stops: chapter mastheads wrap at a 28px floor */
+  .book-fit { display: block; overflow: visible; }
+  .book-fit > [aria-hidden] { display: none; }
+  .book-fit > :not([aria-hidden]) > * {
+    inline-size: auto;
+    font-size: clamp(28px, 8.5vw, 40px);
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .book-compare { grid-template-columns: minmax(0, 1fr); }
+  .book-case + .book-case { border-left: none; border-top: 1px solid var(--r-structure); }
+  .book-line-row { grid-template-columns: 56px minmax(0, 1fr); }
+  .book-line-row span:last-child { grid-column: 2; }
+  .book-paper { padding: 20px; }
+  .book-bar-row, .book-bar-base { grid-template-columns: minmax(0, 12ch) minmax(0, 1fr) minmax(0, 5ch); }
+
+  /* the Ledger index stacks into full-width 44px rows */
+  .book-subnav { flex-direction: column; }
+  .book-subnav a { border-left: none; border-top: 1px solid var(--r-structure); }
+  .book-code { padding: 16px; }
+}
+
+/* ═══ Print ═════════════════════════════════════════════════
+   .oo-print on the body remaps ink to Paper and drops atmosphere. The book
+   drops its own interactive chrome, lets the shell collapse to one column,
+   and shows every quotation that the screen keeps behind a control. */
+@media print {
+  .book-skip, .book-top, .book-tape-nav, .book-subnav, .book-actions,
+  .book-reveal > .oo-btn, .book-filter, .book-empty,
+  .book-hero .oo-plate-figure, .book-floor-plate { display: none; }
+  .book-shell { display: block; max-width: none; }
+  .book-reveal > [hidden] { display: block; }
+  .book-hero { padding: 0; min-height: 0; }
+  .book-sequence > :last-child { margin-top: 0; }
+  .book-fit { display: block; overflow: visible; }
+  .book-fit > [aria-hidden] { display: none; }
+  .book-fit > :not([aria-hidden]) > * { inline-size: auto; font-size: 24pt; white-space: normal; }
+  .book-sub, .book-law-name { break-after: avoid; }
+  .book-scroll { overflow: visible; }
+  .book-role-table { min-width: 0; }
+  .book-role-table td { white-space: normal; }
+  .book-table thead { display: table-header-group; }
+  .book-code { overflow: visible; white-space: pre-wrap; contain: none; }
+  #state-rows tr[hidden] { display: table-row; }
 }

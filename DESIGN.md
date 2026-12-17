@@ -1,22 +1,22 @@
 ---
 version: alpha
+contract: "2.0.0"
 name: Open Outcry
 description: "Ayaz's personal design language: Broadcast editorial voice, Console machine voice, and the Tape as live market connective tissue."
 colors:
-  primary: "#f2a51f"
+  primary: "#e9ab0e"
   on-primary: "#020302"
-  primary-dim: "#b57b24"
-  primary-line: "#9b6822"
+  primary-dim: "#b1841d"
   secondary: "#e8927c"
-  secondary-dim: "#d67c50"
+  secondary-dim: "#c77c68"
   on-secondary: "#181210"
   surface: "#070807"
   surface-void: "#020302"
   surface-console-stage: "#070807"
-  surface-console-pane: "#0d0d0b"
+  surface-console-pane: "#131312"
   surface-console-smoke: "rgba(21, 18, 11, 0.72)"
   surface-broadcast-stage: "#181210"
-  surface-broadcast-pane: "#221813"
+  surface-broadcast-pane: "#231d1a"
   on-surface: "#eee8df"
   on-surface-warm: "#efe6dc"
   on-surface-dim: "#aaa39a"
@@ -25,12 +25,15 @@ colors:
   ghost: "#3f3e3d"
   success: "#48dc7d"
   success-deep: "#1f9d55"
-  danger: "#e0455a"
+  danger: "#f15e75"
   evidence: "#5aa7ff"
   provider: "#b77aff"
-  line: "#1c1a14"
-  line-warm: "#241c18"
-  pane-border: "rgba(242, 165, 31, 0.42)"
+  line: "#272725"
+  line-warm: "#36302d"
+  structure: "#3e3e3b"
+  structure-warm: "#4c4541"
+  control-edge: "#686662"
+  control-edge-warm: "#726b66"
 typography:
   display-broadcast:
     fontFamily: Fraunces
@@ -40,15 +43,20 @@ typography:
     letterSpacing: -0.01em
   display-console:
     fontFamily: Pixelify Sans
-    fontSize: 112px
+    fontSize: 88px
     fontWeight: 600
-    lineHeight: 1.02
+    lineHeight: 1.05
     letterSpacing: -0.02em
+  reading-broadcast:
+    fontFamily: Fraunces
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 1.55
   body:
     fontFamily: JetBrains Mono
     fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
   meta:
     fontFamily: JetBrains Mono
     fontSize: 14px
@@ -57,52 +65,52 @@ typography:
     letterSpacing: 0.04em
   kicker:
     fontFamily: JetBrains Mono
-    fontSize: 12px
+    fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: 0.18em
+    lineHeight: 1.5
+    letterSpacing: 0.065em
   control:
     fontFamily: JetBrains Mono
-    fontSize: 12px
+    fontSize: 14px
     fontWeight: 700
-    lineHeight: 1
-    letterSpacing: 0.08em
+    lineHeight: 1.5
+    letterSpacing: 0.065em
   ticker:
     fontFamily: JetBrains Mono
-    fontSize: 11px
+    fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: 1.5
     letterSpacing: 0.04em
 rounded:
   none: 0px
   sm: 1px
   md: 2px
 spacing:
-  rail-y: 10px
+  rail-y: 12px
   button-x: 16px
-  button-y: 11px
-  pane-sm: 20px
-  pane-md: 28px
-  pane-lg: 48px
+  button-y: 8px
+  pane-sm: 12px
+  pane-md: 20px
+  pane-lg: 32px
   grid-gap: 16px
   grid-gap-wide: 24px
   plate-y: 88px
-  plate-bleed-y: 120px
+  plate-bleed-y: 88px
   stage-gutter: 56px
   stage-gutter-narrow: 20px
 components:
   pane:
-    backgroundColor: "{colors.surface-console-smoke}"
+    backgroundColor: "{colors.surface-console-pane}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.md}"
     padding: "{spacing.pane-md}"
   pane-armed:
-    backgroundColor: "{colors.surface-console-smoke}"
+    backgroundColor: "{colors.surface-console-pane}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.md}"
     padding: "{spacing.pane-md}"
   button:
-    backgroundColor: transparent
+    backgroundColor: "{colors.surface-console-pane}"
     textColor: "{colors.primary}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
@@ -133,13 +141,13 @@ components:
     textColor: "{colors.on-surface-warm}"
     typography: "{typography.display-broadcast}"
   stat:
-    backgroundColor: "{colors.surface-console-smoke}"
+    backgroundColor: "{colors.surface-console-pane}"
     textColor: "{colors.on-surface}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: "{spacing.pane-md}"
   warning:
-    backgroundColor: "{colors.surface-console-smoke}"
+    backgroundColor: "{colors.surface-console-pane}"
     textColor: "{colors.danger}"
     rounded: "{rounded.md}"
     padding: "{spacing.pane-sm}"
@@ -155,7 +163,7 @@ components:
 
 Open Outcry is Ayaz's personal brand language: a serious operator broadcasting from a live desk. It has one identity expressed through two registers and one connective tape.
 
-**Broadcast** is the human voice: coffee-dark editorial surfaces, Fraunces display type, grain, rhetoric, theses, openings, landing pages, and one italic peach accent phrase per plate.
+**Broadcast** is the human voice: coffee-dark editorial surfaces, Fraunces display and reading type, grain, rhetoric, theses, openings, landing pages, and one italic peach accent phrase per plate.
 
 **Console** is the machine voice: green-black CRT surfaces, Pixelify display type, JetBrains Mono chrome, amber command ink, scanlines, panes, rails, warnings, dashboards, and terminal-like receipts.
 
@@ -167,15 +175,15 @@ The governing test is: **does it feel like a serious operator broadcasting from 
 
 Open Outcry is 90% darkness, warm off-white text, and one voice accent. Color is earned by function, not decoration.
 
-- **Primary / Console voice (`#f2a51f`):** amber command ink. Use for console headlines, active chrome, live affordances, and the cursor heartbeat.
-- **Primary dim / line (`#b57b24`, `#9b6822`):** subdued amber for borders, underlines, and hardware details.
-- **Secondary / Broadcast voice (`#e8927c`, `#d67c50`):** peach and terracotta. Use for broadcast italic phrases, identity marks, editorial emphasis, and warm blooms.
+- **Primary / Console voice (`#e9ab0e`):** amber command ink. Use for console headlines, active chrome, live affordances, and the cursor heartbeat.
+- **Dim voice (`#b1841d`):** subordinate gold. Use `--r-line` for optional rhythm, `--r-structure` for section and pane edges, `--r-control` for input and button boundaries. Armed strokes, activation and focus use the register voice.
+- **Secondary / Broadcast voice (`#e8927c`, `#c77c68`):** peach and terracotta. Use for broadcast italic phrases, identity marks, editorial emphasis, and warm blooms.
 - **Surface void (`#020302`):** outer electrical black. Void is atmosphere, not empty space.
-- **Console surfaces (`#070807`, `#0d0d0b`, `rgba(21, 18, 11, 0.72)`):** CRT stage, pane, and smoky translucent hardware.
-- **Broadcast surfaces (`#181210`, `#221813`):** coffee-warm editorial stage and pane.
+- **Console surfaces (`#070807`, `#131312`, `rgba(21, 18, 11, 0.72)`):** CRT stage, pane, and smoky translucent hardware.
+- **Broadcast surfaces (`#181210`, `#231d1a`):** coffee-warm editorial stage and pane.
 - **Text (`#eee8df`, `#efe6dc`, `#aaa39a`):** warm stamped whites. Never use pure white as default body text.
 - **Muted (`#91877f`, `#a08b7b`):** readable secondary ink for Console and Broadcast respectively. **Ghost (`#3f3e3d`) is decorative-only**: never use it for readable text or essential metadata.
-- **Tape semantics:** green is live/up/safe; red is down/footgun/warning; blue is evidence/search ink only; violet is provider/external ink only.
+- **Tape semantics:** green is live/up/safe; red is down/failure; gold with text is caution; blue is evidence/search ink only; violet is provider/external ink only.
 
 Rules:
 
@@ -188,18 +196,20 @@ Rules:
 
 Open Outcry uses three faces, but never all three as equal peers on a plate.
 
-- **Fraunces** is Broadcast display: sentence case, large optical size, editorial gravity. The italic carries the peach accent phrase.
+- **Fraunces** carries Broadcast prose and display: sentence case, large optical size, editorial gravity. The italic carries the peach accent phrase.
 - **Pixelify Sans** is Console display: all caps, short phrases, trailing period, amber glow.
-- **JetBrains Mono** is everything else: body, rails, tickers, kickers, controls, metadata, receipts, and captions in both registers.
+- **JetBrains Mono** sets Console prose and all rails, tickers, kickers, controls, metadata, receipts, and captions in both registers.
 
 Type rules:
 
 1. Max two faces per plate: the register display face plus JetBrains Mono.
 2. The opposite register can appear only as a quotation pane.
 3. Controls are always mono chrome, even inside Broadcast.
-4. Metadata is uppercase, letter-spaced, and dim.
+4. Reserve spaced capitals for short labels. Evidence, controls and essential metadata start at 14px.
 5. Emphasis uses color, weight, and italic — not a fourth face.
 6. Rejected alternates stay rejected unless a new design spec explicitly reopens them: Playfair Display, Instrument Serif, Silkscreen.
+
+Use `.oo-display` for the cover, `.oo-heading` for a 26–40px section heading, and `.oo-read` only for paragraphs. Broadcast reads at 20px/1.55 up to 64ch (18px/1.6 on narrow screens). Console reads at 16px/1.65 up to 68ch. `.oo-prose` is a short aside. Keep the page default mono.
 
 ## Layout
 
@@ -207,7 +217,7 @@ Every Open Outcry surface is a captured plate: top rail, content plane, bottom r
 
 - **Stage:** centered, dark, bordered left/right, with a fixed horizontal gutter.
 - **Plate:** one section of meaning, separated by thin strokes and generous vertical rhythm.
-- **Pane:** smoky square hardware with 1px borders and 0–2px radius.
+- **Pane:** opaque square hardware with 1px borders and 0–2px radius.
 - **Rail:** mono path on the left, state on the right.
 - **Tape:** ticker strip with real numbers, doubled for gapless scroll when animated.
 - **Grid:** two or three columns on desktop; one column below narrow widths.
@@ -219,7 +229,7 @@ Mobile/fold adaptation: one column, tighter gutter, reduced display sizes, scanl
 
 Depth is not soft SaaS shadow. It is hardware layering:
 
-- Console depth comes from scanlines, smoky pane fill, amber border ignition, and a slow scanbeam.
+- Console depth comes from scanlines, opaque pane fill, amber border ignition, and a slow scanbeam.
 - Broadcast depth comes from coffee-dark stage, film grain, warm radial bloom, and editorial negative space.
 - Interactive depth is the hover-arm: border ignites, inset glow appears, the pane lifts 1px, and active state inverts to black-on-voice.
 - Diagrams use monoline SVG blueprint strokes, square joints, and semantic node dots.
@@ -240,9 +250,9 @@ Open Outcry is square hardware.
 
 Components are a contract, not a full framework.
 
-- **Pane:** base smoky hardware. Use for cards, receipts, warnings, stats, and quoted machine output.
-- **Armed pane:** a pane with stronger amber border; reserve for primary actions or active mechanism states.
-- **Button:** compose pane + hover-arm + mono uppercase control text. Controls are chrome; chrome is always mono and at least `44px` high.
+- **Pane:** opaque hardware. Padding is 20px; use .oo-pane--compact for 12px or .oo-pane--roomy for 32px. Use for cards, receipts, warnings, stats, and quoted machine output.
+- **Armed pane:** a pane with full register-voice border; reserve for primary actions or active mechanism states.
+- **Button:** `.oo-btn` owns its inset, edge and mono control text. `.oo-hover` adds hover feedback to interactive elements. Controls are chrome; chrome is always mono and at least `44px` high.
 - **Rail:** path/state chrome. Sticky rails must use `background-color`, not the `background` shorthand.
 - **Tape:** ticker chrome. Use real document, task, market, or system counts; do not invent fake metrics.
 - **Kicker:** uppercase mono eyebrow with glyph syntax: `//`, `>`, or `< key = "value" >` depending on register.
@@ -252,29 +262,35 @@ Components are a contract, not a full framework.
 - **Stats:** mono big-number lockups. Semantic `.up` and `.down` ink must win over base stat ink.
 - **Warnings:** red boundary ink on square hardware, not modal panic styling.
 - **Frame:** the hairline as four zero-blur box-shadows rather than a border. Use it *only* where cells abut at `gap: 0` — a ledger, a token table, a heat field — so seams stay one stroke wide instead of doubling. Standalone objects keep the pane border.
-- **Seated fill:** a semantic used as a *fill* is the token mixed into the surface beneath it (`--r-seat-up` / `--r-seat-down` / `--r-seat-warn`), never the raw market token. Raw green as a slab breaks the void law. Ink stays raw; fills get seated.
+- **Seated fill:** a semantic used as a *fill* is 14% of the token mixed into the surface beneath it (`--r-seat-up` / `--r-seat-down` / `--r-seat-warn`), never the raw market token. Raw green as a slab breaks the void law. Keep zero neutral and missing data explicitly labelled. Include signs or words; never rely on color.
 - **Plate figure:** sourced public-domain engraving delivered as an alpha mask, tinted by `--r-voice` so one file serves both registers. Native pixel scale, cropped never shrunk — a downscaled 1-bit dither averages to flat grey. Default `.14`, hard ceiling `.26`, `aria-hidden`, no pointer events. Editorial openers only; never behind live data or a number that must be read now.
 - **Instructional media:** the other imagery class. `.oo-media` is content and evidence — screenshots, native assets, diagrams — and inverts every plate-figure rule: original colors preserved (no mask, no tint, no filter), intrinsic proportions preserved (`height: auto` + `aspect-ratio: auto`, even when width/height attributes reserve layout), useful alt text, a caption naming what the image does and does not claim, and provenance recorded beside the artifact. Contain is the default; `.oo-media--crop` is an explicit editorial opt-in and never touches evidence imagery. `.oo-media--pixel` scales native sprites up crisp at integer multiples, never down. The decorative engraving-mask rules do not apply to instructional images.
-- **Selection:** register voice on void, scoped to the register classes. Without it every artifact inherits the OS blue-grey highlight — a blue surface, which this language bans.
+- **Selection:** void on register voice, scoped to the register classes. Without it every artifact inherits the OS blue-grey highlight — a blue surface, which this language bans.
 
 ### Consumer setup
 
-Load `tokens.css` before `components.css`, load the three declared font families, and put the dominant register on the consumer root: `<body class="reg-broadcast">` or `<body class="reg-console">`. Do not depend on the Console aliases at `:root`: an explicit root register keeps aliases, register-scoped selection, and nested `.oo-*` composition aligned. Every plate still chooses one dominant register; quote the other rather than blending both.
+Load `tokens.css` before `components.css`, load the three declared font families, and put the dominant register on the consumer root: `<body class="oo-root reg-broadcast">` or `<body class="oo-root reg-console">`. Do not depend on the Console aliases at `:root`: an explicit root register keeps aliases, register-scoped selection, and nested `.oo-*` composition aligned. Every plate still chooses one dominant register; quote the other rather than blending both.
 
 ### Artifact composition recipes
 
 The three examples hold one illustrative subject constant — choosing static provenance for a published research note — and change only the document shape:
 
-- [Quiet report (`examples/editorial-report.html`)](examples/editorial-report.html): a restrained Broadcast `.oo-stage`, consumer-local sustained-reading prose inside `.oo-plate` sections, and a static Console provenance quotation. Three A4 pages in the verified Chromium export.
+- [Quiet report (`examples/editorial-report.html`)](examples/editorial-report.html): a restrained Broadcast `.oo-stage`, `.oo-read` prose inside `.oo-plate` sections, and a static Console provenance quotation. Three A4 pages in the verified Chromium export.
 - [Decision brief (`examples/decision-brief.html`)](examples/decision-brief.html): Broadcast recommendation first, concise consequences and alternative rows, then Console evidence. One A4 page in print.
 - [Presentation (`examples/presentation.html`)](examples/presentation.html): one dominant first read per consumer-local `.art-slide`; alternate registers between slides, not within one. Five landscape A4 pages, with each citation footer kept in its slide flow.
 - [Illustrated manual (`examples/field-manual.html`)](examples/field-manual.html): a Console reference manual — desktop section navigation that reflows on a phone, `.oo-media` explanatory imagery with captions and provenance, sprite/name/mechanic rows, labeled responsive tables, section search, and `<details>` disclosures. Composition stays page-local; verified with `experiments/verify-artifact.py` and packaged self-contained with `experiments/package-artifact.py`.
 
-Shared artifact layout belongs to the consumer in [`examples/artifact-compositions.css`](examples/artifact-compositions.css). Receipt rows stay consumer-local until two independent production consumers converge on an actual shape. Neither is a speculative `.oo-*` primitive.
+The optional [document sheet](examples/artifact-compositions.css) owns layout and pagination. The two shared files supply `.oo-plate-head` (wrapping heading and source), `.oo-ledger` (native dl with a div around each dt/dd pair, stacked on phones) and `.oo-field` (on a labelled native input/select). Table layouts remain local: reflow simple records with visible labels; put true matrices in named, keyboard-scrollable regions. Use captions, row and column headers, units and right-aligned figures.
+
+[Market desk](examples/market-desk.html) shows a signed series change, unit, period, labelled baseline, finding, source and equivalent table. Break the line at missing observations. Compare up to three series with a solid voice line, dashed foreground and secondary markers; directly label them. Use small multiples beyond three.
+
+### Paper
+
+Add `.oo-print` to a registered document for automatic print ink. Use `.oo-paper` for an explicit screen preview. Nested quotations retain their type and use their own dark-on-light voice. Never rely on printed fills. Keep page size, interactive chrome removal, and slide breaks local. Preserve sources, disclose hidden evidence, and keep prose at least 11pt.
 
 ### Brand book usage
 
-The public brand book is a navigable reference consumer, not another contract layer. Its Tape navigation carries six numbered acts plus the unnumbered **Use Open Outcry** adoption stop; the Ledger exposes direct links to tokens, seated fills, type, hardware, states, and motion. Use the adoption plate's source routes for `tokens.css`, `components.css`, and `DESIGN.md` when implementing. Page-local `--book-*` / `.book-*` covers brand-book composition and interactions, including navigation, adoption guidance, receipts, grids, the container-relative unit, and four fit-to-measure chapter mastheads; the opening identity lockup is clamped rather than fitted. The book consumes `.oo-frame`, seated fills, selection ink, and `.oo-plate-figure` from v1.4/v1.7.
+The public brand book is a navigable reference consumer, not another contract layer. Its Tape navigation carries six numbered acts plus the unnumbered **Use Open Outcry** adoption stop; the Ledger exposes direct links to tokens, seated fills, type, hardware, states, and motion. Use the adoption plate's source routes for `tokens.css`, `components.css`, and `DESIGN.md` when implementing. Page-local `--book-*` / `.book-*` covers brand-book composition and interactions, including navigation, adoption guidance, receipts, grids, the container-relative unit, and four fit-to-measure chapter mastheads; the opening identity lockup is clamped rather than fitted. The book consumes `.oo-frame`, seated fills, selection ink, and `.oo-plate-figure` from the shared contract.
 
 Implementation trap: never use the CSS `background:` shorthand on an element carrying scanlines. It resets `background-image` and silently erases the scanline layer. Use `background-color:`.
 

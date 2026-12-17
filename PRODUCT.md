@@ -51,4 +51,4 @@ The name was machine-suggested by Fable and operator-ratified by use. That prove
 
 ## Non-goals
 
-This reconstruction does not roll Open Outcry across the vault, redesign the Command Room, or change the stable contract version. It adds no mascot, character, generated historical figure, provider integration, CMS, framework, component package, theme builder, or tweak panel. It publishes no live personal market, account, task, or service data; introduces no new colour palette or font family; and keeps no preservation copy of the former `index.html` because Git history is the archive.
+The book teaches the two-file contract. It does not roll Open Outcry across the vault or redesign the Command Room. It adds no mascot, character, generated historical figure, provider integration, CMS, framework, component package, theme builder, or tweak panel. It publishes no live personal market, account, task, or service data; retains both registers and the three type families; and keeps no preservation copy of the former `index.html` because Git history is the archive.

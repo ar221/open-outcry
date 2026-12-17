@@ -6,27 +6,23 @@
 <title>iNiR — a desktop shell that behaves like a mission console</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pixelify+Sans:wght@500;600&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../components.css">
 <style>
   /* page layout glue only — all visual vocabulary comes from components.css */
-  * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: auto; }
-  body {
-    background: var(--oo-void);
-    color: var(--r-fg);
-    font-family: var(--oo-font-mono);
-    font-size: var(--oo-type-body);
-    line-height: 1.6;
-  }
-  /* stage shell + tape padding RETIRED v1.4 — .oo-stage in markup, padding in contract */
+  /* stage shell + tape padding RETIRED v1.4 — .oo-stage in markup, padding in contract;
+     document shell RETIRED v2.0.0 — .oo-root on <body> */
+  .in-card { position: relative; overflow: hidden; background-color: var(--r-stage); }
+  .in-card-title { font-size: 24px; margin-top: 14px; }
+  .in-card-copy { font-size: 14px; color: var(--r-fg-dim); margin-top: 14px; }
   @media (max-width: 720px) {
     header.oo-rail .oo-kicker { display: none; }
   }
 </style>
 </head>
-<body class="reg-broadcast">
+<body class="oo-root reg-broadcast">
 <div class="oo-stage reg-broadcast oo-grain">
 
   <header class="oo-rail oo-rail--sticky">
@@ -43,8 +39,8 @@
     <section class="oo-plate oo-plate--bleed" style="background:var(--r-stage);">
       <div class="oo-grain oo-overlay" aria-hidden="true"></div>
       <div class="oo-content">
-        <div class="oo-kicker">&lt; project = <span style="color:var(--oo-terracotta)">"iNiR"</span> &gt; <span aria-hidden="true">- - - - - - - - - - - -</span></div>
-        <h1 class="oo-display-broadcast" style="margin-top:28px; max-width:16ch;">
+        <div class="oo-kicker">&lt; project = <span class="voice">"iNiR"</span> &gt; <span aria-hidden="true">- - - - - - - - - - - -</span></div>
+        <h1 class="oo-display" style="margin-top:28px; max-width:16ch;">
           A desktop shell that behaves like <em>a mission console.</em><span class="oo-cursor" aria-hidden="true"></span>
         </h1>
         <p class="oo-prose" style="margin-top:28px;">
@@ -61,23 +57,23 @@
     <section class="oo-plate">
       <div class="oo-kicker">// 01 · WHAT IT IS</div>
       <div class="oo-grid-3" style="margin-top:32px;">
-        <div class="oo-pane oo-hover" style="background:var(--oo-broadcast-stage); padding:28px; position:relative; overflow:hidden;">
+        <div class="oo-pane oo-pane--roomy in-card">
           <div class="oo-grain oo-overlay" aria-hidden="true"></div>
           <div class="oo-kicker oo-content">MATERIAL YOU PIPELINE</div>
-          <p class="oo-display-broadcast oo-content" style="font-size:24px; margin-top:14px;">One wallpaper seeds <em>the whole palette.</em></p>
-          <p class="oo-content" style="font-size:13px; color:var(--oo-muted-warm); margin-top:14px;">matugen extracts tones from the image; panels, terminals, and widgets re-ink themselves live. Change the picture, the shell follows.</p>
+          <p class="oo-display oo-content in-card-title">One wallpaper seeds <em>the whole palette.</em></p>
+          <p class="oo-content in-card-copy">matugen extracts tones from the image; panels, terminals, and widgets re-ink themselves live. Change the picture, the shell follows.</p>
         </div>
-        <div class="oo-pane oo-hover" style="background:var(--oo-broadcast-stage); padding:28px; position:relative; overflow:hidden;">
+        <div class="oo-pane oo-pane--roomy oo-hover in-card">
           <div class="oo-grain oo-overlay" aria-hidden="true"></div>
           <div class="oo-kicker oo-content">NIRI-NATIVE</div>
-          <p class="oo-display-broadcast oo-content" style="font-size:24px; margin-top:14px;">Built against the compositor, <em>not ported to it.</em></p>
-          <p class="oo-content" style="font-size:13px; color:var(--oo-muted-warm); margin-top:14px;">Workspaces, overview, and keybinds speak niri's own event stream. Scrollable tiling is the assumption, not an afterthought.</p>
+          <p class="oo-display oo-content in-card-title">Built against the compositor, <em>not ported to it.</em></p>
+          <p class="oo-content in-card-copy">Workspaces, overview, and keybinds speak niri's own event stream. Scrollable tiling is the assumption, not an afterthought.</p>
         </div>
-        <div class="oo-pane oo-hover" style="background:var(--oo-broadcast-stage); padding:28px; position:relative; overflow:hidden;">
+        <div class="oo-pane oo-pane--roomy oo-hover in-card">
           <div class="oo-grain oo-overlay" aria-hidden="true"></div>
           <div class="oo-kicker oo-content">COURIER CONSOLE GRAMMAR</div>
-          <p class="oo-display-broadcast oo-content" style="font-size:24px; margin-top:14px;">Command surfaces follow <em>a fixed grammar.</em></p>
-          <p class="oo-content" style="font-size:13px; color:var(--oo-muted-warm); margin-top:14px;">Dispatch boards, square hardware, receipt-backed status cards. Density with breathable whitespace — flight deck, not dashboard.</p>
+          <p class="oo-display oo-content in-card-title">Command surfaces follow <em>a fixed grammar.</em></p>
+          <p class="oo-content in-card-copy">Dispatch boards, square hardware, receipt-backed status cards. Density with breathable whitespace — flight deck, not dashboard.</p>
         </div>
       </div>
     </section>
@@ -92,8 +88,8 @@
       </p>
       <div class="oo-register-quote oo-register-quote--block" style="margin-top:24px;">
         <span class="voice">$</span> inir overview toggle<br>
-        <span style="color:var(--oo-muted)"># the same target, bound in niri config (kdl):</span><br>
-        <span style="color:var(--oo-fg)">bind "Mod+Space" { spawn "inir" "overview" "toggle"; }</span><span class="oo-cursor" aria-hidden="true"></span>
+        <span style="color:var(--r-fg-dim)"># the same target, bound in niri config (kdl):</span><br>
+        <span style="color:var(--r-fg)">bind "Mod+Space" { spawn "inir" "overview" "toggle"; }</span><span class="oo-cursor" aria-hidden="true"></span>
       </div>
       <p class="oo-kicker" style="margin-top:16px;">CONSOLE APPEARS HERE AS QUOTATION ONLY — REGISTER LAW HOLDS</p>
     </section>
@@ -127,7 +123,7 @@
           <span class="oo-stat-value">109</span>
         </div>
       </div>
-      <p style="font-size:12px; color:var(--oo-ghost); margin-top:20px;">Counts from <span class="voice">~/Github/inir</span> on 2026-06-10. No projections, no rounding up.</p>
+      <p style="font-size:14px; color:var(--r-fg-dim); margin-top:20px;">Counts from <span class="voice">~/Github/inir</span> on 2026-06-10. No projections, no rounding up.</p>
     </section>
 
     <!-- ── FOOTER INDEX ── -->
@@ -141,12 +137,7 @@
   </main>
 
   <footer class="oo-rail--sticky">
-    <div class="oo-tape" aria-hidden="true"><div class="oo-tickwrap">
-       QML FILES <span class="up">878</span> · SERVICES <span class="voice">80</span> · MODULES <span class="voice">30</span> · COMMITS <span class="up">1,826</span> · FAKE METRICS <span class="down">0</span> · HARVESTED <span class="voice">2026-06-10</span> ·
-       QML FILES <span class="up">878</span> · SERVICES <span class="voice">80</span> · MODULES <span class="voice">30</span> · COMMITS <span class="up">1,826</span> · FAKE METRICS <span class="down">0</span> · HARVESTED <span class="voice">2026-06-10</span> ·
-       QML FILES <span class="up">878</span> · SERVICES <span class="voice">80</span> · MODULES <span class="voice">30</span> · COMMITS <span class="up">1,826</span> · FAKE METRICS <span class="down">0</span> · HARVESTED <span class="voice">2026-06-10</span> ·
-       QML FILES <span class="up">878</span> · SERVICES <span class="voice">80</span> · MODULES <span class="voice">30</span> · COMMITS <span class="up">1,826</span> · FAKE METRICS <span class="down">0</span> · HARVESTED <span class="voice">2026-06-10</span> ·
-    </div></div>
+    <div class="oo-tape">iNiR · archived design specimen</div>
   </footer>
 
 </div>

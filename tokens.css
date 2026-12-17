@@ -1,117 +1,263 @@
-/* ═══════════════════════════════════════════════════════════
-   OPEN OUTCRY — design tokens v1.4
-   One identity. Two registers. One tape.
-   Variables + register alias layer ONLY — classes live in components.css.
-   Spec: ™ Open Outcry Design Language Spec 2026-06-09
-   ═══════════════════════════════════════════════════════════ */
-
+/* OPEN OUTCRY — design tokens. Load before components.css. */
 :root {
-  /* ── Surfaces: two temperatures, same darkness ── */
-  --oo-void:            #020302;
-  --oo-console-stage:   #070807;
-  --oo-console-pane:    #0d0d0b;
-  --oo-console-smoke:   rgba(21, 18, 11, 0.72);
+  --oo-release: "2.0.0";
+  --oo-void: #020302;
+  --oo-console-stage: #070807;
+  --oo-console-pane: #131312;
+  --oo-console-smoke: rgba(21, 18, 11, .72);
   --oo-broadcast-stage: #181210;
-  --oo-broadcast-pane:  #221813;
+  --oo-broadcast-pane: #231d1a;
 
-  /* ── Voice accents: one warm ramp ── */
-  --oo-amber:       #f2a51f;
-  --oo-amber-dim:   #b57b24;
-  --oo-amber-line:  #9b6822;
-  --oo-amber-glow:  rgba(242, 165, 31, 0.34);
-  --oo-peach:       #e8927c;
-  --oo-terracotta:  #d67c50;
-  --oo-peach-glow:  rgba(232, 146, 124, 0.25);
+  --oo-amber: #e9ab0e;
+  --oo-amber-dim: #b1841d;
+  --oo-amber-glow: rgba(233, 171, 14, .34);
+  --oo-peach: #e8927c;
+  --oo-terracotta: #c77c68;
+  --oo-peach-glow: rgba(232, 146, 124, .25);
+  --oo-fg: #eee8df;
+  --oo-fg-warm: #efe6dc;
+  --oo-fg-dim: #aaa39a;
+  --oo-muted: #91877f;
+  --oo-muted-warm: #a08b7b;
+  --oo-ghost: #3f3e3d; /* ornament, never information */
+  --oo-green: #48dc7d;
+  --oo-green-deep: #1f9d55;
+  --oo-red: #f15e75;
+  --oo-blue: #5aa7ff; /* evidence ink only */
+  --oo-violet: #b77aff; /* provider ink only */
 
-  /* ── Text ramps: warm off-whites, never pure #fff ── */
-  --oo-fg:          #eee8df;
-  --oo-fg-warm:     #efe6dc;
-  --oo-fg-dim:      #aaa39a;
-  --oo-muted:       #91877f;
-  --oo-muted-warm:  #a08b7b;
-  --oo-ghost:       #3f3e3d;  /* decorative-only: never readable text or essential metadata */
-
-  /* ── Market semantics (the Tape) ── */
-  --oo-green:       #48dc7d;
-  --oo-green-deep:  #1f9d55;
-  --oo-red:         #e0455a;
-  --oo-blue:        #5aa7ff;   /* RARE: ink only, never surface */
-  --oo-violet:      #b77aff;   /* RARE: ink only, never surface */
-
-  /* ── Lines ── */
-  --oo-line:        #1c1a14;
-  --oo-line-warm:   #241c18;
-  --oo-pane-border: rgba(242, 165, 31, 0.42);
-
-  /* ── Type ── */
-  --oo-font-serif:  'Fraunces', Georgia, serif;
-  --oo-font-pixel:  'Pixelify Sans', monospace;
-  --oo-font-mono:   'JetBrains Mono', ui-monospace, monospace;
-  --oo-type-meta:   14px;
-  --oo-type-body:   16px;
-  --oo-display-broadcast: clamp(40px, 6vw, 96px);
-  --oo-display-console:   clamp(36px, 7vw, 112px);
-
-  /* ── Hardware ── */
-  --oo-radius: 2px;          /* square corners: 0–2px max */
+  --oo-line: #272725;
+  --oo-line-warm: #36302d;
+  --oo-structure: #3e3e3b;
+  --oo-structure-warm: #4c4541;
+  --oo-control: #686662;
+  --oo-control-warm: #726b66;
+  --oo-radius: 2px;
   --oo-stroke: 1px;
-  --oo-gutter: 56px;         /* horizontal stage gutter — consumer stages pad with it,
-                                .oo-plate--bleed mirrors it negative; one token, no mirroring */
+  --oo-plate-strength: .14;
+  --oo-plate-strength-max: .26;
 
-  /* ── Imagery (v1.4) ──
-     A sourced 1-bit engraving delivered as an alpha MASK, never a coloured
-     raster, so one file takes --r-voice and serves both registers. Opacity is
-     the entire dial and the honest range is narrow: below .06 it is invisible,
-     at .42 it competes with the text, at .70 the illustration has become the
-     subject. The ceiling is law, not a suggestion — see .oo-plate-figure. */
-  --oo-plate-strength:     0.14;
-  --oo-plate-strength-max: 0.26;
+  --oo-font-serif: 'Fraunces', Georgia, serif;
+  --oo-font-pixel: 'Pixelify Sans', monospace;
+  --oo-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --oo-type-aux: .75rem;
+  --oo-type-meta: .875rem;
+  --oo-type-body: 1rem;
+  --oo-type-reading: 1.25rem;
+  --oo-leading-reading: 1.55;
+  --oo-type-heading: clamp(1.625rem, 4vw, 2.5rem);
+  --oo-display-broadcast: clamp(2.5rem, 6vw, 6rem);
+  --oo-display-console: clamp(2.25rem, 7vw, 5.5rem);
+
+  --oo-space-4: .25rem;
+  --oo-space-8: .5rem;
+  --oo-space-12: .75rem;
+  --oo-space-16: 1rem;
+  --oo-space-20: 1.25rem;
+  --oo-space-24: 1.5rem;
+  --oo-space-32: 2rem;
+  --oo-space-48: 3rem;
+  --oo-space-56: 3.5rem;
+  --oo-space-88: 5.5rem;
+  --oo-gutter: var(--oo-space-56);
+  --oo-section: var(--oo-space-88);
+}
+@media (max-width: 45rem) {
+  :root {
+    --oo-gutter: var(--oo-space-20);
+    --oo-section: var(--oo-space-48);
+    --oo-display-broadcast: clamp(1.75rem, 7.5vw, 2.5rem);
+    --oo-display-console: clamp(1.75rem, 7.5vw, 2.5rem);
+    --oo-type-reading: 1.125rem;
+    --oo-leading-reading: 1.6;
+  }
 }
 
-/* narrow widths tighten the gutter (matches components.css breakpoint) */
-@media (max-width: 720px) {
-  :root { --oo-gutter: 20px; }
+/* Paper changes the palette, not the speaker. Only the opt-in document
+   enters light mode in print; OS preferences cannot flip the register. */
+:root {
+  --oo-sheet: #efe6dc;
+  --oo-ink: #181210;
+  --oo-ink-dim: #433c39;
+  --oo-ink-muted: #655e59;
+  --oo-ink-console: #7f5405;
+  --oo-ink-broadcast: #914330;
+  --oo-ink-up: #05642f;
+  --oo-ink-down: #af0334;
+  --oo-ink-evidence: #005daf;
+  --oo-ink-provider: #7534b5;
+  --oo-ink-line: #c8c0b7;
+  --oo-ink-structure: #aaa29b;
+  --oo-ink-control: #776f6a;
 }
 
-/* ── Register alias layer ──
-   Components consume --r-* and work in either register. */
-/* console is the default register; .reg-broadcast overrides; .oo-register-quote self-registers as console (a quotation is always machine voice) */
+/* A quoted operator note has both classes; the explicit register wins. */
 :root, .reg-console, .oo-register-quote {
-  --r-stage:     var(--oo-console-stage);
-  --r-pane:      var(--oo-console-pane);
-  --r-smoke:     var(--oo-console-smoke);
-  --r-fg:        var(--oo-fg);
-  --r-fg-dim:    var(--oo-fg-dim);
-  --r-muted:     var(--oo-muted);
-  --r-voice:     var(--oo-amber);
+  --r-stage: var(--oo-console-stage);
+  --r-pane: var(--oo-console-pane);
+  --r-smoke: var(--oo-console-smoke);
+  --r-fg: var(--oo-fg);
+  --r-muted: var(--oo-muted);
+  --r-voice: var(--oo-amber);
   --r-voice-dim: var(--oo-amber-dim);
-  --r-glow:      var(--oo-amber-glow);
-  --r-line:      var(--oo-line);
-  --r-display:   var(--oo-font-pixel);
-  /* seated fills (v1.4) — the market tokens are tuned as INK on the stage; used
-     raw as a FILL they are neon slabs that break the void law. A fill is the
-     same token mixed into the surface beneath it, so no new colour is decided.
-     Declared per register, not on :root, because a custom property referencing
-     another is substituted where it is DECLARED — one :root copy would seat
-     every register into the console stage. Zero-state rule still holds: a zero
-     keeps base ink and takes no seat. */
-  --r-seat-up:   color-mix(in srgb, var(--oo-green) 18%, var(--oo-console-stage));
-  --r-seat-down: color-mix(in srgb, var(--oo-red)   18%, var(--oo-console-stage));
-  --r-seat-warn: color-mix(in srgb, var(--oo-amber) 14%, var(--oo-console-stage));
+  --r-glow: var(--oo-amber-glow);
+  --r-line: var(--oo-line);
+  --r-structure: var(--oo-structure);
+  --r-control: var(--oo-control);
+  --r-display: var(--oo-font-pixel);
+  --r-display-size: var(--oo-display-console);
+  --r-display-weight: 600;
+  --r-display-leading: 1.05;
+  --r-display-case: uppercase;
+  --r-display-tracking: -.02em;
+  --r-display-color: var(--r-voice);
+  --r-display-shadow: 0 0 24px var(--r-glow);
+  --r-em-style: normal;
+  --r-em-weight: 600;
+  --r-reading: var(--oo-font-mono);
+  --r-reading-size: var(--oo-type-body);
+  --r-reading-leading: 1.65;
+  --r-reading-measure: 68ch;
+  --r-paper-voice: var(--oo-ink-console);
+  --r-paper-title: var(--r-paper-voice);
 }
 .reg-broadcast {
-  --r-stage:     var(--oo-broadcast-stage);
-  --r-pane:      var(--oo-broadcast-pane);
-  --r-smoke:     rgba(34, 24, 19, 0.72);
-  --r-fg:        var(--oo-fg-warm);
-  --r-fg-dim:    var(--oo-fg-dim);
-  --r-muted:     var(--oo-muted-warm);
-  --r-voice:     var(--oo-peach);
+  --r-stage: var(--oo-broadcast-stage);
+  --r-pane: var(--oo-broadcast-pane);
+  --r-smoke: rgba(35, 29, 26, .72);
+  --r-fg: var(--oo-fg-warm);
+  --r-muted: var(--oo-muted-warm);
+  --r-voice: var(--oo-peach);
   --r-voice-dim: var(--oo-terracotta);
-  --r-glow:      var(--oo-peach-glow);
-  --r-line:      var(--oo-line-warm);
-  --r-display:   var(--oo-font-serif);
-  --r-seat-up:   color-mix(in srgb, var(--oo-green) 18%, var(--oo-broadcast-stage));
-  --r-seat-down: color-mix(in srgb, var(--oo-red)   18%, var(--oo-broadcast-stage));
-  --r-seat-warn: color-mix(in srgb, var(--oo-amber) 14%, var(--oo-broadcast-stage));
+  --r-glow: var(--oo-peach-glow);
+  --r-line: var(--oo-line-warm);
+  --r-structure: var(--oo-structure-warm);
+  --r-control: var(--oo-control-warm);
+  --r-display: var(--oo-font-serif);
+  --r-display-size: var(--oo-display-broadcast);
+  --r-display-weight: 560;
+  --r-display-leading: 1.08;
+  --r-display-case: none;
+  --r-display-tracking: -.01em;
+  --r-display-color: var(--r-fg);
+  --r-display-shadow: none;
+  --r-em-style: italic;
+  --r-em-weight: 500;
+  --r-reading: var(--oo-font-serif);
+  --r-reading-size: var(--oo-type-reading);
+  --r-reading-leading: var(--oo-leading-reading);
+  --r-reading-measure: 64ch;
+  --r-paper-voice: var(--oo-ink-broadcast);
+  --r-paper-title: var(--oo-ink);
+}
+
+/* Resolve at every boundary: inherited custom properties otherwise keep
+   the parent's computed ink, including the stage used for each seat. */
+:root, .reg-console, .reg-broadcast, .oo-register-quote {
+  --r-reading-weight: 400;
+  --r-fg-dim: var(--oo-fg-dim);
+  --r-up: var(--oo-green);
+  --r-down: var(--oo-red);
+  --r-warn: var(--oo-amber);
+  --r-evidence: var(--oo-blue);
+  --r-provider: var(--oo-violet);
+  --r-seat-up: color-mix(in srgb, var(--r-up) 14%, var(--r-stage));
+  --r-seat-down: color-mix(in srgb, var(--r-down) 14%, var(--r-stage));
+  --r-seat-warn: color-mix(in srgb, var(--r-warn) 14%, var(--r-stage));
+}
+
+/* A preview can start midway through a plate. Map its inherited roles as
+   well as the raw swatches used by any nested register. */
+.oo-paper {
+  color-scheme: only light;
+  --oo-void: var(--oo-sheet);
+  --oo-console-stage: var(--oo-sheet);
+  --oo-broadcast-stage: var(--oo-sheet);
+  --oo-console-pane: var(--oo-sheet);
+  --oo-broadcast-pane: var(--oo-sheet);
+  --oo-console-smoke: transparent;
+  --oo-fg: var(--oo-ink);
+  --oo-fg-warm: var(--oo-ink);
+  --oo-fg-dim: var(--oo-ink-dim);
+  --oo-muted: var(--oo-ink-muted);
+  --oo-muted-warm: var(--oo-ink-muted);
+  --oo-amber: var(--oo-ink-console);
+  --oo-peach: var(--oo-ink-broadcast);
+  --oo-amber-dim: var(--oo-amber);
+  --oo-terracotta: var(--oo-peach);
+  --oo-green: var(--oo-ink-up);
+  --oo-red: var(--oo-ink-down);
+  --oo-blue: var(--oo-ink-evidence);
+  --oo-violet: var(--oo-ink-provider);
+  --oo-line: var(--oo-ink-line);
+  --oo-line-warm: var(--oo-line);
+  --oo-structure: var(--oo-ink-structure);
+  --oo-structure-warm: var(--oo-structure);
+  --oo-control: var(--oo-ink-control);
+  --oo-control-warm: var(--oo-control);
+  --oo-amber-glow: transparent;
+  --oo-peach-glow: transparent;
+  --r-stage: var(--oo-sheet);
+  --r-pane: var(--oo-sheet);
+  --r-fg: var(--oo-fg);
+  --r-fg-dim: var(--oo-fg-dim);
+  --r-muted: var(--oo-muted);
+  --r-voice: var(--r-paper-voice);
+  --r-voice-dim: var(--r-voice);
+  --r-glow: transparent;
+  --r-display-color: var(--r-paper-title);
+  --r-up: var(--oo-green);
+  --r-down: var(--oo-red);
+  --r-evidence: var(--oo-blue);
+  --r-provider: var(--oo-violet);
+  --r-warn: var(--oo-amber);
+  --r-line: var(--oo-line);
+  --r-structure: var(--oo-structure);
+  --r-control: var(--oo-control);
+}
+.oo-paper, .oo-paper :is(.reg-console, .reg-broadcast, .oo-register-quote) {
+  --r-smoke: transparent;
+  --r-display-shadow: none;
+  --r-seat-up: transparent;
+  --r-seat-down: transparent;
+  --r-seat-warn: transparent;
+}
+@media print {
+  .oo-print {
+    color-scheme: only light;
+    --oo-void: var(--oo-sheet);
+    --oo-console-stage: var(--oo-sheet);
+    --oo-broadcast-stage: var(--oo-sheet);
+    --oo-console-pane: var(--oo-sheet);
+    --oo-broadcast-pane: var(--oo-sheet);
+    --oo-console-smoke: transparent;
+    --oo-fg: var(--oo-ink);
+    --oo-fg-warm: var(--oo-ink);
+    --oo-fg-dim: var(--oo-ink-dim);
+    --oo-muted: var(--oo-ink-muted);
+    --oo-muted-warm: var(--oo-ink-muted);
+    --oo-amber: var(--oo-ink-console);
+    --oo-peach: var(--oo-ink-broadcast);
+    --oo-amber-dim: var(--oo-amber);
+    --oo-terracotta: var(--oo-peach);
+    --oo-green: var(--oo-ink-up);
+    --oo-red: var(--oo-ink-down);
+    --oo-blue: var(--oo-ink-evidence);
+    --oo-violet: var(--oo-ink-provider);
+    --oo-line: var(--oo-ink-line);
+    --oo-line-warm: var(--oo-line);
+    --oo-structure: var(--oo-ink-structure);
+    --oo-structure-warm: var(--oo-structure);
+    --oo-control: var(--oo-ink-control);
+    --oo-control-warm: var(--oo-control);
+    --oo-amber-glow: transparent;
+    --oo-peach-glow: transparent;
+  }
+  .oo-print, .oo-print :is(.reg-console, .reg-broadcast, .oo-register-quote) {
+    --r-smoke: transparent;
+    --r-display-shadow: none;
+    --r-seat-up: transparent;
+    --r-seat-down: transparent;
+    --r-seat-warn: transparent;
+  }
 }

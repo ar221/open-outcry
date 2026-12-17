@@ -231,13 +231,13 @@ function buildCandles(ctx) {
   // re-seats it on the scaled rail each frame instead.
   const caption = new THREE.Group();
   caption.name = 'caption';
-  const label = makeTextSprite(THREE, `CLOSE ${last.close.toFixed(2)}`, '#f2a51f', 1.0);
+  const label = makeTextSprite(THREE, `CLOSE ${last.close.toFixed(2)}`, '#e9ab0e', 1.0);
   label.position.set(0, 1.35, LABEL_Z);
   label.material.depthTest = false;
   label.renderOrder = 3;
   caption.add(label);
 
-  const dateLabel = makeTextSprite(THREE, last.date, '#686564', 0.8);
+  const dateLabel = makeTextSprite(THREE, last.date, '#91877f', 0.8);
   dateLabel.position.set(0, 0.62, LABEL_Z);
   dateLabel.material.depthTest = false;
   dateLabel.renderOrder = 3;

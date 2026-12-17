@@ -10,7 +10,7 @@
 
    WHAT THIS IS NOT
    This is NOT part of the frozen Open Outcry contract. Do not confuse it with
-   ../tokens.css (v1.3) or ../components.css (v1.5), which are the contract and
+   ../tokens.css or ../components.css, which are the contract and
    are versioned, reviewed, and consumed by everything. This file is scaffolding
    for one directory of experiments. It introduces no tokens, no primitives, and
    no new naming authority, and it must not become a second de-facto design
@@ -118,12 +118,12 @@ button { font: inherit; }
    frame assertion, so it stays page-local along with its @media override. */
 .lab-readout .oo-stat { padding: 13px 16px; }
 .lab-readout .oo-stat-value { margin-top: 5px; font-size: 19px; letter-spacing: .01em; }
-.lab-readout .oo-stat-delta { margin-top: 4px; font-size: 10px; line-height: 1.45; }
-.lab-readout .oo-kicker { font-size: 10px; }
+.lab-readout .oo-stat-delta { margin-top: 4px; font-size: var(--oo-type-meta); line-height: 1.45; }
+.lab-readout .oo-kicker { font-size: var(--oo-type-meta); }
 
 /* ── Footer rail ── */
 .lab-rail--foot { gap: 14px; flex-wrap: wrap; }
-.lab-control { min-height: 36px; padding: 8px 14px; font-size: 11px; }
+.lab-control { min-height: 44px; padding: 8px 14px; font-size: var(--oo-type-meta); }
 /* `.oo-btn[hidden] { display: none; }` — RETIRED v1.5, promoted into the
    contract. .oo-btn's display:inline-flex outranked the UA [hidden] rule the
    shell uses to retire the control on the fallback path; four labs hit it
@@ -132,7 +132,7 @@ button { font: inherit; }
    so nothing is needed here. */
 
 @media (max-width: 720px) {
-  .oo-rail { font-size: 10px; letter-spacing: .02em; }
+  .oo-rail { font-size: var(--oo-type-meta); letter-spacing: .02em; }
   .lab-meta { line-height: 1.5; }
   .lab-readout .oo-stat-value { font-size: 17px; }
 }
