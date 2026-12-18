@@ -148,7 +148,7 @@ components:
     padding: "{spacing.pane-md}"
   warning:
     backgroundColor: "{colors.surface-console-pane}"
-    textColor: "{colors.danger}"
+    textColor: "{colors.primary}"
     rounded: "{rounded.md}"
     padding: "{spacing.pane-sm}"
   register-quote:
@@ -260,7 +260,7 @@ Components are a contract, not a full framework.
 - **Display broadcast:** Fraunces, warm white, one italic peach phrase.
 - **Register quote:** the opposite register quoted inside the dominant register. It is a quotation, not a 50/50 mix.
 - **Stats:** mono big-number lockups. Semantic `.up` and `.down` ink must win over base stat ink.
-- **Warnings:** red boundary ink on square hardware, not modal panic styling.
+- **Warnings:** caution, so gold (`--r-warn`) boundary ink with a kicker that names the risk, on square hardware, not modal panic styling. Red is reserved for failure and down; a failed state names itself in red text.
 - **Frame:** the hairline as four zero-blur box-shadows rather than a border. Use it *only* where cells abut at `gap: 0` — a ledger, a token table, a heat field — so seams stay one stroke wide instead of doubling. Standalone objects keep the pane border.
 - **Seated fill:** a semantic used as a *fill* is 14% of the token mixed into the surface beneath it (`--r-seat-up` / `--r-seat-down` / `--r-seat-warn`), never the raw market token. Raw green as a slab breaks the void law. Keep zero neutral and missing data explicitly labelled. Include signs or words; never rely on color.
 - **Plate figure:** sourced public-domain engraving delivered as an alpha mask, tinted by `--r-voice` so one file serves both registers. Native pixel scale, cropped never shrunk — a downscaled 1-bit dither averages to flat grey. Default `.14`, hard ceiling `.26`, `aria-hidden`, no pointer events. Editorial openers only; never behind live data or a number that must be read now.

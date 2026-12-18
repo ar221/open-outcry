@@ -57,18 +57,45 @@
   .pr-warning { margin-top: 22px; max-width: 64ch; }
   .pr-warning .oo-read { margin-top: 8px; }
 
-  /* Current-slide marker, no script. :target follows the URL fragment, so it
-     tracks nav clicks and deep links but not free scrolling — which is why
-     every slide also states its own position in its footer. The nav is the
-     slides' later sibling in the DOM specifically so `~` can reach it. */
-  main:not(:has(.art-slide:target)) .art-nav [href="#s01"],
-  #s01:target ~ .art-nav [href="#s01"],
-  #s02:target ~ .art-nav [href="#s02"],
-  #s03:target ~ .art-nav [href="#s03"],
-  #s04:target ~ .art-nav [href="#s04"],
-  #s05:target ~ .art-nav [href="#s05"] {
-    color: var(--oo-void);
-    background-color: var(--r-voice);
+  /* Current-slide marker, no script. Where scroll-driven animation exists,
+     each slide publishes a view timeline inset to the viewport's centre line,
+     so exactly one slide is in range at a time and free scrolling moves the
+     marker. Elsewhere :target follows the URL fragment, which tracks nav
+     clicks and deep links but not free scrolling, so every slide also states
+     its own position in its footer. The nav is the slides' later sibling in
+     the DOM specifically so `~` can reach it. The step links share hrefs with
+     01 and 05 and are never the marker. */
+  @supports (animation-timeline: view()) {
+    main { timeline-scope: --s01, --s02, --s03, --s04, --s05; }
+    #s01 { view-timeline-name: --s01; }
+    #s02 { view-timeline-name: --s02; }
+    #s03 { view-timeline-name: --s03; }
+    #s04 { view-timeline-name: --s04; }
+    #s05 { view-timeline-name: --s05; }
+    .art-slide { view-timeline-axis: block; view-timeline-inset: 50% 50%; }
+    .art-nav .art-navlink:not(.art-nav-step) {
+      animation: pr-current auto linear none;
+      animation-range: cover;
+    }
+    .art-nav [href="#s01"]:not(.art-nav-step) { animation-timeline: --s01; }
+    .art-nav [href="#s02"]:not(.art-nav-step) { animation-timeline: --s02; }
+    .art-nav [href="#s03"]:not(.art-nav-step) { animation-timeline: --s03; }
+    .art-nav [href="#s04"]:not(.art-nav-step) { animation-timeline: --s04; }
+    .art-nav [href="#s05"]:not(.art-nav-step) { animation-timeline: --s05; }
+    @keyframes pr-current {
+      from, to { color: var(--oo-void); background-color: var(--r-voice); }
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    main:not(:has(.art-slide:target)) .art-nav [href="#s01"]:not(.art-nav-step),
+    #s01:target ~ .art-nav [href="#s01"]:not(.art-nav-step),
+    #s02:target ~ .art-nav [href="#s02"]:not(.art-nav-step),
+    #s03:target ~ .art-nav [href="#s03"]:not(.art-nav-step),
+    #s04:target ~ .art-nav [href="#s04"]:not(.art-nav-step),
+    #s05:target ~ .art-nav [href="#s05"]:not(.art-nav-step) {
+      color: var(--oo-void);
+      background-color: var(--r-voice);
+    }
   }
 
   .pr-kicker-row { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }

@@ -410,7 +410,7 @@ input:focus-visible,
 .book-format-reg { color: var(--r-fg); }
 .book-format-role { color: var(--r-fg-dim); }
 
-/* ── Act III · the two-voice sequence ──
+/* ── Act 03 · the two-voice sequence ──
    Sequential plates; the Console receipt drops so it reads as an answer. */
 .book-sequence { display: grid; gap: 24px; }
 @media (min-width: 1100px) {
@@ -653,7 +653,7 @@ input:focus-visible,
 .book-draw { margin-left: 0; margin-right: 0; }
 .book-draw .book-caption { margin-top: 8px; }
 
-/* ── Act V · rules ── */
+/* ── Act 05 · rules ── */
 .book-law { display: grid; gap: 32px; }
 .book-law-name {
   font-family: var(--oo-font-mono); font-size: 16px; font-weight: 700;

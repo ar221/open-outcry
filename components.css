@@ -8,7 +8,9 @@
   color: var(--r-fg);
   font: 400 var(--oo-type-body)/1.65 var(--oo-font-mono);
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  /* break-word, not anywhere: anywhere also lowers min-content, so table
+     columns collapse to one glyph on a phone and split prices ("684 / .23"). */
+  overflow-wrap: break-word;
 }
 :where(.oo-root) :where(button, input, select, textarea) { font: inherit; font-family: var(--oo-font-mono); }
 :where(.oo-root) :where(code, kbd, samp, pre, table, nav) { font-family: var(--oo-font-mono); }
@@ -74,8 +76,9 @@
     0 calc(-1 * var(--oo-frame-w)) 0 0 var(--oo-frame-ink);
 }
 .oo-frame--armed { --oo-frame-ink: var(--r-voice); }
-.oo-warning { border-color: var(--r-down); }
-.oo-warning .oo-kicker { color: var(--r-down); }
+/* A warning is caution, so it takes the warn ink; red stays for failure and down. */
+.oo-warning { border-color: var(--r-warn); }
+.oo-warning .oo-kicker { color: var(--r-warn); }
 
 .oo-rail, .oo-plate-head {
   display: flex; flex-wrap: wrap; justify-content: space-between;
