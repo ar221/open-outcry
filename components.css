@@ -1,4 +1,4 @@
-/* OPEN OUTCRY — components v2.0.0
+/* OPEN OUTCRY — components v2.0.1
    Load tokens.css first. Add every non-none display class to the [hidden]
    guard below: author display beats the browser's default hidden rule. */
 :where(.oo-root, .oo-root *, .oo-root *::before, .oo-root *::after) { box-sizing: border-box; margin: 0; }

@@ -1,6 +1,6 @@
 ---
 version: alpha
-contract: "2.0.0"
+contract: "2.0.1"
 name: Open Outcry
 description: "Ayaz's personal design language: Broadcast editorial voice, Console machine voice, and the Tape as live market connective tissue."
 colors:

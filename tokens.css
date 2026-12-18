@@ -1,6 +1,6 @@
 /* OPEN OUTCRY — design tokens. Load before components.css. */
 :root {
-  --oo-release: "2.0.0";
+  --oo-release: "2.0.1";
   --oo-void: #020302;
   --oo-console-stage: #070807;
   --oo-console-pane: #131312;

@@ -10,8 +10,8 @@ The repository is static: no build, framework, or package manager. Google Fonts 
 
 Consumers need two files:
 
-1. `tokens.css` v2.0.0 — palette, spacing, type and register aliases.
-2. `components.css` v2.0.0 — scoped defaults and reusable classes.
+1. `tokens.css` v2.0.1 — palette, spacing, type and register aliases.
+2. `components.css` v2.0.1 — scoped defaults and reusable classes.
 
 Load the fonts, then these sheets in order. The book and examples are consumers, not dependencies.
 
