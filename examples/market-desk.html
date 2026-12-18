@@ -108,12 +108,21 @@
     .md-plot { height: 200px; margin-left: 64px; }
     .md-x { margin-left: 64px; }
     .md-spot b { font-size: 22px; }
-    /* tape: reflow simple records with visible labels */
-    .md-tape thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .md-tape tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--r-line); }
-    .md-tape tbody :is(th, td) { display: block; min-width: 0; padding: 4px 8px; border: 0; text-align: left; }
-    .md-tape tbody th, .md-tape .md-state, .md-tape .md-empty td { grid-column: 1 / -1; }
-    .md-tape td[data-label]::before { content: attr(data-label); display: block; color: var(--r-fg-dim); font-style: normal; }
+    /* tape: one line per quote under a visible column header, the state word
+       on its own line beneath. Same grid for the header and every row, so the
+       figures stay in columns; a quote costs two lines, not a labelled card. */
+    .md-tape, .md-tape :is(thead, tbody, caption) { display: block; }
+    .md-tape :is(thead, tbody) tr {
+      display: grid; grid-template-columns: 6ch repeat(3, minmax(0, 1fr));
+      column-gap: 8px; align-items: baseline;
+    }
+    .md-tape :is(th, td) { display: block; min-width: 0; padding: 6px 0; border: 0; text-align: right; }
+    .md-tape :is(thead, tbody) tr > :first-child { text-align: left; }
+    .md-tape thead tr { border-bottom: 1px solid var(--r-structure); }
+    .md-tape thead th { font-size: 14px; line-height: 1.3; }
+    .md-tape thead .md-state { display: none; }
+    .md-tape tbody tr { border-bottom: 1px solid var(--r-line); padding: 4px 0; }
+    .md-tape tbody .md-state, .md-tape .md-empty td { grid-column: 1 / -1; text-align: left; padding-top: 0; font-size: 14px; }
     .md-empty .oo-btn { margin: 8px 0 0; }
   }
 

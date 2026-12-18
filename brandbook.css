@@ -344,6 +344,30 @@ input:focus-visible,
   --oo-plate-strength: .14;
 }
 
+/* An engraving fades into the stage instead of stopping at its own
+   rectangle or at the clip: a second, page-local mask layer feathers the
+   plate's open side, and each clipping wrapper fades its bottom edge. The
+   dither itself stays at native scale. */
+.book-hero-plate {
+  position: absolute; inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.book-hero .oo-plate-figure,
+.book-floor-plate .oo-plate-figure {
+  -webkit-mask-image: var(--oo-plate-image), var(--book-plate-feather);
+          mask-image: var(--oo-plate-image), var(--book-plate-feather);
+  -webkit-mask-size: auto, 100% 100%;     mask-size: auto, 100% 100%;
+  -webkit-mask-repeat: no-repeat;         mask-repeat: no-repeat;
+  -webkit-mask-position: var(--oo-plate-position, center), 0 0;
+          mask-position: var(--oo-plate-position, center), 0 0;
+  -webkit-mask-composite: source-in;      mask-composite: intersect;
+}
+.book-hero .oo-plate-figure { --book-plate-feather: linear-gradient(to right, transparent, #000 30%); }
+.book-floor-plate .oo-plate-figure { --book-plate-feather: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+
 /* The Floor: the crowd plate is clipped to the heading block, so the mask
    ends before the first row of the readout. */
 .book-floor-head { position: relative; isolation: isolate; }
@@ -351,6 +375,8 @@ input:focus-visible,
   position: absolute; inset: -120px calc(-1 * var(--oo-gutter)) 0;
   overflow: clip;
   z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+          mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 .book-floor-plate .oo-plate-figure {
   inset: -10% auto auto -6%;
